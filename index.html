@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="27-11-2026 c"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="28-11-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -1353,6 +1353,16 @@
   #kalinfo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--pine);color:var(--bone);border-radius:14px;padding:11px 16px;font-size:13px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.25);width:max-content;max-width:92vw;display:flex;flex-direction:column;gap:3px;cursor:pointer}
   #kalinfo[hidden]{display:none}
   #kalinfo b{font-size:14px}
+  /* 28-11-2026 (Bart: prijs onder de datum zoals Google Flights, klein en grijs): dezelfde hoogte als zonder prijs (gemeten 42 tegen 46 px);
+     de maand op de 1e naast het cijfer, het bolletje van een feestdag klein rechtsboven */
+  .kalkop.metprijs span[data-kald]{position:relative}
+  html.nieuw .kalkop.metprijs span i{display:inline;margin-left:1px}
+  .kalkop.metprijs b.kprijs{display:block;font-size:10px;line-height:12px;margin-top:1px;font-weight:500;color:#5F6368;letter-spacing:0;white-space:nowrap}
+  .kalkop.metprijs span.nu b.kprijs{color:rgba(255,255,255,.85)}
+  html.nieuw .kalkop.metprijs em.fdot{position:absolute;top:3px;right:4px;margin:0;height:5px}
+  html.nieuw .kalkop.metprijs em.fdot b{width:5px;height:5px}
+  #kalinfo a.kilink{display:block;color:#A8C7FA;font-weight:600;text-decoration:none;margin-top:4px;padding:4px 0}
+  #kalinfo .kiklein{opacity:.75;font-size:.9em}
   html.nieuw .kalr .n{font-size:12px;font-weight:500;color:var(--tekst)}
   html.nieuw .kalsub{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
   .kallang{display:block;margin:10px 0 0;padding:6px 14px;border:1px solid #DED6CE;border-radius:999px;background:var(--card);color:var(--tekst);font-size:13px;font-weight:600;cursor:pointer} /* 30-10-2026 e */
@@ -2740,6 +2750,15 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <div class="meerkaart">
       <div class="meerinst"><span><b>Herkomst in de agenda</b><small id="mpHerkomst"></small></span><button type="button" class="meerzet" data-meer="herkomst" id="meerHerkomst"></button></div>
     </div>
+    <!-- 28-11-2026: prijs per nacht uit MyTourist onder de datum in de kalender (alleen eigenaar), standaard aan -->
+    <div class="meerkaart alleenEigenaar">
+      <div class="meerinst"><span><b>Prijzen in de agenda</b><small id="mpAgendaPrijzen"></small></span><button type="button" class="meerzet" data-meer="agendaprijzen" id="meerAgendaPrijzen"></button></div>
+      <div class="meerinst"><span><b>Link naar de prijsafspraken</b><small id="mpPrijsafspraak"></small></span><button type="button" class="meerzet" data-meer="prijsafspraak" id="meerPrijsafspraak">Wijzigen</button></div>
+    </div>
+    <!-- 28-11-2026: hoe ver je in de kalender terug kunt schuiven, standaard een jaar -->
+    <div class="meerkaart alleenEigenaar">
+      <div class="meerinst"><span><b>Kalender terugkijken</b><small id="mpAgendaTerug"></small></span><button type="button" class="meerzet" data-meer="agendaterug" id="meerAgendaTerug">Wijzigen</button></div>
+    </div>
     <!-- 03-11-2026 a: de oude agenda's per dag onder de weekkalender op Vandaag, standaard uit -->
     <div class="meerkaart">
       <div class="meerinst"><span><b>Agenda's per dag op Vandaag</b><small id="mpAgendasPerDag"></small></span><button type="button" class="meerzet" data-meer="agendasperdag" id="meerAgendasPerDag"></button></div>
@@ -3926,7 +3945,19 @@ function proefDb(){
       signOut: async () => ({ error:null }), signInWithPassword: async () => ({ data:{ session: sessie }, error:null }), resetPasswordForEmail: geen, updateUser: geen },
     channel: () => ({ on(){ return this; }, subscribe(){ return this; } }), removeChannel(){},
     storage: { from: () => ({ upload: geen, remove: geen, createSignedUrls: async () => ({ data:[], error:null }) }) },
-    functions: { invoke: async () => ({ data:null, error:{ message:"Niet in de proefversie (geen koppelingen met andere diensten)" } }) },
+    functions: { invoke: async (naam, o) => {
+      /* 28-11-2026: prijzen in de agenda met verzonnen bedragen (kamers 99, vrijdag en zaterdag 109, hele finca 1.490); de rest niet */
+      const v = o && o.body;
+      if(naam === "mytourist-schrijven" && v && v.actie === "prijzen" && Array.isArray(v.maanden)){
+        const prijzen = {};
+        v.maanden.forEach(m => { const [j, mm] = String(m).split("-").map(Number); if(!j || !mm) return; const p = {};
+          for(let d = 1; d <= new Date(j, mm, 0).getDate(); d++){ const ds = `${m}-${String(d).padStart(2, "0")}`, wd = new Date(j, mm - 1, d).getDay();
+            ["Kamer 1", "Kamer 2", "Kamer 3", "Kamer 4", "Kamer 5"].forEach(k => (p[k] = p[k] || {})[ds] = wd === 5 || wd === 6 ? 109 : 99);
+            (p["Complete Finca"] = p["Complete Finca"] || {})[ds] = 1490; }
+          prijzen[m] = p; });
+        return { data:{ ok:true, prijzen }, error:null };
+      }
+      return { data:null, error:{ message:"Niet in de proefversie (geen koppelingen met andere diensten)" } }; } },
     proefOpnieuw(){ try { localStorage.removeItem(SLEUTEL); } catch(e){} location.reload(); }
   };
 }
@@ -3955,7 +3986,10 @@ const db = PROEF ? proefDb() : !TESTVERSIE ? echteDb : (() => {
     /* review 15-11 c: uitloggen op de testsite alleen op dit toestel (standaard logt supabase-js het account overal uit, ook de echte app) */
     auth: new Proxy(echteDb.auth, { get(t, k){ if(k === "updateUser" || k === "resetPasswordForEmail") return geenAuth;
       if(k === "signOut") return o => t.signOut({ ...(o || {}), scope: "local" }); const v = t[k]; return typeof v === "function" ? v.bind(t) : v; } }),
-    channel: (...a) => echteDb.channel(...a), removeChannel: (...a) => echteDb.removeChannel(...a)
+    channel: (...a) => echteDb.channel(...a), removeChannel: (...a) => echteDb.removeChannel(...a),
+    /* 28-11-2026: alleen de leesactie prijzen (MyTourist lezen, geen database); de rest van de functies niet */
+    functions: { invoke: (naam, o) => naam === "mytourist-schrijven" && o && o.body && o.body.actie === "prijzen" && Object.keys(o.body).every(k => k === "actie" || k === "maanden")
+      ? echteDb.functions.invoke(naam, { body:{ actie:"prijzen", maanden:o.body.maanden } }) : geblokkeerd() }
   };
 })();
 /* 17-10-2026 c: alle rijen ophalen, in stukken van 1000. Supabase geeft per keer hooguit 1000 rijen terug; zonder dit zouden
@@ -7017,7 +7051,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "27-11-2026 c";
+const VERSIE = "28-11-2026 a";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -10237,6 +10271,100 @@ function poetsBlok(vandaag){
 /* ---------- KaYu 2.0: tijdlijn van vandaag en morgen, en de weekkalender met kamers en plekken in één ---------- */
 let kalScroll = null, agendaOudOpen = false; /* kalScroll: de dag (index) die links staat, zodat verversen of draaien hem niet verschuift */
 const KAL_TERUG = 7, KAL_VOORUIT = 183;
+/* 28-11-2026 (Bart: "Ik kan niet eens een maand terugscrollen"; akkoord "Ja"): verder terug in de kalender. Schuif je helemaal naar links
+   (of tik je daar op het pijltje terug), dan komt er een maand bij, tot de grens in Meer > Gasten (instelling agenda_terug: 7, 31, 92, 183
+   of 366 dagen; geen rij = 366). Ben je weer terug bij vandaag (knop Vandaag of zelf geschoven), dan wordt de strook weer kort (sneller
+   opbouwen). Kamers van langer dan 30 dagen geleden komen uit de kopie van MyTourist van elke nacht (mt_boekingen: alles behalve geannuleerd
+   en verdwenen, zoals het gastenboek; website en rechtstreeks staan in MyTourist op optie, ook als ze betaald zijn) en uit kamer_dicht
+   (familie, vrienden, dicht); tik erop voor naam en datums (alleen kijken). Eerder vertrek (eerder_uit) staat daar niet bij. */
+let kalTerugExtra = 0;
+const KAL_TERUG_KEUZES = [
+  { waarde:"7", label:"Een week", uitleg:"De kalender begint een week terug, zoals vroeger." },
+  { waarde:"31", label:"Een maand", uitleg:"Schuif je helemaal naar links, dan komt er telkens een stuk bij, tot een maand terug." },
+  { waarde:"92", label:"Drie maanden", uitleg:"Tot drie maanden terug." },
+  { waarde:"183", label:"Een half jaar", uitleg:"Tot een half jaar terug." },
+  { waarde:"366", label:"Een jaar", uitleg:"Tot een jaar terug (standaard). Kamers van langer dan een maand geleden komen uit de kopie van MyTourist van elke nacht." } ];
+const kalTerugMax = () => { const n = parseInt(instellingen.agenda_terug, 10); return [7, 31, 92, 183, 366].includes(n) ? n : 366; };
+const kalTerug = () => KAL_TERUG + Math.max(0, Math.min(kalTerugExtra, kalTerugMax() - KAL_TERUG));
+function kalTerugMeer(){
+  const nu = kalTerug(), erbij = Math.min(31, kalTerugMax() - nu); if(erbij <= 0) return;
+  kalTerugExtra = nu - KAL_TERUG + erbij; kalScroll = (kalScroll || 0) + erbij; /* dezelfde dag blijft links staan */
+  if(modus === "nu") tekenNu();
+}
+let kamersOud = [], kamersOudVan = null, kamersOudBezig = false, kamersOudMetGrens = "";
+/* zelfde grens als de koerier (van = vandaag - 30): wat daarna vertrok, staat al in kamers; dit is alleen wat daarvóór vertrok */
+const kamersOudGrens = () => { const v = new Date(); v.setDate(v.getDate() - 30); return iso(v); };
+const kamerDichtGrens = () => iso(new Date(Date.now() - 30*864e5)); /* zelfde als in haal() bij kamer_dicht */
+async function kamersOudHaal(vanDag){
+  const grens = kamersOudGrens(), dGrens = kamerDichtGrens();
+  if(vanDag >= grens || kamersOudBezig || (kamersOudVan && kamersOudVan <= vanDag && kamersOudMetGrens === grens + "|" + dGrens)) return false;
+  kamersOudBezig = true;
+  try {
+    const [mb, kd] = await Promise.all([
+      alleRijen(() => db.from("mt_boekingen").select("id, kamer, aankomst, vertrek, naam, status, kanaal, verdwenen", { count:"exact" })
+        .lt("vertrek", grens).gte("vertrek", vanDag).order("aankomst").order("id")),
+      alleRijen(() => db.from("kamer_dicht").select("*", { count:"exact" }).lt("tot", dGrens).gte("tot", vanDag).order("van").order("id")) ]);
+    if(mb.error) throw mb.error;
+    if(kd.error) throw kd.error;
+    const echt = kamerEcht(), alNr = new Set(kamers.map(x => String(x.nr))), alDicht = new Set(kamerDicht.map(x => String(x.id)));
+    const uitMt = (mb.data || []).filter(x => !x.verdwenen && !/cancel/i.test(String(x.status || "")) && x.aankomst && x.vertrek && x.aankomst < x.vertrek && !alNr.has(String(x.id))).map(x => {
+      const nr = String(x.id), e = echt[nr];
+      const kamer = e && e.was === x.kamer && KE_KAMERS.includes(e.kamer) ? e.kamer : x.kamer;
+      return { nr, kamer, naam:String(x.naam || ""), in:x.aankomst, uit:x.vertrek, bron:String(x.kanaal || ""), status:String(x.status || ""), oud:"mt" };
+    });
+    const uitDicht = (kd.data || []).filter(r => r.van && r.tot && r.van < r.tot && !alDicht.has(String(r.id))).map(r => r.gastprofiel
+      ? { nr:"dicht-" + r.id, kamer:r.kamer, naam:r.naam || "", in:r.van, uit:r.tot, bron:"dicht", status:"ok", oud:"dicht" }
+      : { id:r.id, nr:"dicht-" + r.id, kamer:r.kamer, naam:r.naam || "", in:r.van, uit:r.tot, dicht:true, oud:"dicht" });
+    kamersOud = uitMt.concat(uitDicht).filter(x => KE_KAMERS.includes(x.kamer) || x.kamer === "Complete Finca");
+    kamersOudVan = vanDag; kamersOudMetGrens = grens + "|" + dGrens; return true;
+  } catch(e){ console.warn("Oude kamers niet opgehaald", e); return false; }
+  finally { kamersOudBezig = false; }
+}
+/* 28-11-2026 (Bart, schets E 1: "die prijs hoeft niet prominent aanwezig te zijn ... zoals Google Flights", klein en grijs): de prijs per
+   nacht van een kamer uit MyTourist onder dag en datum, in hetzelfde vakje (de rij met datums wordt er niet hoger van). Tik op een datum:
+   de prijs per kamer, de hele finca en een link naar het document Prijsafspraken in Drive. Alleen voor Bart en Loes (de functie
+   mytourist-schrijven laat alleen hen toe; personeel ziet het niet), aan/uit in Meer > Gasten (instelling agenda_prijzen, geen rij = aan).
+   Alleen lezen: actie "prijzen" van mytourist-schrijven. Per maand onthouden, na 10 minuten opnieuw; alleen deze en latere maanden (het is
+   de prijs van nu, niet wat het toen kostte). Lukt het niet, dan geen prijs (nooit een gok). Testsite: alleen deze leesactie gaat naar de
+   echte functie (MyTourist lezen, geen database). */
+/* het document staat in Barts Drive en is alleen met hem gedeeld (nagekeken 28-11-2026); te wijzigen in Meer > Gasten (prijsafspraak_link) */
+const PRIJSAFSPRAAK_STANDAARD = "https://docs.google.com/document/d/1s0p9b8kMjYYollgAqXOdF2Qsu1J4vyKJsKTulkHw3F0/edit";
+const PRIJSAFSPRAAK_RE = /^https:\/\/docs\.google\.com\/[^\s"'<>]+$/;
+const agendaPrijzenAan = () => (instellingen.agenda_prijzen || "aan") !== "uit" && !alsPersoneel();
+const prijsafspraakLink = () => { const v = String(instellingen.prijsafspraak_link || "").trim(); return PRIJSAFSPRAAK_RE.test(v) ? v : PRIJSAFSPRAAK_STANDAARD; };
+const kalPrijzen = {}; let kalPrijsBezig = false, kalPrijsWacht = null, mtSchrijfBezig = 0;
+const PRIJS_KAMERS = ["Kamer 1", "Kamer 2", "Kamer 3", "Kamer 4", "Kamer 5"];
+function kalPrijsDag(ds){
+  const m = kalPrijzen[String(ds).slice(0, 7)]; if(!m || !m.p) return null;
+  const kamersP = PRIJS_KAMERS.map(k => ({ k, p: m.p[k] && m.p[k][ds] })).filter(x => typeof x.p === "number" && x.p > 0);
+  const f = m.p["Complete Finca"] && m.p["Complete Finca"][ds];
+  return kamersP.length || (typeof f === "number" && f > 0) ? { kamers: kamersP, finca: typeof f === "number" && f > 0 ? f : null } : null;
+}
+const kalBedrag = n => Number.isInteger(n) ? n.toLocaleString("nl-NL") : n.toLocaleString("nl-NL", { minimumFractionDigits:2, maximumFractionDigits:2 });
+/* alleen vandaag en later: het is de prijs van nu (review 28-11: niet onder gisteren) */
+function kalPrijsKort(ds){ if(ds < iso(new Date())) return ""; const x = kalPrijsDag(ds); return x && x.kamers.length ? "€" + kalBedrag(Math.min(...x.kamers.map(y => y.p))) : ""; }
+function kalPrijsToon(){
+  document.querySelectorAll(".kalkop.metprijs [data-kald]").forEach(sp => { const b = sp.querySelector("b.kprijs"); if(b){ const t = kalPrijsKort(sp.dataset.kald) || "\u00a0"; if(b.textContent !== t) b.textContent = t; } });
+}
+async function kalPrijzenHaal(maanden){
+  if(!agendaPrijzenAan()) return;
+  /* review 28-11: loopt er al een ronde, of schrijft dit toestel net iets in MyTourist (10 aanroepen per 10 seconden), dan straks */
+  if(kalPrijsBezig || mtSchrijfBezig){ kalPrijsWacht = maanden; return; }
+  const fn = db.functions; if(!fn) return;
+  const nu = Date.now(), deze = iso(new Date()).slice(0, 7);
+  const nodig = [...new Set(maanden)].filter(m => /^\d{4}-(0[1-9]|1[0-2])$/.test(m) && m >= deze && !(kalPrijzen[m] && nu - kalPrijzen[m].tijd < (kalPrijzen[m].fout ? 60e3 : 10 * 60e3))).slice(0, 3);
+  if(!nodig.length) return;
+  kalPrijsBezig = true;
+  try {
+    const r = await fn.invoke("mytourist-schrijven", { body:{ actie:"prijzen", maanden:nodig } });
+    const p = r && !r.error && r.data && r.data.prijzen;
+    nodig.forEach(m => { kalPrijzen[m] = p && p[m] && typeof p[m] === "object" ? { p:p[m], tijd:Date.now() } : { p:(kalPrijzen[m] && kalPrijzen[m].p) || null, tijd:Date.now(), fout:true }; });
+  } catch(e){ nodig.forEach(m => { kalPrijzen[m] = { p:(kalPrijzen[m] && kalPrijzen[m].p) || null, tijd:Date.now(), fout:true }; }); }
+  finally { kalPrijsBezig = false; }
+  kalPrijsToon();
+  if(kalPrijsWacht){ const w = kalPrijsWacht; kalPrijsWacht = null; setTimeout(() => kalPrijzenHaal(w), 1100); }
+}
+window.__kalender = { kalPrijzen, kalPrijsDag, kalPrijsKort, kalPrijsToon, kalPrijzenHaal, kalTerug, kalTerugMax, kalTerugMeer, kamersOudGrens, prijsafspraakLink, oud: () => kamersOud, extra: () => kalTerugExtra }; /* voor de tests */
 /* 04-11-2026 g (Bart: "precies een week te zien krijg, van links naar rechts in mijn scherm, dus precies 7 dagen ... en van boven naar
    onder ook gewoon alles altijd precies in mijn telefoonscherm past"):
    - breedte: naast de namen (54 px) precies 7 dagen; vandaag staat links; vegen en de pijltjes gaan per hele dag (scroll-snap);
@@ -10372,12 +10500,36 @@ function kalInfo(ds){
   if(ds > FEEST_TOT) regels.push("Feestdagen na 31 december 2027 staan er nog niet in. Vraag Claude ze bij te werken.");
   else if(ds > SCHOOL_TOT) regels.push("Schoolvrije dagen in Coín na 9 september 2027 staan er nog niet in. Vraag Claude ze bij te werken.");
   if(!regels.length) regels.push("Geen feestdag of vakantie.");
+  /* 28-11-2026: prijs per nacht uit MyTourist en de link naar de prijsafspraken (alleen eigenaar, alleen vandaag en later) */
+  let extra = "";
+  if(agendaPrijzenAan() && ds >= iso(new Date())){
+    const pz = kalPrijsDag(ds), r2 = [], mnd = kalPrijzen[ds.slice(0, 7)];
+    if(pz && pz.kamers.length){
+      const v = pz.kamers.map(x => x.p);
+      r2.push(pz.kamers.length === 5 && v.every(x => x === v[0]) ? `💶 Kamers: € ${kalBedrag(v[0])} per nacht (alle vijf)`
+        : "💶 " + pz.kamers.map(x => `${x.k}: € ${kalBedrag(x.p)}`).join(" · "));
+    }
+    if(pz && pz.finca != null) r2.push(`🏡 Hele finca: € ${kalBedrag(pz.finca)} per nacht`);
+    const bronTekst = pz ? (PROEF ? "Voorbeeldprijs: verzonnen, alleen in de proefversie." : "Uit MyTourist, gaat ook naar Booking.com.")
+      : !mnd ? "Prijs nog niet opgehaald uit MyTourist." : mnd.fout && !mnd.p ? "Prijs ophalen uit MyTourist lukte niet. Probeer het straks nog eens." : "Geen prijs voor deze dag in MyTourist.";
+    extra = r2.map(r => `<span>${vrij(r)}</span>`).join("") + `<span class="kiklein">${vrij(bronTekst)}</span>`
+      + (PROEF ? "" : `<a class="kilink" href="${vrij(prijsafspraakLink())}" target="_blank" rel="noopener">Prijsafspraak bekijken ›</a>`);
+  }
+  kalToast(`<b>${DG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]}</b>` + regels.map(r => `<span>${vrij(r)}</span>`).join("") + extra, extra ? 10000 : 7000);
+}
+/* 28-11-2026: hetzelfde venster onderin, ook voor een kamer van langer dan 30 dagen geleden (kalOudInfo) */
+function kalToast(html, ms){
   let el = document.getElementById("kalinfo");
   if(!el){ el = document.createElement("div"); el.id = "kalinfo"; el.setAttribute("role", "status"); el.onclick = () => { el.hidden = true; }; document.body.appendChild(el); }
-  el.innerHTML = `<b>${DG[d.getDay()]} ${d.getDate()} ${MND[d.getMonth()]}</b>` + regels.map(r => `<span>${vrij(r)}</span>`).join("");
+  el.innerHTML = html;
   el.hidden = false;
   if(kalInfoTimer) clearTimeout(kalInfoTimer);
-  kalInfoTimer = setTimeout(() => { el.hidden = true; }, 7000);
+  kalInfoTimer = setTimeout(() => { el.hidden = true; }, ms || 7000);
+}
+function kalOudInfo(o){
+  const wie = o.dicht ? `Dicht${o.naam ? " · " + o.naam : ""}` : (kNaam(o) || "Naam onbekend");
+  kalToast(`<b>${vrij(wie)}</b><span>${vrij(o.kamer === "Complete Finca" ? "Hele finca" : o.kamer)} · ${kort(o.in)} tot ${kort(o.uit)}</span>`
+    + `<span class="kiklein">${o.oud === "dicht" ? "Dichtgezet in de app" : "Uit de kopie van MyTourist"} (langer dan 30 dagen geleden). Alleen kijken.</span>`, 7000);
 }
 const gi2 = naam => `<svg class="gi" aria-hidden="true"><use href="#gi-${naam}"/></svg>`;
 let morgenOpen = false;
@@ -10636,11 +10788,13 @@ const herkomstLetter = b => {
   return "";
 };
 function kalenderBlok(vandaag){
+  /* 28-11-2026 (review): staat vandaag of later weer links, dan de strook weer kort maken (zelfde dag blijft links) */
+  if(kalTerugExtra > 0 && kalScroll != null && kalScroll >= kalTerug()){ kalScroll -= kalTerug() - KAL_TERUG; kalTerugExtra = 0; }
   const el = document.createElement("div"); el.className = "blok kal2"; el.style.setProperty("--rij", kalRij + "px"); el.style.setProperty("--rijgat", kalGat + "px");
   const KOL = kalKol(); /* breedte van één dag in px (04-11-2026 g: precies 7 in beeld; was vast 44) */
   /* één strook van een week terug tot een half jaar vooruit; scrolt van links naar rechts, de namen van kamers en plekken blijven links staan */
-  const start = parse(vandaag); start.setDate(start.getDate() - KAL_TERUG);
-  const N = KAL_TERUG + kalVooruit();
+  const start = parse(vandaag); start.setDate(start.getDate() - kalTerug()); /* 28-11-2026: kalTerug() = een week, of verder als je terugschoof */
+  const N = kalTerug() + kalVooruit();
   const dagen = Array.from({ length:N }, (_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return iso(d); });
   const eersteDag = dagen[0], laatsteDag = dagen[N - 1];
   let h = `<div class="kalnav"><button data-kalscroll="-7" aria-label="Week terug">‹</button><b data-kalmaand>${MND[parse(vandaag).getMonth()]} ${parse(vandaag).getFullYear()}</b><button data-kalscroll="0">Vandaag</button><button data-kalscroll="7" aria-label="Week verder">›</button></div>`;
@@ -10648,7 +10802,8 @@ function kalenderBlok(vandaag){
      daarboven twee dunne balken: schoolvakantie Nederland en schoolvrij Coín. Tik op een datum of balk: wat er die dag is. */
   const fd = Object.fromEntries(dagen.map(d => [d, feestDag(d)]));
   const fdKlas = d => fd[d].es ? " fes" : fd[d].nl ? " fnl" : "";
-  let kop = `<div class="kalr kalkop"><span class="n"></span>` + dagen.map(d => { const dd = parse(d); return `<span class="${d === vandaag ? "nu" : ""}${dd.getDay() === 0 || dd.getDay() === 6 ? " wk" : ""}${dd.getDate() === 1 ? " mnd" : ""}${fdKlas(d)}" data-kald="${d}">${DG[dd.getDay()].slice(0,2)}<br>${dd.getDate()}${dd.getDate() === 1 || d === eersteDag ? `<i>${MND[dd.getMonth()].slice(0,3)}</i>` : ""}<em class="fdot">${fd[d].es ? '<b class="es"></b>' : ""}${fd[d].nl ? '<b class="nl"></b>' : ""}</em></span>`; }).join("") + `</div>`;
+  const metPrijs = agendaPrijzenAan(); /* 28-11-2026: prijs onder de datum (zelfde vakje, zie kalPrijzenHaal) */
+  let kop = `<div class="kalr kalkop${metPrijs ? " metprijs" : ""}"><span class="n"></span>` + dagen.map(d => { const dd = parse(d); return `<span class="${d === vandaag ? "nu" : ""}${dd.getDay() === 0 || dd.getDay() === 6 ? " wk" : ""}${dd.getDate() === 1 ? " mnd" : ""}${fdKlas(d)}" data-kald="${d}">${DG[dd.getDay()].slice(0,2)}<br>${dd.getDate()}${dd.getDate() === 1 || d === eersteDag ? `<i>${MND[dd.getMonth()].slice(0,3)}</i>` : ""}${metPrijs ? `<b class="kprijs">${kalPrijsKort(d) || "&nbsp;"}</b>` : ""}<em class="fdot">${fd[d].es ? '<b class="es"></b>' : ""}${fd[d].nl ? '<b class="nl"></b>' : ""}</em></span>`; }).join("") + `</div>`;
   const band = (soort, naamKort) => {
     /* schoolband: korte naam ("Vrij", "Kerstvakantie"), zodat losse vrije dagen naast elkaar één balk worden */
     const L = dagen.map(d => soort === "nl" ? fd[d].vak : fd[d].school.replace(/^Vrij: .*/, "Vrij").replace(/ \(.*$/, ""));
@@ -10687,7 +10842,7 @@ function kalenderBlok(vandaag){
   const rij = (kamer, kol, naamKort, eigenRij) => {
     /* 24-10-2026 d: dichtgezette kamers staan als grijze balk tussen de boekingen */
     /* 24-10-2026 f: een dichtzetting mét gastenpagina zit al in kamers (groene balk met naam); alleen de rest als grijze balk "Dicht" */
-    const bron = eigenRij ? eigen : kamer ? kamers.concat(kamerDicht.filter(d => !d.gastprofiel)) : boekingen;
+    const bron = eigenRij ? eigen : kamer ? kamers.concat(kamerDicht.filter(d => !d.gastprofiel), eersteDag < kamersOudGrens() ? kamersOud : []) : boekingen; /* 28-11-2026: kamersOud = langer dan 30 dagen geleden */
     /* 29-09-2026 d (controleronde): een gestalde camper staat er ook, in grijs, anders lijkt de plek vrij (boeken werd wel geweigerd) */
     const hoort = x => eigenRij ? x.plek === kol : kamer ? (x.kamer === kol || x.kamer === "Complete Finca") : x.plek === kol;
     let cellen = "";
@@ -10696,7 +10851,7 @@ function kalenderBlok(vandaag){
     const balk = (b, klas, label, maxW) => {
       const heleFinca = kamer && !eigenRij && b.kamer === "Complete Finca";
       const soort = b.dicht ? "d" : eigenRij ? "x" : heleFinca ? "g" : (kamer ? (b.bron === "dicht" ? "k fam" : "k") : b.gestald ? "gs" : "c");
-      const sleutel = b.dicht ? `data-agdicht="${vrij(b.id)}"` : eigenRij ? `data-age="${vrij(b.id)}"` : kamer ? `data-agk="${vrij(b.nr)}"` : `data-agc="${vrij(b.id)}"`;
+      const sleutel = kamer && !eigenRij && b.oud ? `data-agoud="${vrij(b.nr)}"` : b.dicht ? `data-agdicht="${vrij(b.id)}"` : eigenRij ? `data-age="${vrij(b.id)}"` : kamer ? `data-agk="${vrij(b.nr)}"` : `data-agc="${vrij(b.id)}"`;
       const naam = b.dicht ? `Dicht${b.naam ? " · " + b.naam : ""}` : eigenRij ? (b.naam || "Naam onbekend") : kamer ? (kNaam(b) || "Naam onbekend") : b.gestald ? `${b.naam} · gestald` : b.naam;
       /* past de hele naam niet voor de volgende balk, dan korter (ongeveer 6px per letter). Sinds 01-11-2026 a (Bart: veel gasten
          met dezelfde voornaam, "Francisco" en "Francisco"): voornaam plus de eerste letter van de achternaam, "Francisco M." */
@@ -10923,6 +11078,8 @@ function bindAgenda(bak){
     if(kn){ kamerNieuwOpen(kn.dataset.agd, kn.dataset.agkn); return; }
     const dc = e.target.closest("[data-agdicht]");
     if(dc){ const d = kamerDicht.find(x => x.id === dc.dataset.agdicht); if(d) kamerDichtVenster(d); return; }
+    const ko = e.target.closest("[data-agoud]"); /* 28-11-2026: kamer van langer dan 30 dagen geleden, alleen kijken */
+    if(ko){ const o = kamersOud.find(x => x.nr === ko.dataset.agoud); if(o) kalOudInfo(o); return; }
     const k = e.target.closest("[data-agk]");
     if(k){ const g = kamers.find(x => x.nr === k.dataset.agk); if(g) toonKamerDetail(g); return; }
     const c = e.target.closest("[data-agc]");
@@ -11654,9 +11811,20 @@ function tekenNu(){
       /* 04-11-2026 g: per hele dag; vandaag links (zonder strookje van gisteren); de maand boven de kalender is die van de linkerdag */
       const kolom = kalMaat(box.closest(".kal2")) || kalKol(), naarDag = (n, zacht) => box.scrollTo({ left: Math.max(0, Math.round(n * kolom)), behavior: zacht ? "smooth" : "auto" });
       const maand = () => { const i = Math.round(box.scrollLeft / kolom); const koppen = box.querySelectorAll(".kalkop [data-kald]"); const k = koppen[Math.max(0, Math.min(i, koppen.length - 1))]; const m = bak.querySelector("[data-kalmaand]"); if(k && m){ const d = parse(k.dataset.kald); m.textContent = `${MND[d.getMonth()]} ${d.getFullYear()}`; } };
-      naarDag(kalScroll == null ? KAL_TERUG : kalScroll, false); maand();
-      box.addEventListener("scroll", () => { kalScroll = Math.round(box.scrollLeft / kolom); maand(); }, { passive:true });
-      bak.querySelectorAll("[data-kalscroll]").forEach(kn => kn.onclick = () => { const st = Number(kn.dataset.kalscroll); naarDag(st === 0 ? KAL_TERUG : Math.round(box.scrollLeft / kolom) + st, true); });
+      naarDag(kalScroll == null ? kalTerug() : kalScroll, false); maand();
+      /* 28-11-2026: welke maanden je ziet (plus een week verder), voor de prijzen; helemaal links: een maand erbij (kalTerugMeer) */
+      const zicht = () => { const i = Math.round(box.scrollLeft / kolom); const koppen = box.querySelectorAll(".kalkop [data-kald]"); if(!koppen.length) return [];
+        return [koppen[Math.max(0, Math.min(i, koppen.length - 1))], koppen[Math.min(koppen.length - 1, i + KAL_DAGEN * 2 - 1)]].map(k => k.dataset.kald.slice(0, 7)); };
+      let rustT = 0;
+      const rust = () => { clearTimeout(rustT); rustT = setTimeout(() => { if(!box.isConnected) return;
+        if(box.scrollLeft < kolom / 2 && kalTerug() < kalTerugMax()) kalTerugMeer(); else kalPrijzenHaal(zicht()); }, 250); };
+      box.addEventListener("scroll", () => { kalScroll = Math.round(box.scrollLeft / kolom); maand(); rust(); }, { passive:true });
+      bak.querySelectorAll("[data-kalscroll]").forEach(kn => kn.onclick = () => { const st = Number(kn.dataset.kalscroll);
+        if(st < 0 && box.scrollLeft < kolom / 2 && kalTerug() < kalTerugMax()){ kalTerugMeer(); return; } /* al helemaal links: een maand erbij */
+        if(st === 0 && kalTerugExtra > 0){ kalTerugExtra = 0; kalScroll = null; tekenNu(); return; } /* Vandaag: weer de korte strook */
+        naarDag(st === 0 ? kalTerug() : Math.round(box.scrollLeft / kolom) + st, true); });
+      kalPrijzenHaal(zicht());
+      { const eerste = box.querySelector(".kalkop [data-kald]"); if(eerste && eerste.dataset.kald < kamersOudGrens()) kamersOudHaal(eerste.dataset.kald).then(nieuw => { if(nieuw && modus === "nu") tekenNu(); }); }
     }
     bak.querySelectorAll("[data-agoudtoggle]").forEach(kn => kn.onclick = () => { agendaOudOpen = !agendaOudOpen; tekenNu(); });
     /* 30-10-2026 e: kalender tot 2 jaar vooruit, of weer een half jaar (bewaard op deze telefoon) */
@@ -13072,6 +13240,11 @@ function tekenMeer(){
     : instaNaam() ? `Deze naam klopt niet, dus gasten zien geen kaart "Mooie foto gemaakt?". Tik om hem te verbeteren.` : `Leeg: gasten zien geen kaart "Mooie foto gemaakt?".`);
   meerZet("mpHerkomst", herkomstAan() ? "Staat aan: in de agenda staat vóór de naam van een kamergast een rondje met B (Booking.com), A (Airbnb) of W (eigen website). Geen rondje: rechtstreeks geboekt of familie." : "Staat uit: geen rondjes met de herkomst in de agenda.");
   meerZet("meerHerkomst", herkomstAan() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpAgendaPrijzen", (instellingen.agenda_prijzen || "aan") !== "uit" ? "Staat aan: onder elke datum in de kalender staat klein de prijs per nacht van een kamer, uit MyTourist (die prijs gaat ook naar Booking.com). Tik op een datum voor de prijs per kamer, de hele finca en de prijsafspraken. Alleen jij en Loes zien het." : "Staat uit: geen prijzen in de kalender.");
+  meerZet("meerAgendaPrijzen", (instellingen.agenda_prijzen || "aan") !== "uit" ? "Uitzetten" : "Aanzetten");
+  meerZet("mpPrijsafspraak", PRIJSAFSPRAAK_RE.test(String(instellingen.prijsafspraak_link || "").trim()) ? "Eigen link naar een Google-document. Tik op een datum in de kalender en dan op Prijsafspraak bekijken."
+    : "Het document Prijsafspraken Finca KaYu in Drive (alleen voor jou te openen; Loes heeft er ook toegang toe nodig). Tik op Wijzigen voor een ander document.");
+  { const k = KAL_TERUG_KEUZES.find(x => x.waarde === String(kalTerugMax())); meerZet("mpAgendaTerug", kalTerugMax() === 7 ? "De kalender begint een week terug." : `Je kunt tot ${k ? k.label.toLowerCase() : "een jaar"} terug. Schuif helemaal naar links, dan komt er telkens een maand bij.`); }
   meerZet("mpKamerWissel", kwAan() ? "Staat aan: in het profiel van een kamergast tik je op Kamer om een andere kamer te kiezen of met een andere gast te ruilen. Bij een boeking uit MyTourist zet je de kamer daar daarna zelf om; Let op zegt het." : "Staat uit: geen knop voor een andere kamer in het profiel.");
   meerZet("meerKamerWissel", kwAan() ? "Uitzetten" : "Aanzetten");
   meerZet("mpObMelding", meldingOntbijtAan() ? "Staat aan: bestelt, wijzigt of zegt een gast een ontbijt af, dan staat dat in Berichten (de teller rechtsboven op Vandaag) tot je op Gezien tikt." : "Staat uit: een bestelling van een gast staat alleen in de ontbijtlijst (labeltje nieuw via gast), en als hij na morgen is ook onder Later in Let op.");
@@ -14196,6 +14369,26 @@ function kiesUit(kop, keuzes, huidig){
     /* geen focusrand op de eerste keuze (die leek dan ook gekozen) */
     if(document.activeElement && bak.contains(document.activeElement)) document.activeElement.blur();
   });
+}
+/* 28-11-2026: prijzen in de agenda aan of uit, en hoe ver terug */
+async function agendaPrijzenWissel(){
+  const aan = (instellingen.agenda_prijzen || "aan") !== "uit";
+  if(!confirm(aan ? "Uitzetten? Dan staan er geen prijzen meer in de kalender." : "Aanzetten? Onder elke datum in de kalender staat dan klein de prijs per nacht uit MyTourist.")) return;
+  await bewaarInstelling("agenda_prijzen", aan ? "uit" : "aan");
+}
+async function wijzigPrijsafspraak(){
+  const t = prompt("Link naar het Google-document met de prijsafspraken (in Google Docs: Delen, Link kopiëren). Laat het vak leeg voor het vaste document Prijsafspraken Finca KaYu.", String(instellingen.prijsafspraak_link || ""));
+  if(t === null) return;
+  const v = t.trim();
+  if(v && !PRIJSAFSPRAAK_RE.test(v)){ alert("Dit lijkt geen link naar een Google-document. Hij begint met https://docs.google.com/"); return; }
+  if(v === String(instellingen.prijsafspraak_link || "").trim()) return;
+  await bewaarInstelling("prijsafspraak_link", v);
+}
+async function wijzigAgendaTerug(){
+  const nu = String(kalTerugMax()), w = await kiesUit("Hoe ver terug in de kalender?", KAL_TERUG_KEUZES, nu);
+  if(!w || w === nu) return;
+  kalTerugExtra = 0; kalScroll = null; /* opnieuw beginnen bij vandaag */
+  await bewaarInstelling("agenda_terug", w);
 }
 async function bewaarInstelling(sleutel, waarde){
   const oud = instellingen[sleutel]; instellingen[sleutel] = waarde; tekenMeer(); if(modus === "nu") tekenNu();
@@ -16751,9 +16944,11 @@ function zetModus(m){
 async function mtSchrijven(body){
   if(alsPersoneel()) return { data:null, error:{ message: NIET_VOOR_PERSONEEL } }; /* 27-11-2026 c */
   if(!db.functions) return { data:null, error:{ message:"Niet beschikbaar in deze versie" } };
+  mtSchrijfBezig++; /* 28-11-2026: geen prijsronde tegelijk (MyTourist: hoogstens 10 aanroepen per 10 seconden) */
   try { const r = await db.functions.invoke("mytourist-schrijven", { body }); if(r.error) return { data:null, error:r.error };
     if(r.data && r.data.fout) return { data:null, error:{ message:r.data.fout } }; return { data:r.data, error:null }; }
   catch(e){ return { data:null, error:{ message:String(e && e.message || e) } }; }
+  finally { mtSchrijfBezig--; }
 }
 /* 16-11-2026 d (Bart): bij een actie die even duurt staat er midden in beeld "even geduld", boven alle vensters, tot het klaar is.
    Pas na een halve seconde (snelle acties flitsen niet); zolang het er staat, kun je niet nog eens tikken. Genest mag: de tekst van de
@@ -17259,6 +17454,9 @@ if(NIEUW){
     if(w === "barlampfotos"){ openInfoFotos(); return; }
     if(w === "hlfotos" && HL_GROEPEN.includes(kn.dataset.hlgroep)){ openInfoFotos(kn.dataset.hlgroep); return; } /* 23-11-2026 a */
     if(w === "herkomst"){ herkomstWissel(); return; }
+    if(w === "agendaprijzen"){ agendaPrijzenWissel(); return; } /* 28-11-2026 */
+    if(w === "agendaterug"){ wijzigAgendaTerug(); return; }
+    if(w === "prijsafspraak"){ wijzigPrijsafspraak(); return; }
     if(w === "kamerwissel"){ kwWissel("kamer_wissel"); return; }
     if(w === "obmelding"){ meldingWissel("ontbijt"); return; }
     if(w === "brmelding"){ meldingWissel("broodjes"); return; }
@@ -21787,7 +21985,7 @@ async function startPersoneelLink(code){
   meld(""); await naarApp_(true);
 }
 async function personeelFunctie(body){
-  if(!db.functions) return { fout: TESTVERSIE ? "Op de testsite kan dit niet (er wordt niets opgeslagen)." : "Niet beschikbaar in deze versie." };
+  if(!db.functions || TESTVERSIE) return { fout: TESTVERSIE ? "Op de testsite kan dit niet (er wordt niets opgeslagen)." : "Niet beschikbaar in deze versie." };
   try { const r = await db.functions.invoke("personeel", { body });
     if(r.data && r.data.fout) return { fout: r.data.fout };
     if(r.error){ let m = r.error.message || String(r.error); try { const j = await r.error.context.json(); if(j && j.fout) m = j.fout; } catch(e){} return { fout: m }; }
