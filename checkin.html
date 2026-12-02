@@ -228,6 +228,7 @@
   <p class="foot">Finca KaYu &middot; Coín, Málaga</p>
 </div>
 
+<script src="datumkiezer.js?v=01122026a"></script>
 <script>
 var T = {
 nl: {
@@ -1385,6 +1386,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
   function vertaal(){
     document.documentElement.lang = taal;
     $('taalKeuze').value = taal;
+    if (window.DatumKiezer) DatumKiezer.ververs(); /* 01-12-2026 a: datums in de nieuwe taal */
     [].forEach.call($('taalKeuze').options, function(o){ if (!o.getAttribute('data-eigen')) o.setAttribute('data-eigen', o.textContent); o.textContent = o.getAttribute('data-eigen') + (taal === 'nl' && TAAL_NL[o.value] ? ' (' + TAAL_NL[o.value] + ')' : ''); });
     document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
     document.querySelectorAll('select[data-land]').forEach(vulLandSelect);
@@ -1795,7 +1797,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
      Alleen op de telefoon van de gast (localStorage), per link, hooguit 3 dagen, en gewist na het versturen.
      Handtekeningen worden niet bewaard. Gaat er iets mis met opslaan of teruglezen, dan werkt het formulier gewoon zoals voorheen. */
   var CONCEPT = CODE ? 'kayu_concept_' + CODE + (aanvraag ? '_a' : '') : '', conceptKlaar = false, conceptTimer = null;
-  function conceptVelden(){ return [].slice.call(document.querySelectorAll('#personen input, #personen select, #verblijfKaart input, #verblijfKaart select')).filter(function(el){ return el.id && el.type !== 'hidden'; }); }
+  function conceptVelden(){ return [].slice.call(document.querySelectorAll('#personen input, #personen select, #verblijfKaart input, #verblijfKaart select')).filter(function(el){ return el.id && el.type !== 'hidden' && !el.classList.contains('dkveld'); }); } /* 01-12-2026 a: het zichtbare datumvakje niet in de kladversie */
   function conceptBewaar(){
     if (!CONCEPT || conceptKlaar || modus === 'dicht') return;
     var t0 = Date.now(); try { var oud = JSON.parse(localStorage.getItem(CONCEPT) || 'null'); if (oud && oud.modus === modus && oud.t) t0 = oud.t; } catch(e){}
@@ -2100,6 +2102,9 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
   }
   if (aanvraag){
     $('aAankomst').min = vandaagIso(); $('aVertrek').min = vandaagIso(); $('aAankomst').max = plusDagen(vandaagIso(), 365);
+    /* 01-12-2026 a (Bart): aankomst en vertrek in één kalender (datumkiezer.js), met dezelfde grenzen als verblijfFout */
+    if (window.DatumKiezer) DatumKiezer.koppel($('aAankomst'), $('aVertrek'), { taal: function(){ return taal === 'en' ? 'en-GB' : taal === 'no' ? 'nb' : taal; }, min: vandaagIso,
+      maxIn: function(){ return plusDagen(vandaagIso(), 365); }, maxNachten: 60 });
     $('aDier').addEventListener('change', function(){ $('aDierAantal_veld').hidden = !this.value; });
     $('aLengte').addEventListener('input', toonLengteMelding);
     $('aLengte').addEventListener('change', toonLengteMelding); /* ook na het terugzetten van een bewaard formulier */
