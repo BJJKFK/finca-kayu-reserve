@@ -1832,6 +1832,69 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
 
   /* ---------- versturen ---------- */
   function waarde(p, f){ var el = $(p + f); return el ? el.value.trim() : ''; }
+  /* 04-12-2026 b (Bart: WhatsApp opende vaak niet de goede persoon, want nummers kwamen binnen zonder landnummer, en de app maakte er dan
+     +31 of alleen een + van): het landnummer komt er nu bij. Tik je in het vakje, dan staat het landnummer van het land van je adres (anders
+     je nationaliteit) er al; typ je zonder landnummer, dan zet het formulier het ervoor (zonder de 0 vooraan, behalve in Italië, San Marino
+     en Vaticaanstad, waar die bij het nummer hoort). Met + of 00 blijft het nummer van jezelf. Onbekend land: niets raden.
+     Bron landnummers: worldometers.info/country-codes (nagelezen 04-12-2026); bij +1-xxx (Noord-Amerika en Caribisch gebied) alleen de 1. */
+  var LANDNUMMER = {};
+  'ABW297,AFG93,AGO244,AIA1,ALB355,AND376,ARE971,ARG54,ARM374,ASM1,ATG1,AUS61,AUT43,AZE994,BDI257,BEL32,BEN229,BFA226,BGD880,BGR359,BHR973,BHS1,BIH387,BLM590,BLR375,BLZ501,BMU1,BOL591,BRA55,BRB1,BRN673,BTN975,BWA267,CAF236,CAN1,CHE41,CHL56,CHN86,CIV225,CMR237,COD243,COG242,COK682,COL57,COM269,CPV238,CRI506,CUB53,CUW599,CYM1,CYP357,CZE420,DEU49,DJI253,DMA1,DNK45,DOM1,DZA213,ECU593,EGY20,ERI291,ESH212,ESP34,EST372,ETH251,FIN358,FJI679,FLK500,FRA33,FRO298,FSM691,GAB241,GBR44,GEO995,GHA233,GIB350,GIN224,GMB220,GNB245,GNQ240,GRC30,GRD1,GRL299,GTM502,GUM1,GUY592,HKG852,HND504,HRV385,HTI509,HUN36,IDN62,IMN44,IND91,IRL353,IRN98,IRQ964,ISL354,ISR972,ITA39,JAM1,JOR962,JPN81,KAZ7,KEN254,KGZ996,KHM855,KIR686,KNA1,KOR82,KWT965,LAO856,LBN961,LBR231,LBY218,LCA1,LIE423,LKA94,LSO266,LTU370,LUX352,LVA371,MAC853,MAF590,MAR212,MCO377,MDA373,MDG261,MDV960,MEX52,MHL692,MKD389,MLI223,MLT356,MMR95,MNE382,MNG976,MNP1,MOZ258,MRT222,MSR1,MUS230,MWI265,MYS60,MYT262,NAM264,NCL687,NER227,NGA234,NIC505,NIU683,NLD31,NOR47,NPL977,NRU674,NZL64,OMN968,PAK92,PAN507,PER51,PHL63,PLW680,PNG675,POL48,PRI1,PRK850,PRT351,PRY595,PSE970,PYF689,QAT974,REU262,ROU40,RUS7,RWA250,SAU966,SDN249,SEN221,SGP65,SHN290,SLB677,SLE232,SLV503,SMR378,SOM252,SPM508,SRB381,SSD211,STP239,SUR597,SVK421,SVN386,SWE46,SWZ268,SXM1,SYC248,SYR963,TCA1,TCD235,TGO228,THA66,TJK992,TKL690,TKM993,TLS670,TON676,TTO1,TUN216,TUR90,TUV688,TWN886,TZA255,UGA256,UKR380,URY598,USA1,UZB998,VAT379,VCT1,VEN58,VGB1,VIR1,VNM84,VUT678,WLF681,WSM685,YEM967,ZAF27,ZMB260,ZWE263'.split(',').forEach(function(x){ LANDNUMMER[x.slice(0, 3)] = x.slice(3); });
+  var TEL_NUL_HOUDT = { '39':1, '378':1, '379':1 };
+  /* review 04-12-2026 b: de 0 vooraan (het binnenlandse voorvoegsel) alleen weghalen bij landen die hem gebruiken (bron: Wikipedia, Trunk prefix,
+     Europa, Azië en Oceanië; Afrika en Zuid-Amerika stonden er niet bij, die dus niet). Bij een land zonder 0 vooraan (bijvoorbeeld Spanje)
+     betekent een 0 dat het een buitenlands nummer is: dan niets raden. Landen met een ander voorvoegsel (8, 06, 1, 01): zonder + niets raden. */
+  var TEL_NUL_WEG = {};
+  '355,43,32,387,359,385,358,33,995,49,353,389,373,382,31,40,381,421,386,46,41,90,380,44,61,64,93,880,855,62,98,972,81,962,856,60,95,850,977,92,63,966,82,94,886,66,998,84,971'
+    .split(',').forEach(function(c){ TEL_NUL_WEG[c] = 1; });
+  var TEL_ANDERS = { '1':1, '7':1, '36':1, '52':1, '370':1, '375':1, '976':1 };
+  var TEL_CODES = {}; Object.keys(LANDNUMMER).forEach(function(k){ TEL_CODES[LANDNUMMER[k]] = 1; });
+  function telCodeVan(d){ for (var n = 1; n <= 4; n++) if (TEL_CODES[d.slice(0, n)]) return d.slice(0, n); return ''; } /* landnummers beginnen nooit met een ander landnummer */
+  function telLandcode(p){ return LANDNUMMER[waarde(p,'pais')] || LANDNUMMER[waarde(p,'nacionalidad')] || ''; }
+  function telNorm(v, cc){
+    var s = String(v || '').normalize('NFKC').trim().replace(/\(0\)/g, '');
+    if (!s) return '';
+    /* letters, een / of andere tekens (bijvoorbeeld twee nummers, "whatsapp", andere cijfers): laten zoals getypt */
+    if (/[^0-9\s+().\-]/.test(s)) return s;
+    /* typt de gast na het voorgevulde landnummer zelf nog een heel nummer (+.. of 00..), dan geldt dat; een + midden in telt vanaf die + */
+    var achter = cc && s.indexOf('+' + cc) === 0 ? s.slice(cc.length + 1).trim() : null; /* wat de gast achter het voorgevulde landnummer typte */
+    if (achter !== null && (achter.charAt(0) === '+' || achter.indexOf('00') === 0)) s = achter;
+    if (s.lastIndexOf('+') > 0) s = s.slice(s.lastIndexOf('+'));
+    var d = s.replace(/\D/g, ''), plus = s.charAt(0) === '+';
+    if (!d) return '';
+    if (!plus && d.indexOf('00') === 0){ plus = true; d = d.slice(2); }
+    if (plus){
+      var c = telCodeVan(d);
+      if (c && d.length <= c.length) return '';
+      if (c && d.charAt(c.length) === '0'){
+        if (TEL_NUL_WEG[c]) d = c + d.slice(c.length + 1);
+        /* een 0 na het landnummer van een land zonder 0 vooraan (bv. "+34 06...": een Nederlands nummer achter het voorgevulde +34): niets raden */
+        else if (!TEL_NUL_HOUDT[c]) return achter !== null ? achter : s;
+      }
+      return '+' + d;
+    }
+    if (!cc || TEL_ANDERS[cc]) return s;
+    if (d.charAt(0) === '0'){ if (TEL_NUL_WEG[cc]) d = d.slice(1); else if (!TEL_NUL_HOUDT[cc]) return s; }
+    return d ? '+' + cc + d : '';
+  }
+  /* zichtbaar in het vakje: met een spatie na het landnummer, zodat de gast het ziet */
+  function telToon(n, cc){ return cc && n.indexOf('+' + cc) === 0 && n.length > cc.length + 1 ? '+' + cc + ' ' + n.slice(cc.length + 1) : n; }
+  /* review 04-12-2026 b: telefoon telt als ingevuld als er na het netjes maken iets overblijft (alleen "+34 " telt niet) */
+  function gevuld(p, f){ return f === 'telefono' ? telNorm(waarde(p, f), telLandcode(p)).replace(/\D/g, '').length >= 6 : !!waarde(p, f); } /* minstens 6 cijfers: "0" of "+34" telt niet */
+  function telVak(el){ return el && el.id && /^p\d+_telefono$/.test(el.id) ? el : null; }
+  form.addEventListener('focusin', function(e){
+    var el = telVak(e.target); if (!el || el.value.trim()) return;
+    var cc = telLandcode(el.id.replace(/telefono$/, '')); if (!cc) return;
+    el.value = '+' + cc + ' ';
+    try { el.setSelectionRange(el.value.length, el.value.length); } catch(x){}
+  });
+  function telNetjes(e){
+    var el = telVak(e.target); if (!el) return;
+    var cc = telLandcode(el.id.replace(/telefono$/, '')), n = telNorm(el.value, cc);
+    var toon = telToon(n, cc); if (toon !== el.value) el.value = toon;
+  }
+  form.addEventListener('focusout', telNetjes);
+  form.addEventListener('change', telNetjes);
+  window.__tel = { norm: telNorm, code: LANDNUMMER, nulWeg: TEL_NUL_WEG };
   /* 03-10-2026 a: het e-mailadres zelf controleren, met dezelfde regel als de database (camper_aanvraag_zet).
      Spaties tellen niet mee (een iPhone zet er soms een tussen). Voorheen keurde alleen de database het af en zag de gast
      alleen "Opslaan is niet gelukt" (Italiaanse campers, 03-10-2026). */
@@ -1853,14 +1916,14 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     if (!zelfde && gemeenteNodig(p) && !$(p + 'codigoMunicipio_veld').hidden) verplicht.push('codigoMunicipio'); /* 21-10-2026 e */
     if (hoofd) verplicht = verplicht.concat(['telefono','correo']);
     for (var k = 0; k < verplicht.length; k++){
-      if (!waarde(p, verplicht[k])){ var leeg = verplicht[k] === 'fechaNacimiento' ? gebVeld(p) : $(p + verplicht[k]), naamV = veldNaam(leeg);
+      if (!gevuld(p, verplicht[k])){ var leeg = verplicht[k] === 'fechaNacimiento' ? gebVeld(p) : $(p + verplicht[k]), naamV = veldNaam(leeg);
         return { tekst: naamV ? t('fNogInP', { n:nr, veld:naamV }) : t('fOnvolledig', { n:nr }), veld: leeg }; }
     }
     if (jaren === null || !echteDatum(geb) || geb > vandaag || jaren > 120) return { tekst: t('fDatum', { n:nr }), veld: echteDatum(geb) ? ($(p + 'gebJ') || gebVeld(p)) : gebVeld(p) };
     if (hoofd && jaren < 18) return { tekst: t('fHoofd18'), veld: gebVeld(p) };
     if (tipo === 'GEEN' && jaren >= 14) return { tekst: t('fDoc14', { n:nr }), veld: $(p + 'tipoDocumento') };
     if (tipo === 'NIF' && !waarde(p,'apellido2')) return { tekst: t('fAchternaam2', { n:nr }), veld: $(p + 'apellido2') };
-    if (!hoofd && !zelfde && !waarde(p,'telefono') && !waarde(p,'correo')) return { tekst: t('fContact', { n:nr }), veld: $(p + 'telefono') };
+    if (!hoofd && !zelfde && !gevuld(p,'telefono') && !waarde(p,'correo')) return { tekst: t('fContact', { n:nr }), veld: $(p + 'telefono') };
     if (!zelfde && mailWaarde(p) && !MAIL_RE.test(mailWaarde(p))) return { tekst: t('fMail', { n:nr }), veld: $(p + 'correo') };
     if (jaren < 18 && !waarde(p,'parentesco')) return { tekst: t('fRelatie', { n:nr }), veld: $(p + 'parentesco') };
     if (tekentZelf(p) && (!pads[p] || !pads[p].heeftInkt())) return { tekst: t('fAHb'), veld: pads[p] ? pads[p].pad : null, pad: !!pads[p] };
@@ -1906,7 +1969,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
         soporte_documento: (tp === 'NIF' || tp === 'NIE') ? waarde(q,'soporteDocumento').toUpperCase().replace(/\s+/g,'') : null,
         fecha_nacimiento: waarde(q,'fechaNacimiento'), nacionalidad: waarde(q,'nacionalidad'), sexo: waarde(q,'sexo'),
         direccion: zf ? null : waarde(aq,'direccion'), municipio: zf ? null : waarde(aq,'municipio'), codigo_postal: zf ? null : waarde(aq,'codigoPostal'), pais: zf ? null : waarde(aq,'pais'),
-        telefono: zf ? null : (waarde(aq,'telefono') || null), correo: zf ? null : (mailWaarde(aq) || null), adres_van_1: zf,
+        telefono: zf ? null : (telNorm(waarde(aq,'telefono'), telLandcode(aq)) || null), /* 04-12-2026 b: met landnummer */ correo: zf ? null : (mailWaarde(aq) || null), adres_van_1: zf,
         codigo_municipio: zf || !gemeenteNodig(aq) ? null : (waarde(aq,'codigoMunicipio') || null), /* 21-10-2026 e */
         parentesco: jr < 18 ? waarde(q,'parentesco') : null,
         handtekening: aanvraag ? (j === 1 ? hbPad.afbeelding() : null) : (tekentZelf(q) ? pads[q].afbeelding() : null)

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="01-12-2026 b"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="04-12-2026 b"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -608,6 +608,8 @@
   .knoprij button.dicht{background:#FCE8E6;border-color:var(--rood);color:var(--rood)}
   .knoprij button.nood{background:var(--rood);border-color:var(--rood);color:#FFFFFF}
   /* bericht aan alle gasten: rode balk bovenaan de gastenpagina */
+  /* 04-12-2026 b: camper op een noodplek */
+  #gast .noodplekmelding{background:#FEF7E0;border:1px solid #F9D88C;color:#202124;border-radius:var(--r);padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.45;font-weight:500}
   #gast .noodbalk{background:var(--rood);color:#FFFFFF;border-radius:var(--r);padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.45}
   #gast .noodbalk b{display:block;font-size:13px;letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px}
   #gast .noodbalk small{display:block;margin-top:6px;font-size:12px;opacity:.85}
@@ -2738,6 +2740,8 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
       <button class="meerrij" data-meer="bMededeling"><span><b id="meerMededeling">Bericht aan alle gasten</b><small id="mpMededeling"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
       <button class="meerrij" data-meer="bAank"><span><b id="meerAank">Aankondiging</b><small id="mpAank"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
       <div class="meerinst"><span><b>Aankondiging ook voor wie die dag vertrekt</b><small id="mpAankVertrek"></small></span><button type="button" class="meerzet" data-meer="aankvertrek" id="meerAankVertrek"></button></div>
+      <!-- 04-12-2026 b (Bart: "dit kan voor sommige mensen een reden zijn om 1 nachtje langer te blijven"): ook wie eerder vertrekt -->
+      <div class="meerinst"><span><b>Uitnodiging ook voor wie eerder vertrekt</b><small id="mpAankEerder"></small></span><button type="button" class="meerzet" data-meer="aankeerder" id="meerAankEerder"></button></div>
     </div>
     <!-- 05-11-2026 c: gastenboek onder de tegel Gasten, standaard aan -->
     <div class="meerkaart">
@@ -3649,7 +3653,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   </div>
 </div></dialog>
 
-<script src="teksten.js?v=23112026c"></script>
+<script src="teksten.js?v=04122026b"></script>
 <script src="datumkiezer.js?v=01122026a"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -3923,6 +3927,16 @@ function proefDb(){
       if(r.aantal <= 0){ rs.splice(rs.indexOf(r), 1); logboek("consumpties", "delete", [oud], null); bewaar(); return { data:{ weg:true }, error:null }; }
       logboek("consumpties", "update", [oud], [kopie(r)]); bewaar(); return { data:{ aantal:r.aantal }, error:null }; }
     if(naam === "gast_taal_zet"){ const l = rijen("gast_links").find(x => x.nr === p.p_nr); if(l){ l.taal = p.p_taal; bewaar(); } return { data:{ ok:true }, error:null }; }
+    /* 04-12-2026 a: tetrissen op het camperveld, met dezelfde regel als de database (camperIndelingPlan) */
+    if(naam === "camper_plek_voorstel" || naam === "camper_plek_vrijmaken"){
+      const plan = camperIndelingPlan(rijen("boekingen"), { vandaag: iso(new Date()), vrij: plekVrij(), maxl: maxLengte() }, p.p_van, p.p_tot, p.p_naam);
+      if(!plan) return { data:{ fout:"vol" }, error:null };
+      if(naam === "camper_plek_voorstel") return { data:{ plek: plan.plek, schuiven: plan.schuif.length }, error:null };
+      plan.schuif.forEach(x => { const r = rijen("boekingen").find(b => String(b.id) === String(x.id) && b.plek === x.van); if(r) r.plek = x.naar;
+        rijen("gast_links").filter(l => String(l.nr) === String(x.id) && l.kamer === x.van).forEach(l => { l.kamer = x.naar; }); });
+      bewaar();
+      return { data:{ ok:true, plek: plan.plek, schuiven: plan.schuif.length }, error:null };
+    }
     if(naam === "poets_lijst") return { data:{ fout:"onbekend" }, error:null }; /* 15-11-2026 f: de poetspagina werkt hier niet; netjes melden in plaats van vastlopen */
     /* 25-10-2026 d: de aangepaste handleiding voor de gastenpagina in de proefversie */
     /* 27-11-2026 c: in de proefversie ben je Bart; met ?als=personeel zie je de app zoals een medewerker (alleen in dit tabblad) */
@@ -3974,7 +3988,7 @@ const db = PROEF ? proefDb() : !TESTVERSIE ? echteDb : (() => {
   /* 15-11-2026 (Bart: "geen risico dat testen onze administratie beïnvloedt"): de testversie schrijft niets meer in de echte database.
      Weg: de uitzondering voor checkin_status van 26-09-2026 (Gecontroleerd zette een kamergast in de SES-wachtrij, ses_modus echt) en
      poets_lijst (zet poets_links.laatst_gezien). Wachtwoord wijzigen of opvragen kan hier ook niet. Alleen functies die echt alleen lezen. */
-  const LEES_RPC = new Set(["gast_ontbijt", "gast_checkin_lees", "camper_aanvraag_lees", "gast_samen_links", "gast_verleng_info", "gast_teksten_lees", "gast_datum_info", "gast_rad", "gast_prijzen", "gast_foto", "gast_info", "gast_info_fotos", "mijn_account"]); /* 20-11-2026 d: gast_foto alleen lezen; gast_foto_zet niet (de testsite houdt de foto in het tabblad) */
+  const LEES_RPC = new Set(["gast_ontbijt", "gast_checkin_lees", "camper_aanvraag_lees", "gast_samen_links", "gast_verleng_info", "gast_teksten_lees", "gast_datum_info", "gast_rad", "gast_prijzen", "gast_foto", "gast_info", "gast_info_fotos", "mijn_account", "camper_plek_voorstel"]); /* 20-11-2026 d: gast_foto alleen lezen; gast_foto_zet niet (de testsite houdt de foto in het tabblad) */
   const geenAuth = async () => ({ data:null, error:{ message:"Testversie: alleen kijken, er wordt niets opgeslagen" } });
   /* 15-11-2026 e (Bart: "laat me daarna de complete versie beoordelen"): btw, beoordelen en afsluiten kun je op de testsite proberen.
      Dat komt alleen in dit tabblad (sessionStorage), nooit in de database. */
@@ -4041,6 +4055,10 @@ if(TESTVERSIE){ (() => { const b = document.createElement("div"); b.id = "testba
 
 const VAST = Array.from({length:10}, (_,i) => `Pitch ${i+1}`);
 const NOOD = ["Pitch bocht","Boven 1","Boven 2","Boven 3","Boven 4"];
+/* 04-12-2026 b (Bart: "de bocht ligt op het camperveld"): alleen Boven 1-4 is de parkeerplaats van de B&B; de melding voor de gast, de kaart van de
+   kamergasten en de WhatsApp-tekst gelden alleen daar. De bocht is een noodplek óp het camperveld (gewone camperinstructies). */
+const PARKEERPLAATS_BB = NOOD.filter(p => /^Boven \d$/.test(p));
+const opParkeerplaats = p => PARKEERPLAATS_BB.includes(p);
 const PLEKKEN = [...VAST, ...NOOD];
 const KORT = {"Pitch bocht":"B","Boven 1":"b1","Boven 2":"b2","Boven 3":"b3","Boven 4":"b4"};
 const TARIEF = 22, EXTRA = 3, STROOM = 3, INBEGREPEN = 3;
@@ -5164,7 +5182,9 @@ const HL_KAART = "plattegrond.jpg";
    kamergasten, het gastenverblijf en groepen krijgen dezelfde kaart met de route van de entree naar de P; zelfde groep plek, zelfde aan/uit */
 const HL_KAART_BB = "plattegrond-bb.jpg";
 const HL_MAAT = { [HL_KAART]: [900, 1076], [HL_KAART_BB]: [900, 1076] };
-const hlKaartBB = () => !!(gastData && gastData.kamer && !isCamperPlek(gastData.kamer));
+/* 04-12-2026 b (Bart): een camper op een noodplek (de parkeerplaats van de B&B) krijgt de kaart van de kamergasten, anders rijdt hij naar het camperveld */
+const hlNoodplek = () => !!(gastData && gastData.kamer && opParkeerplaats(gastData.kamer));
+const hlKaartBB = () => !!(gastData && gastData.kamer && (!isCamperPlek(gastData.kamer) || hlNoodplek()));
 const hlVastB = v => v && v.bestand === HL_KAART && hlKaartBB() ? Object.assign({}, v, { bestand: HL_KAART_BB, klein: HL_KAART_BB.replace(/\.jpg$/, "-k.jpg") }) : v;
 const hlTitel = g => g === "plek" && hlKaartBB() ? ((HL_TEKST[gastTaal] || HL_TEKST.en).plek.titelKamer || hlT(g).titel) : hlT(g).titel;
 /* kaart en legenda in één venster, ook op een klein scherm: past het niet, dan wordt de kaart iets lager (nooit lager dan 180 px) */
@@ -7055,7 +7075,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "01-12-2026 b";
+const VERSIE = "04-12-2026 b";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -7576,7 +7596,9 @@ function tekenGastWacht(){
   const tk = TK(gastTaal), route = (window.TEKSTEN && window.TEKSTEN.ROUTE) || "";
   const talen = `<div class="gkopbar"><span class="logovak"><img class="glogo" src="logo.png" alt="Finca KaYu" width="370" height="197"></span><div class="gtaal">${gIcoon("bol")}<select data-gtaal="1" aria-label="Taal">` +
     Object.keys(GT).map(l => `<option value="${l}"${l === gastTaal ? " selected" : ""}>${taalOptie(l)}</option>`).join("") + `</select></div></div>`;
-  bak.innerHTML = `<div class="gkop">${talen}</div><div class="dag akkoord" style="margin-top:14px"><b style="display:block;font-size:16px;font-weight:600;margin-bottom:6px">${t.wachtKop}</b>` +
+  /* review 04-12-2026 b: ook vóór aankomst (wachtpagina) zien dat hij op de parkeerplaats van de B&B staat */
+  const nood = isCamperPlek(gastData.kamer) && opParkeerplaats(gastData.kamer) ? `<div class="noodplekmelding" role="note" data-noodplek="1" style="margin-top:14px">📍 ${vrij(noodplekZin(gastTaal))}</div>` : "";
+  bak.innerHTML = `<div class="gkop">${talen}</div>${nood}<div class="dag akkoord" style="margin-top:14px"><b style="display:block;font-size:16px;font-weight:600;margin-bottom:6px">${t.wachtKop}</b>` +
     `<p style="margin:0 0 12px">${t.wachtTekst(taalDatum(iso(g), gastTaal))}</p>` +
     (route ? `<a class="groute" href="${route}" target="_blank" rel="noopener">${t.route}</a>` + routeStopHtml() : "") + `</div>` + datumKnopHtml() +
     /* 13-11-2026 e: de huisregels (zonder poortcode en wifi) staan nu op de wachtpagina zelf, onder het oranje kader; bij een QR-gast de WhatsApp-knop erboven */
@@ -7933,7 +7955,8 @@ function gastInfoHtml(klap){
     const voor = regels.slice(0, i >= 0 ? i : regels.length).map(String);
     /* 21-11-2026 a (Bart, voorstel B): In het kort met Poort, Je plek, Kinderen (👧), Honden (🐕), Honesty bar en Eten en drinken, elk met
        een kopje op een eigen regel ("\n" in de regel); Het terrein (🏕️) is eruit. Staat het rad aan, dan als laatste "Win een prijs" (RAD_KORT). */
-    const top = voor.filter(x => /^(⏰|📍|🚪|🚐|🌐|🏕️|🍽️|🍺|👧|🐕)/.test(x));
+    /* 04-12-2026 b: op een noodplek niet "🚐 Je plek" (naar beneden naar het camperveld): de melding bovenaan en de rij Parkeren zeggen waar hij staat */
+    const top = voor.filter(x => /^(⏰|📍|🚪|🚐|🌐|🏕️|🍽️|🍺|👧|🐕)/.test(x) && !(hlNoodplek() && /^🚐/.test(x)));
     if(gastRadAan()){ const rk = RAD_KORT[gastTaal] || RAD_KORT.en; top.push(`🎡 *${rk.kop}*\n${rk.tekst}`); }
     if(!klapCamper) lijst = [kop, ...top, ...lijst];
     else {
@@ -7953,7 +7976,9 @@ function gastInfoHtml(klap){
       if(url) rijen.push(rij("pijl", "route", (GT[gastTaal] || GT.nl).route.replace(/,\s*/, " "), hl.routeSub, `<a class="hlpil" href="${escA(url)}" target="_blank" rel="noopener">${esc(hl.openen)}</a>`));
       rijen.push(rij("speld", "vijfsprong", hlT("vijfsprong").kop, hlT("vijfsprong").sub, hlFotoKnop("vijfsprong")));
       if(poort && w("poortcode")) rijen.push(rij("kluis", "poort", hlT("poort").kop + " " + w("poortcode"), hlT("poort").sub, hlFotoKnop("poort")));
-      rijen.push(rij("van", "plek", hlT("plek").kop, hlT("plek").sub, hlFotoKnop("plek")));
+      /* 04-12-2026 b: op een noodplek de rij Parkeren zoals bij de kamers (na de poort links, kaart naar de parkeerplaats) */
+      rijen.push(hlNoodplek() ? rij("parkeer", "plek", hlTitel("plek"), hlT("plek").subKamer || HL_TEKST.en.plek.subKamer, hlFotoKnop("plek"))
+        : rij("van", "plek", hlT("plek").kop, hlT("plek").sub, hlFotoKnop("plek")));
       if(wifi && w("wifi_wachtwoord")) rijen.push(rij("wifi", "wifi", label(wifi) + (w("wifi_netwerk") ? ": " + w("wifi_netwerk") : ""), w("wifi_wachtwoord"),
         `<button type="button" class="hlpil" data-hrkopieer="${escA(w("wifi_wachtwoord"))}">${esc(hl.kopieer)}</button>`));
       if(tijden.length) rijen.push(rij("cal", "tijden", label(tijden[0]) + " " + tijd(tijden[0]), tijden[1] ? label(tijden[1]) + " " + tijd(tijden[1]) : "", ""));
@@ -8113,6 +8138,9 @@ function tekenGast(){
       `<span>${plek ? plek.charAt(0).toUpperCase() + plek.slice(1) + " · " : ""}${datums.replace(/ /g, "\u00a0")}</span></p>${taalKnop}</div></div>` + camStatusHtml()
     : `<div class="gkop">` + talen + `<div class="gnav">` + gastTabs().map(x => `<button data-gtab="${x}" class="${x===gastTab?"aan":""}">${t.tabs[x]}</button>`).join("") + `</div></div>` +
       camWieHtml(`<p class="wie">${t.hoi}${naam ? " " + naam : ""}${plek ? " · " + plek : ""} · ${datums}</p>`)); /* 20-11-2026 d: rondje met de foto */
+  /* 04-12-2026 b (Bart): staat een camper op een noodplek, dan bovenaan in zijn eigen taal dat hij boven op de parkeerplaats staat
+     (het welkomstbericht en de handleiding noemen het camperveld beneden); niet meer na vertrek */
+  if(camper && opParkeerplaats(gastData.kamer) && !weg) h += `<div class="noodplekmelding" role="note" data-noodplek="1">📍 ${vrij(noodplekZin(gastTaal))}</div>`;
   const statusRegel = o => !camper || !o.status ? "" : `<div class="melding ${o.status === "ok" ? "goed" : ""}" style="margin-top:8px">${o.status === "ok" ? t.beschikbaar : o.status === "nee" ? t.nietBeschikbaar : t.aangevraagd}</div>`;
   const a = gastData.aankondiging;
   const aankHtml = () => {
@@ -9181,7 +9209,52 @@ const kLater = k => kEerder(k) && k.uit > k.uitMt;
 /* telefoon van een kamergast (kamer_vinkjes.telefoon, sinds 22-09-2026); opgeslagen met landcode, bijv. +31612345678 */
 const kTel = k => (vinkjes[k.nr] && vinkjes[k.nr].telefoon) ? String(vinkjes[k.nr].telefoon).trim() : "";
 const kTelWa = k => waNummer(kTel(k));
-const telNormaal = t => { let d = String(t || "").trim().replace(/[^\d+]/g, ""); if(!d) return null; if(d.indexOf("00") === 0) d = "+" + d.slice(2); if(d.charAt(0) !== "+"){ if(d.charAt(0) === "0") d = "+31" + d.slice(1); else d = "+" + d; } return d; };
+/* 04-12-2026 b (Bart: "het automatisch opslaan van de telefoonnummers werkt vaak nog niet"): een nummer zonder landnummer werd hier
+   +31 (begon het met 0) of kreeg alleen een + (618218522 werd +618218522, een Australisch nummer; 046702949805 van een Zweedse gast werd
+   +3146702949805). Nu: met cc (het landnummer van het land van de gast, uit de check-in) zoals het formulier (telNorm in checkin.html);
+   zonder cc alleen + of 00, of een Nederlands 06-nummer (06 en 8 cijfers); anders null (niet begrepen, dan vraagt de app het landnummer).
+   LANDNUMMER: zelfde lijst als in checkin.html (bron worldometers.info/country-codes, nagelezen 04-12-2026). */
+const LANDNUMMER = {};
+"ABW297,AFG93,AGO244,AIA1,ALB355,AND376,ARE971,ARG54,ARM374,ASM1,ATG1,AUS61,AUT43,AZE994,BDI257,BEL32,BEN229,BFA226,BGD880,BGR359,BHR973,BHS1,BIH387,BLM590,BLR375,BLZ501,BMU1,BOL591,BRA55,BRB1,BRN673,BTN975,BWA267,CAF236,CAN1,CHE41,CHL56,CHN86,CIV225,CMR237,COD243,COG242,COK682,COL57,COM269,CPV238,CRI506,CUB53,CUW599,CYM1,CYP357,CZE420,DEU49,DJI253,DMA1,DNK45,DOM1,DZA213,ECU593,EGY20,ERI291,ESH212,ESP34,EST372,ETH251,FIN358,FJI679,FLK500,FRA33,FRO298,FSM691,GAB241,GBR44,GEO995,GHA233,GIB350,GIN224,GMB220,GNB245,GNQ240,GRC30,GRD1,GRL299,GTM502,GUM1,GUY592,HKG852,HND504,HRV385,HTI509,HUN36,IDN62,IMN44,IND91,IRL353,IRN98,IRQ964,ISL354,ISR972,ITA39,JAM1,JOR962,JPN81,KAZ7,KEN254,KGZ996,KHM855,KIR686,KNA1,KOR82,KWT965,LAO856,LBN961,LBR231,LBY218,LCA1,LIE423,LKA94,LSO266,LTU370,LUX352,LVA371,MAC853,MAF590,MAR212,MCO377,MDA373,MDG261,MDV960,MEX52,MHL692,MKD389,MLI223,MLT356,MMR95,MNE382,MNG976,MNP1,MOZ258,MRT222,MSR1,MUS230,MWI265,MYS60,MYT262,NAM264,NCL687,NER227,NGA234,NIC505,NIU683,NLD31,NOR47,NPL977,NRU674,NZL64,OMN968,PAK92,PAN507,PER51,PHL63,PLW680,PNG675,POL48,PRI1,PRK850,PRT351,PRY595,PSE970,PYF689,QAT974,REU262,ROU40,RUS7,RWA250,SAU966,SDN249,SEN221,SGP65,SHN290,SLB677,SLE232,SLV503,SMR378,SOM252,SPM508,SRB381,SSD211,STP239,SUR597,SVK421,SVN386,SWE46,SWZ268,SXM1,SYC248,SYR963,TCA1,TCD235,TGO228,THA66,TJK992,TKL690,TKM993,TLS670,TON676,TTO1,TUN216,TUR90,TUV688,TWN886,TZA255,UGA256,UKR380,URY598,USA1,UZB998,VAT379,VCT1,VEN58,VGB1,VIR1,VNM84,VUT678,WLF681,WSM685,YEM967,ZAF27,ZMB260,ZWE263".split(",").forEach(x => { LANDNUMMER[x.slice(0, 3)] = x.slice(3); });
+const TEL_NUL_HOUDT = { "39":1, "378":1, "379":1 };
+/* review 04-12-2026 b: zelfde regels als telNorm in checkin.html: de 0 alleen weg bij landen met 0 vooraan (TEL_NUL_WEG, bron Wikipedia Trunk
+   prefix), geen raden bij een ander voorvoegsel (TEL_ANDERS) of een 0 na het landnummer van een land zonder 0 vooraan; hier betekent dat null */
+const TEL_NUL_WEG = {}; "355,43,32,387,359,385,358,33,995,49,353,389,373,382,31,40,381,421,386,46,41,90,380,44,61,64,93,880,855,62,98,972,81,962,856,60,95,850,977,92,63,966,82,94,886,66,998,84,971".split(",").forEach(c => { TEL_NUL_WEG[c] = 1; });
+const TEL_ANDERS = { "1":1, "7":1, "36":1, "52":1, "370":1, "375":1, "976":1 };
+const TEL_CODES = new Set(Object.values(LANDNUMMER));
+const telCodeVan = d => { for(let n = 1; n <= 4; n++) if(TEL_CODES.has(d.slice(0, n))) return d.slice(0, n); return ""; };
+const telNormaal = (t, cc) => {
+  let s = String(t || "").normalize("NFKC").trim().replace(/\(0\)/g, "");
+  if(!s || /[^0-9\s+().\-]/.test(s)) return null;
+  const achter = cc && s.indexOf("+" + cc) === 0 ? s.slice(cc.length + 1).trim() : null;
+  if(achter !== null && (achter.charAt(0) === "+" || achter.indexOf("00") === 0)) s = achter;
+  if(s.lastIndexOf("+") > 0) s = s.slice(s.lastIndexOf("+"));
+  let d = s.replace(/\D/g, ""), plus = s.charAt(0) === "+";
+  if(!d) return null;
+  if(!plus && d.indexOf("00") === 0){ plus = true; d = d.slice(2); }
+  if(plus){
+    const c = telCodeVan(d);
+    if(c && d.length <= c.length) return null;
+    if(c && d.charAt(c.length) === "0"){ if(TEL_NUL_WEG[c]) d = c + d.slice(c.length + 1); else if(!TEL_NUL_HOUDT[c]) return null; }
+    return "+" + d;
+  }
+  if(cc && !TEL_ANDERS[cc]){
+    if(d.charAt(0) === "0"){ if(TEL_NUL_WEG[cc]) d = d.slice(1); else if(!TEL_NUL_HOUDT[cc]) return null; }
+    return d ? "+" + cc + d : null;
+  }
+  return /^06\d{8}$/.test(d) ? "+31" + d.slice(1) : null;
+};
+/* het oude zoeken (gastenboek, zoekbalk): een 0-nummer als Nederlands, zoals vroeger; alleen om te vinden, nooit om te bewaren (review 04-12-2026 b) */
+const telZoekNormaal = t => { let d = String(t || "").trim().replace(/[^\d+]/g, ""); if(!d) return null; if(d.indexOf("00") === 0) d = "+" + d.slice(2); if(d.charAt(0) !== "+"){ if(d.charAt(0) === "0") d = "+31" + d.slice(1); else d = "+" + d; } return d; };
+const telVraag = (wie, cc, oud, voorstel) => `Telefoonnummer van ${wie}, met landnummer (bijvoorbeeld +34 618 218 522). ${cc ? `Zonder landnummer zet ik er +${cc} voor (het land van de gast bij de check-in).` : "Een Nederlands 06-nummer maak ik +31."}${oud && voorstel !== oud ? ` Nu bewaard: ${oud}.` : ""} Leeg laten om te wissen:`;
+const TEL_NIET_BEGREPEN = "Nummer niet begrepen. Zet het landnummer ervoor, bijvoorbeeld +34 618 218 522 (Spanje) of +44 7809 210134 (Engeland).";
+/* landnummer van een gast: het land van het adres van persoon 1 bij de check-in, anders de nationaliteit ("" als niet bekend) */
+async function telLandVan(nr){
+  try {
+    const { data } = await db.from("checkin_personen").select("pais,nacionalidad,volgnr").eq("nr", String(nr)).order("volgnr").limit(1);
+    const p = data && data[0]; return p ? (LANDNUMMER[p.pais] || LANDNUMMER[p.nacionalidad] || "") : "";
+  } catch(e){ return ""; }
+}
 async function verversKamers(forceer){
   if(kamersBezig) return;
   if(!forceer && kamersTijd && Date.now() - kamersTijd < 5*60e3) return;
@@ -9534,7 +9607,13 @@ function berichtCamperWelkom(b){
   const c = { naam: b.naam, van: taalDatum(b.in, taal), tot: taalDatum(b.uit, taal), prijs: eur(bedrag(b)), nachten: n, personen: Number(b.personen)||1, stroom: !!st,
     link, pagina, aank: a ? aankTekst(a, "", taal) : "", totDag: taalTotDag(b.in, taal), brood: brTijden() /* 02-11-2026 a */ };
   /* 25-10-2026 d: de handleiding (na de eerste streep) zoals Bart hem in de app heeft aangepast */
-  return vulGeheim(metEigenHandleiding(t.camperWelkom(c), "camper", taal, c), instellingen, true).join("\n");
+  const regels = vulGeheim(metEigenHandleiding(t.camperWelkom(c), "camper", taal, c), instellingen, true);
+  /* 04-12-2026 b: op een noodplek direct onder de groet dat hij boven op de parkeerplaats staat */
+  if(opParkeerplaats(b.plek)){
+    const j = regels.findIndex(x => /^🚐/.test(String(x))); if(j >= 0) regels.splice(j, regels[j + 1] === "" ? 2 : 1); /* niet "naar beneden naar het camperveld" */
+    const i = regels.indexOf(""); regels.splice(i < 0 ? 1 : i + 1, 0, "📍 " + noodplekZin(taal), "");
+  }
+  return regels.join("\n");
 }
 
 function berichtKamerWelkom(k){
@@ -11329,7 +11408,7 @@ const gbPast = (g, z) => {
   if(/[a-z]/i.test(z)) return false;
   /* telefoon: ook als je 0031.., 06.. of +31 6.. typt (zo staat het nummer er niet altijd) */
   /* review c: beide kanten zoals de app nummers opslaat (telNormaal: 06.. wordt +316..), zodat +31 6.. ook een 06-nummer vindt */
-  const tel = String(g.tel || "").replace(/\D/g, ""), telN = String(telNormaal(g.tel) || "").replace(/\D/g, ""), zN = String(telNormaal(z) || "").replace(/\D/g, "");
+  const tel = String(g.tel || "").replace(/\D/g, ""), telN = String(telZoekNormaal(g.tel) || "").replace(/\D/g, ""), zN = String(telZoekNormaal(z) || "").replace(/\D/g, "");
   if(cijfers.length < 3) return false;
   return [cijfers, cijfers.replace(/^00/, ""), cijfers.replace(/^0(?!0)/, ""), zN].some(c => c.length >= 3 && (tel.includes(c) || telN.includes(c)));
 };
@@ -12583,6 +12662,50 @@ const AANK_VERTREKT = {
   no:"Dere reiser den dagen. Bli en natt til og spis sammen med oss!",
   sv:"Ni åker den dagen. Stanna en natt till och ät tillsammans med oss!", pl:"Tego dnia wyjeżdżacie. Zostańcie jeszcze jedną noc i zjedzcie z nami kolację!" };
 const aankVertrektZin = taal => AANK_VERTREKT[taal] || AANK_VERTREKT.en;
+/* 04-12-2026 b (Bart: "dit kan voor sommige mensen een reden zijn om 1 nachtje langer te blijven ... dat iedereen die er nou is, gewoon
+   die mededeling krijgt"): wie tussen vandaag en de avond hier is maar eerder vertrekt, staat ook in de lijst, met een WhatsApp zonder
+   link (op de eigen pagina staat de avond pas als het verblijf de avond bevat). Aan/uit in Meer, Gasten (instelling aank_eerder,
+   standaard aan). Tekst NL goedgekeurd door Bart (04-12-2026); aanspreekvorm per taal als in teksten.js. */
+const aankEerderAan = () => (instellingen.aank_eerder || "aan") !== "uit";
+const AANK_EERDER = {
+  nl:"Jullie vertrekken eerder. Zin om langer te blijven en gezellig mee te eten? Stuur ons even een berichtje, dan kijken we naar een plekje.",
+  en:"You're leaving before then. Fancy staying a bit longer and joining us for dinner? Just send us a message and we'll look for a place for you.",
+  de:"Ihr reist vorher ab. Habt ihr Lust, länger zu bleiben und gemütlich mitzuessen? Schickt uns kurz eine Nachricht, dann schauen wir nach einem Plätzchen für euch.",
+  es:"Os vais antes. ¿Os apetece quedaros más tiempo y cenar con nosotros? Mandadnos un mensaje y os buscamos un sitio.",
+  it:"Partite prima. Vi va di restare più a lungo e cenare con noi? Mandateci un messaggio e vi cerchiamo un posto.",
+  fr:"Vous partez avant la soirée. Envie de rester un peu plus longtemps et de dîner avec nous ? Envoyez-nous un petit message, nous vous chercherons une place.",
+  pt:"Vocês partem antes. Querem ficar mais tempo e jantar connosco? Enviem-nos uma mensagem e procuramos um lugar para vocês.",
+  cs:"Odjíždíte dřív. Máte chuť zůstat déle a povečeřet s námi? Napište nám zprávu a podíváme se po místě pro vás.",
+  fi:"Lähdette jo aiemmin. Haluaisitteko jäädä pidemmäksi aikaa ja syödä kanssamme? Lähettäkää meille viesti, niin katsomme teille paikan.",
+  no:"Dere reiser før den tid. Har dere lyst til å bli lenger og spise sammen med oss? Send oss en melding, så ser vi etter en plass til dere.",
+  sv:"Ni åker innan dess. Vill ni stanna längre och äta tillsammans med oss? Skicka ett meddelande till oss, så letar vi efter en plats åt er.",
+  pl:"Wyjeżdżacie wcześniej. Macie ochotę zostać dłużej i zjeść z nami kolację? Napiszcie do nas, a poszukamy dla was miejsca." };
+const aankEerderZin = taal => AANK_EERDER[taal] || AANK_EERDER.en;
+/* 04-12-2026 b (Bart: een camper kwam via de aanvraaglink op een noodplek "zonder dat deze knakker een berichtje heeft gehad"; "3 x ja"):
+   staat een camper op een noodplek (NOOD), dan staat dit bovenaan zijn gastenpagina, bovenaan het welkomstbericht en in de WhatsApp-knop
+   bij "Nieuwe camperboeking via de link". Tekst NL goedgekeurd door Bart (04-12-2026: "Ja, top"; nooit "noodplek" naar de gast: het is de
+   parkeerplaats van de B&B, een mooie plek); aanspreekvorm per taal als in teksten.js. */
+const NOODPLEK_ZIN = {
+  nl:"Jullie staan op de parkeerplaats van de B&B, voor het huis: na de poort ga je links. Het camperveld beneden is vol op jullie datums, maar dit is ook een hele mooie plek, met stroom en een prachtig uitzicht. De faciliteiten zijn alleen iets verder lopen.",
+  en:"You'll be staying at the B&B car park, in front of the house: turn left after the gate. The camper field down below is full on your dates, but this is a lovely spot too, with electricity and a beautiful view. The facilities are just a little further to walk.",
+  de:"Ihr steht auf dem Parkplatz des B&B, vor dem Haus: Nach dem Tor fahrt ihr nach links. Das Camperfeld unten ist in eurem Zeitraum voll, aber auch das ist ein sehr schöner Platz, mit Strom und einer herrlichen Aussicht. Nur bis zu den Einrichtungen ist es etwas weiter zu Fuß.",
+  es:"Estaréis en el aparcamiento del B&B, delante de la casa: después de la puerta, girad a la izquierda. En vuestras fechas el campo de las autocaravanas de abajo está completo, pero este también es un sitio muy bonito, con electricidad y unas vistas preciosas. Solo las instalaciones quedan un poco más lejos a pie.",
+  it:"Starete nel parcheggio del B&B, davanti alla casa: dopo il cancello girate a sinistra. Nelle vostre date il campo dei camper in basso è pieno, ma anche questo è un posto molto bello, con corrente elettrica e una vista stupenda. Solo i servizi sono un po' più lontani a piedi.",
+  fr:"Vous serez sur le parking du B&B, devant la maison : après le portail, tournez à gauche. Le terrain des camping-cars en bas est complet pour vos dates, mais c'est aussi un très bel emplacement, avec l'électricité et une vue magnifique. Seuls les équipements sont un peu plus loin à pied.",
+  pt:"Vocês ficam no parque de estacionamento do B&B, em frente à casa: depois do portão, virem à esquerda. Nas vossas datas, o campo das autocaravanas lá em baixo está cheio, mas este também é um lugar muito bonito, com eletricidade e uma vista maravilhosa. Só as instalações ficam um pouco mais longe a pé.",
+  cs:"Budete stát na parkovišti B&B před domem: za bránou zahněte doleva. Pole pro karavany dole je ve vašem termínu plné, ale i tohle je moc pěkné místo, s elektřinou a nádherným výhledem. Jen k zázemí je to o kousek dál pěšky.",
+  fi:"Olette B&B:n pysäköintialueella talon edessä: portin jälkeen kääntykää vasemmalle. Alhaalla oleva matkailuautokenttä on täynnä teidän päivinänne, mutta tämäkin on todella kaunis paikka, jossa on sähkö ja upeat näkymät. Palveluihin on vain hieman pidempi kävelymatka.",
+  no:"Dere står på parkeringsplassen til B&B-en, foran huset: Ta til venstre etter porten. Bobilfeltet nede er fullt på datoene deres, men dette er også en veldig fin plass, med strøm og en nydelig utsikt. Det er bare litt lenger å gå til fasilitetene.",
+  sv:"Ni står på B&B:ns parkering, framför huset: Sväng vänster efter grinden. Husbilsfältet nere är fullt på era datum, men det här är också en väldigt fin plats, med el och en fantastisk utsikt. Det är bara lite längre att gå till faciliteterna.",
+  pl:"Staniecie na parkingu B&B, przed domem: za bramą skręćcie w lewo. Pole dla kamperów na dole jest w waszym terminie pełne, ale to też bardzo ładne miejsce, z prądem i pięknym widokiem. Tylko do udogodnień jest trochę dalej pieszo." };
+const NOODPLEK_WA = { /* [groet, "Fijn dat jullie komen!", "Tot snel!"] */
+  nl:["Hoi", "Fijn dat jullie komen!", "Tot snel!"], en:["Hi", "Great that you're coming!", "See you soon!"], de:["Hallo", "Schön, dass ihr kommt!", "Bis bald!"],
+  es:["Hola", "¡Qué bien que venís!", "¡Hasta pronto!"], it:["Ciao", "Che bello che venite!", "A presto!"], fr:["Bonjour", "Nous sommes ravis de votre venue !", "À bientôt !"],
+  pt:["Olá", "Que bom que vêm!", "Até breve!"], cs:["Dobrý den", "Těšíme se na vás!", "Brzy na viděnou!"], fi:["Hei", "Mukavaa, että tulette!", "Nähdään pian!"],
+  no:["Hei", "Så hyggelig at dere kommer!", "Vi ses snart!"], sv:["Hej", "Vad roligt att ni kommer!", "Vi ses snart!"], pl:["Cześć", "Cieszymy się, że przyjeżdżacie!", "Do zobaczenia wkrótce!"] };
+const noodplekZin = taal => NOODPLEK_ZIN[taal] || NOODPLEK_ZIN.en;
+const noodplekWa = (taal, naam) => { const w = NOODPLEK_WA[taal] || NOODPLEK_WA.en, n = naam && naam !== "Naam onbekend" ? aanhef(naam) : "";
+  return [`${w[0]}${n ? " " + n : ""} 😊`, "", `${w[1]} ${noodplekZin(taal)}`, "", w[2], "Bart & Loes"].join("\n"); };
 /* 30-10-2026 c (Bart): tot wanneer gasten zich kunnen opgeven (aankondigingen.opgeven_tot, Spaanse tijd); leeg = 12:00 op de dag zelf */
 const aankSluit = a => { const m = String((a && a.opgeven_tot) || "").match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/); return m ? { datum:m[1], tijd:m[2] } : { datum:a.datum, tijd:"12:00" }; };
 const aankSluitTekst = a => { const s = aankSluit(a); return `${DG[parse(s.datum).getDay()].slice(0,2)} ${kort(s.datum)} ${s.tijd}`; };
@@ -12604,13 +12727,14 @@ function aankTekst(a, link, taal){
   return t.aankondiging(Object.assign({}, a, { sluit_tijd: sl.tijd }), dag, (taal === "en" || taal === "de") ? hoofdletter(kd) : kd, link, a.titel);
 }
 /* 09-10-2026 a: uitnodiging per WhatsApp, in de taal van de gast, zonder sluittijd (wens Bart), met de extra uitleg */
-function aankUitnodiging(a, naam, link, taal, vertrekt){
+function aankUitnodiging(a, naam, link, taal, vertrekt, eerder){
   const t = TK(taal || "nl"); if(!t || !t.aankUitnodiging) return "";
   const x = parse(a.datum), v = a.toelichting_vertaald || {};
-  /* 29-10-2026 c: vertrekt de gast die dag, dan eerst de uitnodiging om een nacht langer te blijven */
-  const toelichting = [vertrekt ? aankVertrektZin(taal || "nl") : "", String((taal !== "nl" && v[taal]) || a.toelichting || "").trim()].filter(Boolean).join("\n\n");
+  /* 29-10-2026 c: vertrekt de gast die dag, dan eerst de uitnodiging om een nacht langer te blijven;
+     04-12-2026 b: vertrekt hij eerder, dan de vraag om langer te blijven, zonder link en zonder "geef het door op je pagina" (geenLink) */
+  const toelichting = [eerder ? aankEerderZin(taal || "nl") : vertrekt ? aankVertrektZin(taal || "nl") : "", String((taal !== "nl" && v[taal]) || a.toelichting || "").trim()].filter(Boolean).join("\n\n");
   return t.aankUitnodiging({ naam: naam && naam !== "Naam onbekend" ? aanhef(naam) : "", dagnaam: t.dagen[x.getDay()], datum: t.datum(x.getDate(), t.maanden[x.getMonth()]),
-    dag: x.getDate(), maand: t.maanden[x.getMonth()], tijd: a.tijd, soort: a.soort, titel: a.titel, prijs: a.prijs, prijs_kind: a.prijs_kind, toelichting, link });
+    dag: x.getDate(), maand: t.maanden[x.getMonth()], tijd: a.tijd, soort: a.soort, titel: a.titel, prijs: a.prijs, prijs_kind: a.prijs_kind, toelichting, link, geenLink: !!eerder });
 }
 /* wie er op de dag van de aankondiging is (blijft slapen of komt aan) */
 const aankBlijvers = a => [
@@ -12629,6 +12753,28 @@ function aankVertrekkers(a){
     ...kamers.filter(k => k.uit === a.datum && k.in < a.datum).map(k => ({ nr:k.nr, naam:kNaam(k) || "Naam onbekend", plek:k.kamer, link:gastLink(k), tel:kTel(k), vertrekt:true, betaald:kVink(k, "betaald") })),
     ...boekingen.filter(b => !b.gestald && b.uit === a.datum && b.in < a.datum).map(b => ({ nr:b.id, naam:b.naam, plek:b.plek, link:gastLinkVan(b.id), tel:b.tel || "", vertrekt:true, betaald:!!b.betaald }))
   ].filter(g => aangemeld(g.nr) || (aankVertrekAan() && !namen.has(naamS(g.naam)) && !(waNummer(g.tel) && nrs.has(waNummer(g.tel)))));
+}
+/* 04-12-2026 b: wie tussen vandaag en de avond hier is (of nog komt) en vóór de dag van de avond vertrekt. Niet: gestald, al
+   uitgecheckt, al vertrokken, of dezelfde naam of hetzelfde nummer als iemand die er die dag wel is (opnieuw geboekt of van plek
+   gewisseld); bij twee vroege boekingen van dezelfde gast alleen de laatste. Met de instelling uit alleen wie zich al heeft aangemeld
+   (dat kan alleen als het verblijf later is ingekort). eerder: true, uit: de vertrekdag (voor het label). */
+function aankEerder(a, vandaag){
+  const vd = vandaag || iso(new Date()), naamS = x => String(x || "").trim().toLowerCase();
+  const al = aankBlijvers(a).concat(aankVertrekkers(a));
+  const namen = new Set(al.map(g => naamS(g.naam)).filter(x => x && x !== "naam onbekend")), nrs = new Set(al.map(g => waNummer(g.tel)).filter(Boolean));
+  const aangemeld = nr => aanmeldingen.some(m => m.aankondiging_id === a.id && m.nr === nr && ((m.volw||0) + (m.kind||0) + (m.sangria_wit||0) + (m.sangria_rood||0)) > 0);
+  const vroeg = x => x.in < x.uit && x.uit < a.datum && x.uit >= vd;
+  return [
+    ...kamers.filter(k => vroeg(k) && !kUitgecheckt(k)).map(k => ({ nr:k.nr, naam:kNaam(k) || "Naam onbekend", plek:k.kamer, link:gastLink(k), tel:kTel(k), eerder:true, uit:k.uit })),
+    ...boekingen.filter(b => !b.gestald && vroeg(b) && !b.uitgecheckt).map(b => ({ nr:b.id, naam:b.naam, plek:b.plek, link:gastLinkVan(b.id), tel:b.tel || "", eerder:true, uit:b.uit }))
+  ].sort((x, y) => y.uit.localeCompare(x.uit)).filter(g => {
+    if(aangemeld(g.nr)) return true;
+    if(!aankEerderAan()) return false;
+    const n = naamS(g.naam), w = waNummer(g.tel);
+    if((n && n !== "naam onbekend" && namen.has(n)) || (w && nrs.has(w))) return false;
+    if(n && n !== "naam onbekend") namen.add(n); if(w) nrs.add(w);
+    return true;
+  });
 }
 /* 30-10-2026 n (review): is opgeven al dicht, dan noemt het welkomstbericht de aankondiging niet meer */
 const aankVoor = (inDag, uitDag) => { const a = aankActief(); return a && !aankDicht(a) && inDag <= a.datum && a.datum < uitDag ? a : null; };
@@ -12658,7 +12804,8 @@ function tekenAankBlok(bak, vandaag){
   if(!a) return;
   const st = aanmeldStand(a);
   /* 29-10-2026 c: wie die dag vertrekt, staat er ook bij (onderaan), met "vertrekt die dag" (zie aankVertrekkers) */
-  const gasten = aankBlijvers(a).concat(aankVertrekkers(a));
+  /* 04-12-2026 b: daaronder wie eerder vertrekt (zie aankEerder) */
+  const gasten = aankBlijvers(a).concat(aankVertrekkers(a), aankEerder(a, vandaag));
   const nummers = {}; /* zelfde telefoonnummer bij twee kamers (een gast met twee kamers): Bart ziet het en stuurt er één */
   const el = document.createElement("div"); el.className = "blok"; el.id = "aankBlok";
   el.innerHTML = `<h2>${vrij(aankNaam(a))} ${DG[parse(a.datum).getDay()].slice(0,2)} ${kort(a.datum)} · ${a.tijd}<b>${st.personen} aangemeld${st.personen < a.minimum ? ` · min. ${a.minimum}` : ""}</b></h2>` +
@@ -12673,17 +12820,21 @@ function tekenAankBlok(bak, vandaag){
     const r = document.createElement("div"); r.className = "gast";
     const info = tot || (m && (m.sangria_wit || m.sangria_rood))
       ? `${m.volw||0} volw${m.kind ? `, ${m.kind} kind` : ""}${m.sangria_wit ? `, ${m.sangria_wit} kan wit` : ""}${m.sangria_rood ? `, ${m.sangria_rood} kan rood` : ""}${m.bron === "gast" ? " · via gast" : ""}`
-      : "nog niet gereageerd";
+      : g.eerder ? "Blijft hij langer? Verleng eerst zijn verblijf, dan kun je hem aanmelden." : "nog niet gereageerd";
+    /* 04-12-2026 b: wie eerder vertrekt, krijgt geen knop Aanmelden (de avond valt buiten zijn verblijf; anders komt hij op de bon) */
+    const magAanmelden = !g.eerder || tot || (m && (m.sangria_wit || m.sangria_rood));
+    const eerderTag = g.eerder ? `<span class="tag vertrekt">${g.uit === vandaag ? "vertrekt vandaag" : `vertrekt ${DG[parse(g.uit).getDay()].slice(0,2)} ${kort(g.uit)}`}</span>` : "";
     const teller = (veld, label) => `<div class="ontbg"><span>${label}</span><button data-am="${veld}" data-stap="-1">−</button><b>${m ? m[veld]||0 : 0}</b><button data-am="${veld}" data-stap="1">+</button></div>`;
     r.dataset.nr = g.nr; r.dataset.naam = g.naam; r.dataset.plek = g.plek;
     /* 09-10-2026 a: WhatsApp-knop met de uitnodiging in de taal van de gast (taalknop ernaast), direct naar het nummer als dat met landcode in de app staat */
     const wa = waNummer(g.tel), zelfde = wa && nummers[wa] ? nummers[wa] : "";
     if(wa && !nummers[wa]) nummers[wa] = g.plek;
-    const tekst = g.link ? aankUitnodiging(a, g.naam, g.link, taalVan(g.nr), g.vertrekt) : "";
+    /* 04-12-2026 b: de uitnodiging voor wie eerder vertrekt heeft geen link, dus ook zonder gastenlink meteen klaar */
+    const tekst = g.eerder ? aankUitnodiging(a, g.naam, "", taalVan(g.nr), false, true) : g.link ? aankUitnodiging(a, g.naam, g.link, taalVan(g.nr), g.vertrekt) : "";
     const href = tekst ? `https://wa.me/${wa ? wa : ""}?text=${encodeURIComponent(tekst)}` : "#";
-    r.innerHTML = `<div class="kop"><b>${vrij(g.naam)}${tot ? `<span class="tag gastzelf">doet mee</span>` : ""}${g.vertrekt ? `<span class="tag vertrekt">vertrekt die dag</span>` : ""}${g.vertrekt && g.betaald ? `<span class="tag vertrekt">al afgerekend</span>` : ""}</b><em>${vrij(g.plek)}</em></div><div class="info">${info}${zelfde ? ` · zelfde telefoonnummer als ${vrij(zelfde)}` : ""}</div>` +
-      (open ? `<div class="ontbl">` + teller("volw", "Volwassenen") + teller("kind", "Kinderen tot 12") + teller("sangria_wit", "Kan sangria wit") + teller("sangria_rood", "Kan sangria rood") + `<div class="vink"><button data-amsluit="1">Klaar</button></div></div>`
-            : `<div class="vink"><a class="b1wa${m && m.bericht ? " gestuurd" : ""}" data-amwa="1" href="${href}" target="_blank" rel="noopener">${m && m.bericht ? "✓ WhatsApp gestuurd" : wa ? "WhatsApp" : "WhatsApp, kies contact"}</a>${taalKnop(g.nr)}<button data-amopen="1">${tot ? "Wijzigen" : "Aanmelden"}</button></div>`);
+    r.innerHTML = `<div class="kop"><b>${vrij(g.naam)}${tot ? `<span class="tag gastzelf">doet mee</span>` : ""}${g.vertrekt ? `<span class="tag vertrekt">vertrekt die dag</span>` : ""}${eerderTag}${g.vertrekt && g.betaald ? `<span class="tag vertrekt">al afgerekend</span>` : ""}</b><em>${vrij(g.plek)}</em></div><div class="info">${info}${zelfde ? ` · zelfde telefoonnummer als ${vrij(zelfde)}` : ""}</div>` +
+      (open && magAanmelden ? `<div class="ontbl">` + teller("volw", "Volwassenen") + teller("kind", "Kinderen tot 12") + teller("sangria_wit", "Kan sangria wit") + teller("sangria_rood", "Kan sangria rood") + `<div class="vink"><button data-amsluit="1">Klaar</button></div></div>`
+            : `<div class="vink"><a class="b1wa${m && m.bericht ? " gestuurd" : ""}" data-amwa="1" href="${href}" target="_blank" rel="noopener">${m && m.bericht ? "✓ WhatsApp gestuurd" : wa ? "WhatsApp" : "WhatsApp, kies contact"}</a>${taalKnop(g.nr)}${magAanmelden ? `<button data-amopen="1">${tot ? "Wijzigen" : "Aanmelden"}</button>` : ""}</div>`);
     el.appendChild(r);
   });
   bak.appendChild(el);
@@ -12698,7 +12849,7 @@ function tekenAankBlok(bak, vandaag){
   });
   el.querySelectorAll("[data-amwa]").forEach(kn => kn.onclick = async e => {
     const r = rijVan(kn); const g = gasten.find(x => x.nr === r.dataset.nr); if(!g){ e.preventDefault(); return; }
-    if(!g.link){
+    if(!g.link && !g.eerder){
       /* nog geen gastenlink: eerst aanmaken, dan opnieuw tikken (WhatsApp openen mag alleen direct na een tik) */
       e.preventDefault();
       await zorgGastLinks(); tekenNu();
@@ -12783,8 +12934,8 @@ async function aanvraagKanNiet(id){
    Geen chat: bij elk bericht een WhatsApp-knop die het gesprek opent met een voorgeschreven beginzin in de taal van de gast. */
 const INBOX_WA = { nl:"Hoi {n}, over je aanvraag via onze gastenpagina: ", en:"Hi {n}, about your request via our guest page: ", de:"Hallo {n}, zu eurer Anfrage über unsere Gästeseite: ", es:"Hola {n}, sobre tu solicitud a través de nuestra página de huéspedes: ", it:"Ciao {n}, riguardo alla tua richiesta tramite la nostra pagina ospiti: ", fr:"Bonjour {n}, concernant votre demande via notre page invités : ", pt:"Olá {n}, sobre o seu pedido através da nossa página de hóspedes: ", cs:"Ahoj {n}, ohledně vaší žádosti přes naši stránku pro hosty: ", fi: "Hei {n}, vierassivumme kautta tekemästänne pyynnöstä: ", no: "Hei {n}, angående forespørselen deres via gjestesiden vår: ", sv: "Hej {n}, angående er förfrågan via vår gästsida: ", pl:"Cześć {n}, w sprawie waszej prośby przez naszą stronę gościa: " };
 function inboxTel(nr){ const k = kamers.find(x => x.nr === nr); if(k) return kTel(k); const b = boekingen.find(x => x.id === nr); return b ? (b.tel || "") : ""; }
-function inboxWaKnop(nr, naam){
-  const taal = taalVan(nr), tekst = (INBOX_WA[taal] || INBOX_WA.en).replace("{n}", aanhef(naam || ""));
+function inboxWaKnop(nr, naam, eigen){
+  const taal = taalVan(nr), tekst = eigen || (INBOX_WA[taal] || INBOX_WA.en).replace("{n}", aanhef(naam || ""));
   const w = waNummer(inboxTel(nr)), href = w ? `https://wa.me/${w}?text=${encodeURIComponent(tekst)}` : `https://wa.me/?text=${encodeURIComponent(tekst)}`;
   return `<a class="wa${w ? "" : " geen"}" href="${href}" target="_blank" rel="noopener" title="${w ? "Opent het WhatsApp-gesprek met een beginzin in de taal van de gast" : "Geen nummer in de app: kies zelf het contact"}">${w ? "WhatsApp" : "WhatsApp, kies contact"}</a>`;
 }
@@ -12852,7 +13003,9 @@ function inboxItems(alles){
     antwoord.push({ id:"c" + a.id, stand:stand(a.ingevuld_op), nr:b ? b.id : "", naam:b ? b.naam : (a.naam || ""), plek:b ? b.plek : "camper", wanneer:tijdTekst(a.ingevuld_op),
       wat:`<b>Nieuwe camperboeking via de link</b>${b ? `: ${kort(b.in)} t/m ${kort(b.uit)} · ${b.personen} ${b.personen === 1 ? "persoon" : "personen"}` : ""}.` +
         (waarsch ? `<br><span style="color:var(--rood);font-weight:600">${vrij(waarsch)}</span>` : ""),
-      knoppen:(b ? `<button class="hoofd" data-cabekijk="${vrij(a.id)}">Boeking bekijken</button>` : "") + `<button data-cagezien="${vrij(a.id)}">Gezien</button>` });
+      knoppen:(b ? `<button class="hoofd" data-cabekijk="${vrij(a.id)}">Boeking bekijken</button>` : "") + `<button data-cagezien="${vrij(a.id)}">Gezien</button>`,
+      /* 04-12-2026 b: op een noodplek staat in de WhatsApp-knop meteen het bericht voor de gast, in zijn taal */
+      waTekst: b && opParkeerplaats(b.plek) ? noodplekWa(taalVan(b.id), b.naam) : "" });
   });
   /* 03-11-2026 e (Bart): een camper heeft zelf zijn datum aangepast; staat er tot Bart op Gezien tikt */
   const dk = d => `${DG[parse(d).getDay()].slice(0,2)} ${kort(d)}`;
@@ -12927,7 +13080,7 @@ function tekenInboxTeller(){
 }
 function tekenInbox(){
   const { antwoord, info } = inboxItems();
-  const rij = x => `<div class="ibrij" data-ib="${vrij(x.id)}"><button class="bkruis" data-bkruis="${vrij(x.weg)}" data-bkwie="${x.kruis || (x.plek === "poetsteam" ? "poets" : x.plek === "aanvraaglink" ? "link" : "gast")}" aria-label="Bericht weghalen" title="Weghalen">✕</button><div class="wie">${vrij(x.naam) || "naam onbekend"} · ${vrij(x.plek)}</div><div class="wat">${x.wat}</div>${x.wanneer ? `<div class="wanneer">${x.wanneer}</div>` : ""}<div class="knoppen">${x.knoppen}${x.geenWa ? "" : inboxWaKnop(x.nr, x.naam)}</div></div>`;
+  const rij = x => `<div class="ibrij" data-ib="${vrij(x.id)}"><button class="bkruis" data-bkruis="${vrij(x.weg)}" data-bkwie="${x.kruis || (x.plek === "poetsteam" ? "poets" : x.plek === "aanvraaglink" ? "link" : "gast")}" aria-label="Bericht weghalen" title="Weghalen">✕</button><div class="wie">${vrij(x.naam) || "naam onbekend"} · ${vrij(x.plek)}</div><div class="wat">${x.wat}</div>${x.wanneer ? `<div class="wanneer">${x.wanneer}</div>` : ""}<div class="knoppen">${x.knoppen}${x.geenWa ? "" : inboxWaKnop(x.nr, x.naam, x.waTekst)}</div></div>`;
   let h = "";
   if(antwoord.length) h += `<div class="ibsub">Wacht op antwoord · ${antwoord.length}</div>` + antwoord.map(rij).join("");
   if(info.length) h += `<div class="ibsub">Ter informatie</div>` + info.map(rij).join("");
@@ -13297,6 +13450,9 @@ function tekenMeer(){
   /* 29-10-2026 c: aankondiging ook voor wie die dag vertrekt */
   meerZet("mpAankVertrek", aankVertrekAan() ? "Staat aan: wie op de dag zelf vertrekt, ziet de aankondiging ook, met de uitnodiging om een nacht langer te blijven, en staat in de lijst om een WhatsApp te sturen." : "Staat uit: alleen wie die nacht nog blijft, ziet de aankondiging.");
   meerZet("meerAankVertrek", aankVertrekAan() ? "Uitzetten" : "Aanzetten");
+  /* 04-12-2026 b: ook wie eerder vertrekt */
+  meerZet("mpAankEerder", aankEerderAan() ? "Staat aan: wie tussen nu en de avond hier is maar eerder vertrekt, staat ook in de lijst om een WhatsApp te sturen, met de vraag of ze langer willen blijven. Op hun eigen pagina zien ze de avond pas als ze langer blijven." : "Staat uit: wie eerder vertrekt, staat niet in de lijst.");
+  meerZet("meerAankEerder", aankEerderAan() ? "Uitzetten" : "Aanzetten");
   /* 29-10-2026 a: To do met datum in Let op */
   meerZet("mpTodoLetOp", todoLetOpAan() ? "Staat aan: geef je een taak een datum, dan staat hij vanaf die dag ook bij Let op, tot je hem afvinkt. In Let op staat ook de knop Zelf iets toevoegen." : "Staat uit: To do is alleen een lijst.");
   meerZet("meerTodoLetOp", todoLetOpAan() ? "Uitzetten" : "Aanzetten");
@@ -14435,7 +14591,7 @@ const verlengMax = () => { const t = String(instellingen.gast_verlengen_max || "
    nog moet komen naar een andere vrije vaste plek zetten als iemand langer blijft; vast = wie op een plek staat, blijft daar.
    Zonder (geldige) instelling: vast (dan schuift er nooit iemand). */
 const PLEK_INDELING = [
-  { waarde:"vrij", label:"Vrij", uitleg:"Het plaatsnummer is alleen voor de planning. Blijft iemand langer, dan zet de app een camper die nog moet komen op een andere vrije plek (nooit op een noodplek)." },
+  { waarde:"vrij", label:"Vrij", uitleg:"Het plaatsnummer is alleen voor de planning: campers kiezen ter plekke zelf een plekje. Past een nieuwe camper in geen enkele rij, of blijft iemand langer, dan geeft de app campers die nog moeten komen een ander nummer, zodat het toch past (nooit op een noodplek)." },
   { waarde:"vast", label:"Vast", uitleg:"Wie op een plek staat, blijft daar. De app zet nooit iemand op een andere plek." } ];
 const plekVrij = () => String(instellingen.plek_indeling || "").trim() === "vrij";
 /* 21-10-2026 d (Bart): maximale lengte van een camper ("We kunnen campers ontvangen tot 8 meter"). Zelfde regel als de database
@@ -15061,10 +15217,12 @@ function toonDetail(b){
     await zorgGastLinks(); toonDetail(vb || b); tekenNu();
   });
   dB.querySelectorAll("[data-cdtel]").forEach(kn => kn.onclick = async () => {
-    const t = prompt(`Telefoonnummer van ${b.naam}, met landcode (bijvoorbeeld +31612345678 of +34...). Een Nederlands nummer zonder landcode (06...) maak ik +31. Leeg laten om te wissen:`, b.tel || "");
+    /* 04-12-2026 b: landnummer uit de check-in van deze gast; het voorstel staat al goed in het vakje */
+    const cc = await telLandVan(b.id), voorstel = b.tel ? (telNormaal(b.tel, cc) || b.tel) : "";
+    const t = prompt(telVraag(b.naam, cc, b.tel, voorstel), voorstel);
     if(t === null) return;
-    const nr = t.trim() ? telNormaal(t) : null;
-    if(t.trim() && (!nr || nr.replace(/\D/g, "").length < 9)){ alert("Nummer niet begrepen. Typ hem met landcode, bijvoorbeeld +31612345678."); return; }
+    const nr = t.trim() ? telNormaal(t, cc) : null;
+    if(t.trim() && (!nr || nr.replace(/\D/g, "").length < 9)){ alert(TEL_NIET_BEGREPEN); return; }
     const { error } = await db.from("boekingen").update({ telefoon: nr }).eq("id", b.id);
     if(error){ alert("Opslaan mislukt: " + error.message); return; }
     b.tel = nr || ""; const vb = boekingen.find(y => y.id === b.id); if(vb) vb.tel = b.tel;
@@ -16051,10 +16209,11 @@ function toonKamerDetail(k){
     await kamerDichtVenster(d);
   });
   body.querySelectorAll("[data-kdtel]").forEach(kn => kn.onclick = async () => {
-    const t = prompt(`Telefoonnummer van ${kNaam(k) || k.kamer}, met landcode (bijvoorbeeld +31612345678 of +34...). Een Nederlands nummer zonder landcode (06...) maak ik +31. Leeg laten om te wissen:`, kTel(k));
+    const cc = await telLandVan(k.nr), oudT = kTel(k), voorstel = oudT ? (telNormaal(oudT, cc) || oudT) : ""; /* 04-12-2026 b */
+    const t = prompt(telVraag(kNaam(k) || k.kamer, cc, oudT, voorstel), voorstel);
     if(t === null) return;
-    const nr = t.trim() ? telNormaal(t) : null;
-    if(t.trim() && (!nr || nr.replace(/\D/g, "").length < 9)){ alert("Nummer niet begrepen. Typ hem met landcode, bijvoorbeeld +31612345678."); return; }
+    const nr = t.trim() ? telNormaal(t, cc) : null;
+    if(t.trim() && (!nr || nr.replace(/\D/g, "").length < 9)){ alert(TEL_NIET_BEGREPEN); return; }
     await kamerVink(k, "telefoon", nr);
     toonKamerDetail(k); tekenNu();
   });
@@ -16783,6 +16942,7 @@ function nieuweBoeking(plek){
   document.getElementById("fDierAantal").value = 0;
   document.getElementById("fStroom").checked = false;
   plekHandmatig = !!plek;
+  plekVoorstelWeg(); /* 04-12-2026 a */
   document.getElementById("fPlek").value = plek || PLEKKEN[0];
   document.getElementById("fIn").value = iso(dag);
   const m = new Date(dag); m.setDate(m.getDate()+1);
@@ -16853,7 +17013,10 @@ let plekHandmatig = false;
 let formStart = null;
 const plekBezetDoor = (p, inDag, uitDag) => boekingen.find(x => x.plek === p && x.id !== bewerkt && x.in && x.uit &&
   parse(inDag) < parse(x.uit) && parse(x.in) < parse(uitDag));
-const vrijePlek = (inDag, uitDag) => [...VAST, ...NOOD].find(p => !plekBezetDoor(p, inDag, uitDag)) || null;
+/* 04-12-2026 b (Bart: "altijd eerst de 1, 2, 3 of 4 plek doen en als laatste de bocht"): bij het kiezen eerst Boven 1-4, de bocht als laatste
+   (in de agenda blijft de volgorde van NOOD); zelfde volgorde als camper_aanvraag_zet in de database */
+const NOOD_VOLGORDE = ["Boven 1","Boven 2","Boven 3","Boven 4","Pitch bocht"];
+const vrijePlek = (inDag, uitDag) => [...VAST, ...NOOD_VOLGORDE].find(p => !plekBezetDoor(p, inDag, uitDag)) || null;
 /* 11-10-2026 a (Bart): nooit meer ongemerkt op een noodplek (bocht, Boven 1-4) boeken. Hoeveel vaste pitches zijn er vrij per nacht? */
 const vasteVrij = d => { const m = parse(d); m.setDate(m.getDate() + 1); const uit = iso(m); return VAST.filter(p => !plekBezetDoor(p, d, uit)).length; };
 const vannachtVol = () => vasteVrij(iso(new Date())) === 0;
@@ -16868,22 +17031,118 @@ function aBezetTeken(){
 const groepVannacht = () => { const d = iso(new Date()), m = parse(d); m.setDate(m.getDate() + 1); return groepBots(d, iso(m)); };
 const linkToch = () => groepVannacht() ? confirm("Vannacht is de camperplaats dicht (groep). Toch een link maken?")
   : !vannachtVol() || confirm("Vannacht zijn alle 10 vaste plekken vol. Toch een link maken? Komt de gast vannacht, dan staat hij op een noodplek.");
+/* 04-12-2026 a (Bart: "dat de agenda altijd tetrist ... zodat er altijd zoveel mogelijk plaats overblijft"): bij een nieuwe camper vraagt
+   de app de database (camper_plek_voorstel) op welke rij hij het strakst tussen past; past hij in geen enkele rij, dan zegt de database
+   of het past als campers die nog moeten komen een ander nummer krijgen (plekindeling vrij). Het nummer is alleen de rij in de agenda:
+   campers kiezen ter plekke zelf een plekje. Opslaan voert het schuiven dan eerst uit (camper_plek_vrijmaken). Zonder antwoord (oude
+   database, geen verbinding) kiest de app zoals vroeger de eerste vrije plek. */
+/* Dezelfde regel als camper_indeling_plan in de database (database/04-12-2026-a-tetrissen.sql), voor de proefversie en de test
+   (tests/tetris.mjs vergelijkt de uitkomsten met de lokale proef van het databasescript). lijst = rijen zoals in de database (plek, naam,
+   aankomst, vertrek, gestald, lengte, id). Geeft { plek, schuif:[{ id, naam, van, naar, aankomst, vertrek }] } of null. */
+function camperIndelingPlan(lijst, opties, van, tot, naam){
+  if(!van || !tot || !(tot > van)) return null;
+  const { vandaag, vrij, maxl } = opties;
+  const dnr = t => Date.UTC(+t.slice(0, 4), +t.slice(5, 7) - 1, +t.slice(8, 10)) / 864e5;
+  const sleutel = (n, d) => String(n == null ? "" : n).replace(/^ +| +$/g, "").toLowerCase() + "|" + d;
+  const groep = sleutel(naam, van), laatste = l => l.filter(Boolean).sort().pop() || null;
+  /* 1. zonder schuiven: de vrije rij waar hij het strakst tussen past (groep liefst naast elkaar) */
+  let beste = null, bs = null;
+  VAST.forEach((p, i) => { const n = i + 1, op = lijst.filter(b => b.plek === p);
+    if(op.some(b => b.aankomst < tot && b.vertrek > van)) return;
+    const naast = lijst.some(g => sleutel(g.naam, g.aankomst) === groep && (g.plek === "Pitch " + (n - 1) || g.plek === "Pitch " + (n + 1)));
+    const voor = laatste(op.filter(b => b.vertrek <= van).map(b => b.vertrek)), na = op.filter(b => b.aankomst >= tot).map(b => b.aankomst).sort()[0];
+    const score = [naast ? 0 : 1, (voor ? Math.min(dnr(van) - dnr(voor), 999) : 999) + (na ? Math.min(dnr(na) - dnr(tot), 999) : 999), n];
+    if(!bs || score[0] < bs[0] || (score[0] === bs[0] && (score[1] < bs[1] || (score[1] === bs[1] && score[2] < bs[2])))){ bs = score; beste = p; } });
+  if(beste) return { plek: beste, schuif: [] };
+  if(!vrij) return null;
+  /* 2. met schuiven: wie nog moet komen opnieuw in de rijen, op volgorde van aankomst; eigen rij houden als die vrij is */
+  const grens = van < vandaag ? van : vandaag;
+  /* wie nu al met een ander op dezelfde rij overlapt (dubbel geboekt), laat het plan met rust (review 04-12) */
+  const dubbel = b => lijst.some(c => c.plek === b.plek && c.id !== b.id && c.aankomst < b.vertrek && c.vertrek > b.aankomst);
+  const mag = b => b.aankomst >= vandaag && !b.gestald && (maxl == null || (Number(b.lengte) || 0) <= maxl) && !dubbel(b);
+  const vast = lijst.filter(b => VAST.includes(b.plek) && b.vertrek > grens && !mag(b));
+  const items = lijst.filter(b => VAST.includes(b.plek) && mag(b)).map(b => ({ id: b.id, naam: b.naam, in: b.aankomst, uit: b.vertrek, cur: b.plek, soort: 0 }))
+    .concat([{ id: null, naam, in: van, uit: tot, cur: null, soort: 1 }])
+    .sort((a, b) => a.in < b.in ? -1 : a.in > b.in ? 1 : a.soort - b.soort || (a.uit > b.uit ? -1 : a.uit < b.uit ? 1 : 0) || (String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0));
+  items.forEach(x => { x.grp = sleutel(x.naam, x.in); });
+  const eind = Array(12).fill(null), grpOp = Array(12).fill(null), plan = []; let nieuw = null;
+  const vastBots = (p, a, u) => vast.some(f => f.plek === p && f.aankomst < u && f.vertrek > a);
+  const vrijOp = (k, it) => (eind[k] == null || eind[k] <= it.in) && !vastBots(VAST[k - 1], it.in, it.uit);
+  for(let i = 0; i < items.length; i++){
+    const it = items[i]; let kies = null, bk = null, sc = null;
+    if(it.cur){ const k = VAST.indexOf(it.cur) + 1; if(vrijOp(k, it)){ kies = it.cur; bk = k; } }
+    if(!kies) for(let k = 1; k <= 10; k++){
+      if(!vrijOp(k, it)) continue;
+      const p = VAST[k - 1]; let botst = false;
+      let naast = (k > 1 && grpOp[k - 1] === it.grp && eind[k - 1] != null && eind[k - 1] > it.in) || (k < 10 && grpOp[k + 1] === it.grp && eind[k + 1] != null && eind[k + 1] > it.in);
+      for(let j = i + 1; j < items.length && items[j].in < it.uit; j++){ const y = items[j];
+        if(y.uit > it.in){ if(y.cur === p) botst = true; if(y.grp === it.grp && ((k > 1 && y.cur === VAST[k - 2]) || (k < 10 && y.cur === VAST[k]))) naast = true; } }
+      const voor = laatste([eind[k], laatste(vast.filter(f => f.plek === p && f.vertrek <= it.in).map(f => f.vertrek))]);
+      const score = (botst ? 1 : 0) * 1e7 + (naast ? 0 : 1) * 1e6 + (voor ? Math.min(dnr(it.in) - dnr(voor), 999) : 999) * 100 + k;
+      if(sc == null || score < sc){ sc = score; kies = p; bk = k; }
+    }
+    if(!kies) return null;
+    eind[bk] = it.uit; grpOp[bk] = it.grp;
+    if(it.id == null) nieuw = kies;
+    else if(kies !== it.cur) plan.push({ id: it.id, naam: it.naam, van: it.cur, naar: kies, aankomst: it.in, vertrek: it.uit });
+  }
+  return { plek: nieuw, schuif: plan };
+}
+window.__tetris = { plan: camperIndelingPlan };
+window.__tel = { normaal: telNormaal, zoek: telZoekNormaal, nulWeg: TEL_NUL_WEG, land: LANDNUMMER, noodZin: noodplekZin, noodWa: noodplekWa }; /* 04-12-2026 b: voor de test */
+/* Het voorstel hangt aan de datums; de naam bepaalt alleen de rij (groep). Verandert de naam, dan komt er een nieuw voorstel, maar het
+   oude blijft zolang geldig (review 04-12: anders flitste bij elke letter "noodplek, vol"). Opslaan wacht op een voorstel dat nog onderweg is. */
+let plekVoorstel = null, plekVoorstelNr = 0, plekVoorstelTimer = null, plekVoorstelBezig = null, plekVoorstelKlaar = null;
+const voorstelSleutel = (inDag, uitDag) => `${inDag}|${uitDag}`;
+const voorstelNaam = naam => String(naam || "").trim().toLowerCase();
+const plekVoorstelGeldig = (inDag, uitDag) => !!plekVoorstel && plekVoorstel.sleutel === voorstelSleutel(inDag, uitDag);
+function plekVoorstelWeg(){ plekVoorstel = null; plekVoorstelNr++; clearTimeout(plekVoorstelTimer); if(plekVoorstelKlaar) plekVoorstelKlaar(); plekVoorstelBezig = null; plekVoorstelKlaar = null; }
+function vraagPlekVoorstel(inDag, uitDag, naam){
+  const sleutel = voorstelSleutel(inDag, uitDag), nm = voorstelNaam(naam);
+  if(plekVoorstel && plekVoorstel.sleutel === sleutel && plekVoorstel.naam === nm) return;
+  if(plekVoorstelBezig && plekVoorstelBezig.sleutel === sleutel && plekVoorstelBezig.naam === nm) return;
+  clearTimeout(plekVoorstelTimer); if(plekVoorstelKlaar) plekVoorstelKlaar();
+  const nr = ++plekVoorstelNr;
+  let klaar; const bezig = new Promise(r => { klaar = r; }); bezig.sleutel = sleutel; bezig.naam = nm;
+  plekVoorstelBezig = bezig; plekVoorstelKlaar = klaar;
+  plekVoorstelTimer = setTimeout(async () => {
+    let data = null, error = null;
+    try { ({ data, error } = await db.rpc("camper_plek_voorstel", { p_van: inDag, p_tot: uitDag, p_naam: String(naam || "").trim() })); } catch(e){ error = e; }
+    if(nr !== plekVoorstelNr){ klaar(); return; }
+    plekVoorstelBezig = null; plekVoorstelKlaar = null;
+    const f = document.getElementById("form");
+    if(!f || !f.open || bewerkt){ klaar(); return; }
+    plekVoorstel = !error && data && typeof data.plek === "string" && VAST.includes(data.plek)
+      ? { sleutel, naam: nm, plek: data.plek, schuiven: Math.max(0, parseInt(data.schuiven, 10) || 0) }
+      : !error && data && data.fout === "vol" ? { sleutel, naam: nm, vol: true } : { sleutel, naam: nm, geen: true }; /* geen antwoord: niet steeds opnieuw vragen */
+    plekLijst(); klaar();
+  }, 250);
+}
 function plekLijst(){
   const sel = document.getElementById("fPlek"), lt = document.getElementById("fPlekLet");
   const inDag = document.getElementById("fIn").value, uitDag = document.getElementById("fUit").value;
+  const naam = document.getElementById("fNaam").value;
   const ok = !!(inDag && uitDag && parse(uitDag) > parse(inDag));
-  const vrij1 = ok ? vrijePlek(inDag, uitDag) : null;
+  if(ok && !bewerkt && !plekHandmatig) vraagPlekVoorstel(inDag, uitDag, naam);
+  const vs = ok && !bewerkt && plekVoorstelGeldig(inDag, uitDag) && plekVoorstel.plek ? plekVoorstel : null;
+  const vrij1 = ok ? (vs ? vs.plek : vrijePlek(inDag, uitDag)) : null;
   if(ok && !bewerkt && !plekHandmatig && vrij1) sel.value = vrij1;
-  [...sel.options].forEach(o => { o.textContent = o.value + (ok ? (plekBezetDoor(o.value, inDag, uitDag) ? " · bezet" : " · vrij") : ""); });
+  [...sel.options].forEach(o => { o.textContent = o.value + (ok ? (vs && vs.schuiven && o.value === vs.plek ? " · past met schuiven"
+    : plekBezetDoor(o.value, inDag, uitDag) ? " · bezet" : " · vrij") : ""); });
   const groep = ok ? groepBots(inDag, uitDag) : null;
-  const vast1 = ok ? VAST.find(p => !plekBezetDoor(p, inDag, uitDag)) : null;
+  const vast1 = ok ? (vs ? vs.plek : VAST.find(p => !plekBezetDoor(p, inDag, uitDag))) : null;
+  const schuifTekst = vs && vs.schuiven && sel.value === vs.plek
+    ? `<p class="note" data-schuif="1" style="margin:6px 0 0">Past op ${vrij(vs.plek)}: de app geeft ${vs.schuiven === 1 ? "1 camper die nog moet komen" : `${vs.schuiven} campers die nog moeten komen`} een ander nummer. Zij kiezen ter plekke toch zelf een plekje.</p>` : "";
   lt.innerHTML = !ok ? "" : groep ? `<p class="err" style="margin:6px 0 0">${vrij(groepMelding(groep))}</p>`
     : !vrij1 ? `<p class="err" style="margin:6px 0 0">Alle plekken zijn bezet op deze datums.</p>`
-    : plekBezetDoor(sel.value, inDag, uitDag) ? `<p class="err" style="margin:6px 0 0">${vrij(sel.value)} is bezet. Vrij is bijvoorbeeld ${vrij(vrij1)}.</p>`
+    : schuifTekst ? schuifTekst
+    : plekBezetDoor(sel.value, inDag, uitDag) ? `<p class="err" style="margin:6px 0 0">${vrij(sel.value)} is bezet. ${vs && vs.schuiven ? `Met schuiven past het op ${vrij(vs.plek)}.` : `Vrij is bijvoorbeeld ${vrij(vrij1)}.`}</p>`
     /* 11-10-2026 a: noodplek altijd zichtbaar melden */
-    : NOOD.includes(sel.value) ? `<p class="err" data-nood="1" style="margin:6px 0 0;color:#B35A00;font-weight:600">${vast1 ? `${vrij(sel.value)} is een noodplek. Vaste plek vrij: ${vrij(vast1)}.` : `Dit wordt een noodplek: ${vrij(sel.value)}. De vaste plekken zijn vol op deze datums.`}</p>` : "";
+    : NOOD.includes(sel.value) ? `<p class="err" data-nood="1" style="margin:6px 0 0;color:#B35A00;font-weight:600">${vast1 ? `${vrij(sel.value)} is een noodplek. ${vs && vs.schuiven ? `Met schuiven past het op ${vrij(vast1)}.` : `Vaste plek vrij: ${vrij(vast1)}.`}` : `Dit wordt een noodplek: ${vrij(sel.value)}. De vaste plekken zijn vol op deze datums.`}</p>` : "";
 }
 ["input", "change"].forEach(ev => document.getElementById("fPlek").addEventListener(ev, () => { plekHandmatig = true; plekLijst(); }));
+/* 04-12-2026 a: een groep (zelfde naam en aankomstdag) komt naast elkaar in de agenda, dus bij een andere naam opnieuw vragen */
+document.getElementById("fNaam").addEventListener("input", () => { if(!bewerkt && !plekHandmatig) plekLijst(); });
 function rekenMee(){
   plekLijst();
   const b = velden();
@@ -16957,13 +17216,22 @@ async function fOpslaan(){
       return;
     }
   }
+  /* 04-12-2026 a: is het voorstel voor deze datums nog onderweg, dan eerst even wachten (hooguit 4 seconden), anders kiest de app de eerste
+     vrije plek (soms een noodplek) terwijl het met schuiven op het camperveld past */
+  { const tot = Date.now() + 4000;
+    while(!bewerktId && !plekHandmatig && plekVoorstelBezig && plekVoorstelBezig.sleutel === voorstelSleutel(b.in, b.uit) && Date.now() < tot){
+      err.textContent = "Plek zoeken…"; await Promise.race([plekVoorstelBezig, new Promise(r => setTimeout(r, 300))]); }
+    if(!bewerktId && !plekHandmatig) b.plek = document.getElementById("fPlek").value; }
+  /* past de nieuwe camper alleen als campers die nog moeten komen een ander nummer krijgen, dan voert Opslaan dat schuiven als laatste stap
+     uit, vlak voor het bewaren (camper_plek_vrijmaken, onder het slot camperplekken, opnieuw berekend); tot dan is die rij nog bezet */
+  const metSchuif = !bewerktId && plekVoorstelGeldig(b.in, b.uit) && !!plekVoorstel.plek && plekVoorstel.schuiven > 0 && b.plek === plekVoorstel.plek;
   const oudB = bewerktId ? boekingen.find(x => x.id === bewerktId) : null;
   /* 21-10-2026 c (review): wie er op deze plek staat, ook volgens de database (de lijst in de app kan achterlopen als de app intussen
      iemand op deze plek zette); allebei samen, zodat er nooit stil twee boekingen tegelijk op één plek komen */
   let opPlek = null, plekFout = null;
-  try { ({ data: opPlek, error: plekFout } = await db.from("boekingen").select("id, naam, aankomst, vertrek, plek, gestald, lengte").eq("plek", b.plek).lt("aankomst", b.uit).gt("vertrek", b.in)); } catch(e){ plekFout = e; }
+  if(!metSchuif){ try { ({ data: opPlek, error: plekFout } = await db.from("boekingen").select("id, naam, aankomst, vertrek, plek, gestald, lengte").eq("plek", b.plek).lt("aankomst", b.uit).gt("vertrek", b.in)); } catch(e){ plekFout = e; } }
   if(plekFout){ err.textContent = "Controleren lukte niet (geen verbinding?). Probeer het zo opnieuw."; return; }
-  const bots = boekingen.filter(x => x.plek===b.plek && x.id!==bewerktId &&
+  const bots = metSchuif ? [] : boekingen.filter(x => x.plek===b.plek && x.id!==bewerktId &&
     parse(b.in) < parse(x.uit) && parse(x.in) < parse(b.uit));
   (Array.isArray(opPlek) ? opPlek : []).map(naarApp).filter(x => x.plek === b.plek && x.id !== bewerktId && x.in && x.uit && b.in < x.uit && x.in < b.uit && !bots.some(y => y.id === x.id))
     .forEach(x => bots.push(x));
@@ -16972,7 +17240,7 @@ async function fOpslaan(){
      dezelfde plek, en nooit een camper die er al is of gestald staat; anders blijft het zoals het was: zelf een plek kiezen. */
   const schuiven = bots.length > 0 && plekVrij() && !!oudB && !oudB.gestald && !!start && start.plek === b.plek && start.in === b.in && b.uit > start.uit
     && bots.every(x => !x.gestald && !teLang(x.lengte) && x.in >= start.uit && x.in >= iso(new Date()));
-  if(bots.length && !schuiven){ err.textContent = `${b.plek} is bezet door ${bots[0].naam}.`; return; }
+  if(bots.length && !schuiven){ plekVoorstelWeg(); err.textContent = `${b.plek} is bezet door ${bots[0].naam}.`; return; }
   const groep = groepBots(b.in, b.uit);
   /* 04-11-2026 a (Bart: "als we een groep hebben en we toch een camper willen laten komen"): niet meer weigeren, maar vragen.
      Een bestaande boeking met dezelfde datums als bij het openen (bijvoorbeeld alleen de telefoon gewijzigd) vraagt het niet opnieuw. */
@@ -16997,7 +17265,37 @@ async function fOpslaan(){
   /* 11-10-2026 a: op een noodplek boeken alleen bewust (niet bij een gestalde camper of als de plek niet verandert) */
   if(NOOD.includes(b.plek) && !(oudB && (oudB.gestald || oudB.plek === b.plek))){
     const vast1 = VAST.find(p => !plekBezetDoor(p, b.in, b.uit));
-    if(!confirm(vast1 ? `${b.plek} is een noodplek, terwijl ${vast1} nog vrij is. Toch op de noodplek boeken?` : `${b.plek} is een noodplek: de 10 vaste plekken zijn vol op deze datums. Toch boeken?`)){ err.textContent = ""; return; }
+    /* 04-12-2026 a: past het met schuiven wel op het camperveld, dan dat zeggen (niet "vol") */
+    const metSchuiven = !vast1 && !bewerktId && plekVoorstelGeldig(b.in, b.uit) && plekVoorstel.plek ? plekVoorstel.plek : null;
+    if(!confirm(vast1 ? `${b.plek} is een noodplek, terwijl ${vast1} nog vrij is. Toch op de noodplek boeken?`
+      : metSchuiven ? `${b.plek} is een noodplek, terwijl het met schuiven op ${metSchuiven} past. Toch op de noodplek boeken?`
+      : `${b.plek} is een noodplek: de 10 vaste plekken zijn vol op deze datums. Toch boeken?`)){ err.textContent = ""; return; }
+  }
+  if(metSchuif){
+    err.textContent = "Plek vrijmaken…";
+    let data = null, error = null;
+    try { ({ data, error } = await db.rpc("camper_plek_vrijmaken", { p_van: b.in, p_tot: b.uit, p_naam: b.naam })); } catch(e){ error = e; }
+    if(error || !data || !data.ok || typeof data.plek !== "string" || !VAST.includes(data.plek)){
+      plekVoorstelWeg();
+      err.textContent = error && /^Testversie/.test(error.message || "") ? error.message
+        : data && data.fout === "vol" ? "Het camperveld is intussen vol op deze datums. Er is niets veranderd. Kies een noodplek of andere datums."
+        : "Plek vrijmaken lukte niet. Probeer het opnieuw.";
+      plekLijst();
+      return;
+    }
+    b.plek = data.plek;
+    await haal();
+    /* vlak voor het bewaren: staat er intussen toch iemand op deze rij (bijvoorbeeld via de aanvraaglink)? */
+    let nu = null, f2 = null;
+    try { ({ data: nu, error: f2 } = await db.from("boekingen").select("id, naam, aankomst, vertrek, plek").eq("plek", b.plek).lt("aankomst", b.uit).gt("vertrek", b.in)); } catch(e){ f2 = e; }
+    const botsNu = (Array.isArray(nu) ? nu : []).filter(x => x.plek === b.plek && x.aankomst < b.uit && x.vertrek > b.in);
+    if(f2 || botsNu.length){
+      plekVoorstelWeg();
+      err.textContent = f2 ? "Controleren lukte niet (geen verbinding?). Probeer het zo opnieuw."
+        : `${b.plek} is intussen bezet door ${botsNu[0].naam}. Tik nog eens op Opslaan; de app zoekt dan opnieuw een rij.`;
+      plekLijst();
+      return;
+    }
   }
   err.textContent = "Opslaan…";
   const nieuw = !bewerktId;
@@ -17593,6 +17891,7 @@ if(NIEUW){
     if(w === "todoletop"){ todoLetOpWissel(); return; } /* 29-10-2026 a */
     if(w === "voorraadaan"){ voorraadWissel(); return; } /* 30-10-2026 l */
     if(w === "aankvertrek"){ aankVertrekWissel(); return; } /* 29-10-2026 c */
+    if(w === "aankeerder"){ bewaarInstelling("aank_eerder", aankEerderAan() ? "uit" : "aan"); return; } /* 04-12-2026 b */
     if(w === "pinaan"){ pinSchakel(); return; } /* 03-11-2026 c */
     if(w === "pinwijzig"){ if(alsPersoneel()) return; pinToon("wijzig"); return; } /* nacontrole 27-11: niet voor personeel */
     if(w === "pinminuten"){ if(alsPersoneel()) return; pinZetMinuten(); return; }

@@ -25,7 +25,8 @@ const pr = n => Number(n).toFixed(2).replace(".", ",").replace(",00", "");
 const prEn = n => Number(n).toFixed(2).replace(".00", "");
 /* 09-10-2026 a: uitnodiging voor een aankondiging via WhatsApp (zonder sluittijd, wens Bart). u = { naam, dagnaam, datum, dag, maand, tijd, soort, titel, prijs, prijs_kind, toelichting, link } */
 const HL = x => String(x).charAt(0).toUpperCase() + String(x).slice(1);
-const UITN = (hoi, kern, u, vraag, groet) => [`${hoi}${u.naam ? " " + u.naam : ""} 😊`, "", kern, ...(u.toelichting ? ["", u.toelichting] : []), "", vraag, `👉 ${u.link}`, "", groet, "Bart & Loes"].join("\n");
+/* 04-12-2026 b: geenLink = uitnodiging voor wie eerder vertrekt (de avond staat niet op zijn pagina): zonder de vraag en zonder link */
+const UITN = (hoi, kern, u, vraag, groet) => [`${hoi}${u.naam ? " " + u.naam : ""} 😊`, "", kern, ...(u.toelichting ? ["", u.toelichting] : []), ...(u.geenLink ? [] : ["", vraag, `👉 ${u.link}`]), "", groet, "Bart & Loes"].join("\n");
 
 const GROEP_NL = () => [
   "🌿 DE HELE FINCA IS VAN JULLIE", "",
