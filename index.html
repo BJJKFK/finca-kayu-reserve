@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="04-12-2026 f"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="04-12-2026 h"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -2009,6 +2009,8 @@
   html.nieuw .tijdlijn .tlb b.tlsplit.tlopknop > .tlsoort{display:none}
   /* meldingsvakken rustig grijs met een stip (oranje = let op; goed = groen) */
   .melding, #gast .melding, html.nieuw .melding, #gast .melding.goed, html.nieuw #gast .melding.goed{background:var(--vlak) !important;border:1px solid var(--line) !important;color:var(--tekst) !important;display:block}
+  /* 04-12-2026 g: display:block hierboven won van hidden; daardoor stond in het verstuurvenster (stuurKeuze, #stNog) een lege balk met een stip */
+  .melding[hidden]{display:none !important}
   .melding::before{background:var(--stiporanje)}
   .melding.goed::before{background:var(--stipgroen)}
   .melding.fout::before{background:var(--stiprood)} /* review 23-10: "Niet alles kon uit de database gelezen worden" houdt een rode betekenis */
@@ -2784,6 +2786,10 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <!-- 04-12-2026 c (Bart): dineren op aanvraag, op de startpagina en bij Extra's van de gast -->
     <div class="meerkaart">
       <div class="meerinst"><span><b>Dineren op Finca KaYu</b><small id="mpDiner"></small></span><button type="button" class="meerzet" data-meer="diner" id="meerDiner"></button></div>
+      <!-- 04-12-2026 h (Bart): de teksten zelf wijzigen (de app vertaalt) en de prijzen voor op de rekening -->
+      <button class="meerrij" data-meer="dinerteksten"><span><b>Teksten van het diner</b><small id="mpDinerTeksten"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
+      <div class="meerinst alleenEigenaar"><span><b>Prijs per persoon</b><small id="mpDinerPrijs"></small></span><button type="button" class="meerzet" data-meer="dinerprijs" data-dinerprod="Diner" id="meerDinerPrijs">Wijzigen</button></div>
+      <div class="meerinst alleenEigenaar"><span><b>Prijs per kind tot 12 jaar</b><small id="mpDinerPrijsKind"></small></span><button type="button" class="meerzet" data-meer="dinerprijs" data-dinerprod="Diner kind" id="meerDinerPrijsKind">Wijzigen</button></div>
     </div>
     <!-- 05-11-2026 c: gastenboek onder de tegel Gasten, standaard aan -->
     <div class="meerkaart">
@@ -2819,6 +2825,11 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <div class="meerkaart">
       <div class="meerinst"><span><b>Herinnering de dag voor vertrek</b><small id="mpHerinnering"></small></span><button type="button" class="meerzet" data-meer="herinnering" id="meerHerinnering"></button></div>
       <button class="meerrij" data-meer="herinneringtekst"><span><b>Tekst over de rekening in de herinnering</b><small id="mpHerinneringTekst"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
+    </div>
+    <!-- 04-12-2026 g (Bart): opvolgbericht als een aanvraaglink na 24 uur nog niet is ingevuld, standaard aan -->
+    <div class="meerkaart">
+      <div class="meerinst"><span><b>Opvolgbericht aanvraaglink</b><small id="mpOpvolg"></small></span><button type="button" class="meerzet" data-meer="opvolg" id="meerOpvolg"></button></div>
+      <div class="meerinst"><span><b>Na hoeveel uur</b><small id="mpOpvolgUren"></small></span><button type="button" class="meerzet" data-meer="opvolguren" id="meerOpvolgUren">Wijzigen</button></div>
     </div>
     <div class="meerkaart">
       <button class="meerrij" data-meer="poortwifi"><span><b>Poortcode en wifi</b><small id="mpPoort"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
@@ -3494,6 +3505,8 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   <div id="stUit"></div>
   <!-- 29-10-2026 g (Bart): stond hij al op Verstuurd ✓ maar is hij niet echt verstuurd, dan hier het vinkje weghalen -->
   <div id="stOntRij" class="stontrij" hidden><span>Staat op Verstuurd ✓.</span><button type="button" id="stOnt">Toch niet verstuurd</button></div>
+  <!-- 04-12-2026 g: een tweede, stille keuze (zoals "Niet meer nodig" bij het opvolgbericht van een aanvraaglink) -->
+  <div id="stExtraRij" class="stontrij" hidden><span id="stExtraUitleg"></span><button type="button" id="stExtra"></button></div>
   <div class="row" style="margin-top:10px"><button class="go" id="stSluit">Sluiten</button></div>
 </div></dialog>
 <dialog id="eigenDlg"><div class="dlg">
@@ -3699,7 +3712,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   </div>
 </div></dialog>
 
-<script src="teksten.js?v=04122026b"></script>
+<script src="teksten.js?v=04122026g"></script>
 <script src="datumkiezer.js?v=01122026a"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -5620,7 +5633,13 @@ const TS = {
     alles:"Alle zinnen van het overzicht en het bedankbericht" },
   /* 21-11-2026 g: Laatste in de bar? (de regel op de Bar-pagina, het venster en de uitleg onder elke foto) */
   barlamp: { sleutel:"info_bar_lampen_teksten", titel:"Teksten van Laatste in de bar?", delen:() => barLampDelen(), vast:(taal, k) => barLampVast(taal, k),
-    waar:"Zo staan ze bovenaan de Bar-pagina van de gast en in het venster met de foto's.", alles:"Alle teksten van Laatste in de bar?" }
+    waar:"Zo staan ze bovenaan de Bar-pagina van de gast en in het venster met de foto's.", alles:"Alle teksten van Laatste in de bar?" },
+  /* 04-12-2026 h (Bart: "die tekst wil ik kunnen wijzigen wanneer ik dat wil ... in de app zelf"; akkoord "Dineren zelf, aanpassen en meer
+     akkoord"): de teksten van het diner op de gastenpagina (instelling diner_teksten; de gast krijgt ze via gast_ontbijt) */
+  diner: { sleutel:"diner_teksten", titel:"Teksten van het diner", delen:() => [{ k:"naam", naam:"Titel" }, { k:"info", naam:"Uitleg" },
+      { k:"waKnop", naam:"Tekst op de knop" }, { k:"wa", naam:"Appje dat de gast met de knop stuurt (de app zet zijn naam erachter)" }],
+    vast:(taal, k) => dinerT(taal)[k],
+    waar:"Zo staan ze op de gastenpagina bij het diner (pagina Eten), met de knop die WhatsApp opent.", alles:"Alle teksten van het diner" }
 };
 /* 23-11-2026 a: de teksten van de foto's in de Handleiding, per groep een eigen tekstset (instelling info_<groep>_teksten) */
 HL_GROEPEN.forEach(g => { TS["hl_" + g] = { sleutel:"info_" + g + "_teksten", titel:"Teksten van " + HL_NAAM[g], delen:() => hlDelen(g), vast:(taal, k) => hlVast(g, taal, k),
@@ -7050,6 +7069,11 @@ const DINER_TEKST = {
     obNiet:"Chwilowo niedostępne", obWa:"Mimo to śniadanie? Wyślijcie nam wiadomość na WhatsApp." }
 };
 const dinerT = (taal = gastTaal) => DINER_TEKST[taal] || DINER_TEKST.en;
+/* 04-12-2026 h: gast: Barts eigen tekst (gast_ontbijt geeft diner_teksten mee, zelfde vorm als de andere tekstsets) of de vaste tekst.
+   Zonder het veld (database van vóór h) de vaste tekst. */
+/* review h: op de testsite de teksten zoals in deze browser geprobeerd (zoals het rad en de Handleiding), anders uit gast_ontbijt */
+const dinerTekstenRuw = () => { const pi = TESTVERSIE ? (radProefLees().__inst || {}) : {}; return pi.diner_teksten != null ? pi.diner_teksten : gastData && gastData.diner_teksten; };
+const dinerTekst = k => radEigenTekst(radTekstenLees(dinerTekstenRuw()), gastTaal, k) || dinerT()[k];
 Object.keys(GT).forEach(l => { if(GT[l].extraNamen) GT[l].extraNamen.diner = dinerT(l).naam; if(GT[l].extraInfo) GT[l].extraInfo.diner = dinerT(l).info; });
 /* gast: aan als gast_ontbijt het veld meegeeft en het niet "uit" is. Zonder het veld (database van vóór 04-12-2026 c, die een diner nog
    weigert) niets tonen; zo ziet een gast het diner pas als hij het ook echt kan aanvragen. Zelfde regel voor ontbijt_campers_tonen. Beheer: de
@@ -7180,7 +7204,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "04-12-2026 f";
+const VERSIE = "04-12-2026 h";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -8419,9 +8443,10 @@ function tekenGast(){
           `<div class="gtmid"><div class="gtinfo">${dt.obNiet}</div><div class="gtinfo">${dt.obWa}</div></div>` +
           `<div class="gtknop"><a class="gtwa" href="https://wa.me/34722162962" target="_blank" rel="noopener">${gIcoon("wa")} WhatsApp</a></div></div>` : "";
         /* 04-12-2026 f: geen formulier meer, alleen de WhatsApp-knop met een klaargezet appje (in de taal van de gast, met zijn naam) */
-        const dinerWa = `https://wa.me/34722162962?text=${encodeURIComponent(dt.wa + (gastData.gast ? " " + String(gastData.gast).split(" (")[0].trim() : ""))}`;
-        const dinerKaart = dinerHier ? `<div class="dag" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${dt.naam}</h2><div class="info">${dt.info}</div>` +
-          `<div class="vink"><a class="knop" data-dinerwa="1" href="${dinerWa}" target="_blank" rel="noopener">${gIcoon("wa")} ${dt.waKnop}</a></div>` +
+        /* 04-12-2026 h: de teksten kan Bart in Meer wijzigen (dinerTekst); altijd als tekst getoond (vrij), nooit als html */
+        const dinerWa = `https://wa.me/34722162962?text=${encodeURIComponent(dinerTekst("wa") + (gastData.gast ? " " + String(gastData.gast).split(" (")[0].trim() : ""))}`;
+        const dinerKaart = dinerHier ? `<div class="dag" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${vrij(dinerTekst("naam"))}</h2><div class="info">${vrij(dinerTekst("info"))}</div>` +
+          `<div class="vink"><a class="knop" data-dinerwa="1" href="${dinerWa}" target="_blank" rel="noopener">${gIcoon("wa")} ${vrij(dinerTekst("waKnop"))}</a></div>` +
           (gastData.aanvragen || []).filter(v => v.soort === "diner").slice().reverse().map(v => gastAanvraagItemHtml(v, t)).join("") + `</div>` : "";
         const rekTegel = tegel("rekening", "bon", t.tabs.rekening, `<div class="gtbedrag">${eur(rek.totaal)}</div>`,
           `<button data-gtab="bar" class="aan">${gIcoon("glas")} ${t.tabs.bar}</button>`);
@@ -11013,6 +11038,9 @@ function tijdlijnBlok(vandaag, morgen){
       .map(b => ({ in:b.in, volg:"b" + b.plek, html:item("chat", "", `Check-inlink sturen · ${vrij(b.plek)} · ${vrij(b.naam || "naam onbekend")}`, komtOp(b.in), "Check-in nog niet ingevuld", "rood", `data-agc="${vrij(b.id)}"`, directCamper(b), false) })),
     ...kamers.filter(k => herinnerKamer(k))
       .map(k => ({ in:k.in, volg:"a" + k.kamer, html:item("chat", "", `Check-inbericht sturen · ${vrij(k.kamer)} · ${vrij(kNaam(k) || "naam onbekend")}`, komtOp(k.in), "Check-in nog niet ingevuld", "rood", `data-agk="${vrij(k.nr)}"`, directKamer(k), false) })),
+    /* 04-12-2026 g: aanvraaglink na 24 uur nog niet ingevuld (zie opvolgGroepen) */
+    ...opvolgGroepen().map(g => { const a = opvolgNieuwste(g), d = iso(new Date(g.laatst));
+      return { in:d, volg:"e" + a.id, html:item("chat", "", `Opvolgbericht sturen · ${vrij(a.naam || "naam niet ingevuld")}`, `aanvraaglink gestuurd ${DG[parse(d).getDay()]} ${kort(d)}`, "Nog niet ingevuld", "rood", `data-agopvolg="${vrij(a.id)}"`, { soort:"opvolgen", tekst:"Opvolgbericht", taal: TAAL_NL[a.taal] || "" }, false) }; }),
     /* 23-10-2026 e (Bart): de dag voor vertrek een herinnering sturen (rekening, liefst contant), tot hij verstuurd is;
        sinds 04-11-2026 e ook zonder iets open (wat ze moeten weten voor het uitchecken) */
     ...boekingen.filter(b => herinneringNodigCamper(b, morgen) && !herinneringGestuurdCamper(b))
@@ -11413,6 +11441,9 @@ function bindAgenda(bak){
       }
       return;
     }
+    /* 04-12-2026 g: opvolgbericht aanvraaglink (knop of de regel zelf): meteen de keuze WhatsApp, Mail of Kopiëren */
+    const ov = e.target.closest("[data-agopvolg]");
+    if(ov){ opvolgSturen(ov.dataset.agopvolg); return; }
     /* 23-10-2026 e: herinnering vertrek: meteen de keuze WhatsApp, Mail of Kopiëren, zonder eerst het profiel */
     if(da && da.dataset.tlactie === "herinnering"){
       const rijH = da.closest("[data-agk],[data-agc]");
@@ -13645,6 +13676,10 @@ function tekenMeer(){
   meerZet("meerCampObToon", camperObToonAan() ? "Uitzetten" : "Aanzetten");
   meerZet("mpDiner", dinerAan() ? "Staat aan: gasten zien Diner in het blok Eten op hun startpagina (groepen niet), zonder prijs, met een knop om jullie een WhatsApp te sturen. De prijzen voor op de rekening (Diner en Diner kind) staan in de productenlijst." : "Staat uit: gasten zien het niet.");
   meerZet("meerDiner", dinerAan() ? "Uitzetten" : "Aanzetten");
+  /* 04-12-2026 h: teksten en prijzen van het diner */
+  meerZet("mpDinerTeksten", tsMeerTekst("diner"));
+  meerZet("mpDinerPrijs", dinerPrijsTekst("Diner"));
+  meerZet("mpDinerPrijsKind", dinerPrijsTekst("Diner kind"));
   meerZet("mpObVandaag", obVandaagAan() ? `Staat aan: tot het einde van het ontbijt (gewone tijd ${obStd().tot}) kunnen jullie bij Ontbijt vandaag nog een ontbijt invullen voor wie het vergat.`
     : "Staat uit: voor vandaag bestelt alleen de gast zelf (tot 07:30).");
   meerZet("meerObVandaag", obVandaagAan() ? "Uitzetten" : "Aanzetten");
@@ -13713,6 +13748,10 @@ function tekenMeer(){
   meerZet("meerHerkomst", herkomstAan() ? "Uitzetten" : "Aanzetten");
   meerZet("mpAankomst", aankomstAan() ? "Staat aan: vanaf de aankomstdag is de balk in de agenda open (wit met een rand) tot je in het profiel Aangekomen? Ja of Komt niet kiest. Komt niet maakt de naam grijs en doorgestreept; er wordt niets geannuleerd." : "Staat uit: alle balken zijn gevuld, zoals vroeger.");
   meerZet("meerAankomst", aankomstAan() ? "Uitzetten" : "Aanzetten");
+  /* 04-12-2026 g: opvolgbericht aanvraaglink */
+  meerZet("mpOpvolg", opvolgAan() ? `Staat aan: is een aanvraaglink na ${opvolgUren()} uur nog niet ingevuld, dan staat bovenaan Vandaag "Opvolgbericht sturen" met een klaar bericht in de taal van de gast. Niet bij een QR-code aan de poort.` : "Staat uit: geen herinnering voor aanvraaglinks die nog niet zijn ingevuld.");
+  meerZet("meerOpvolg", opvolgAan() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpOpvolgUren", `${opvolgUren()} uur na het sturen van de link${opvolgUren() === 24 ? " (standaard)" : ""}`);
   meerZet("mpAgendaPrijzen", (instellingen.agenda_prijzen || "aan") !== "uit" ? (webSeizoenen().length || webKapot()
     ? "Staat aan: onder elke datum in de kalender staat klein de prijs per nacht van een kamer op de website. Tik op een datum voor de websiteprijs, de prijs op Booking.com (uit MyTourist), de hele finca en de prijsafspraken. Alleen jij en Loes zien het."
     : "Staat aan: onder elke datum in de kalender staat klein de prijs per nacht van een kamer uit MyTourist (die prijs gaat ook naar Booking.com), want er staan geen websiteprijzen in. Tik op een datum voor de prijs per kamer, de hele finca en de prijsafspraken. Alleen jij en Loes zien het.") : "Staat uit: geen prijzen in de kalender.");
@@ -14932,6 +14971,13 @@ async function datumBericht(b){
 }
 /* toestemming per gast (profiel van de camper): alleen waar zelf verlengen ook echt kan */
 const magVerlengenKnop = b => verlengWie() === "per_gast" && !b.gestald && !b.betaald && VAST.includes(b.plek) && b.uit >= iso(new Date());
+/* 04-12-2026 g: na hoeveel uur zonder antwoord het opvolgbericht op Vandaag komt (zonder nieuwe upsert: via bewaarInstelling) */
+async function wijzigOpvolgUren(){
+  const t = prompt("Na hoeveel uur zonder antwoord wil je het opvolgbericht zien? (1 tot en met 72)", String(opvolgUren()));
+  if(t === null) return;
+  const n = t.trim(); if(!/^\d{1,2}$/.test(n) || +n < 1 || +n > 72){ alert("Kies een heel getal van 1 tot en met 72 (drie dagen)."); return; }
+  await bewaarInstelling("aanvraag_opvolgen_uren", String(+n));
+}
 async function wijzigVerlengMax(){
   const t = prompt("Hoeveel nachten mag een camper in één keer zelf verlengen? (1 tot en met 30)", String(verlengMax()));
   if(t === null) return;
@@ -15131,6 +15177,17 @@ function stuurKeuze(opt){
     uit.textContent = ok ? "Gekopieerd. Plak het in het gesprek met de gast." : "Kopiëren lukte niet: houd de tekst hierboven ingedrukt en kopieer hem zelf.";
     if(ok) await zet();
   };
+  /* 04-12-2026 g: optioneel opt.extra = { uitleg, knop, actie }: actie geeft false als het niet lukte; anders gaat het venster dicht */
+  const exRij = document.getElementById("stExtraRij"), ex = document.getElementById("stExtra");
+  exRij.hidden = !opt.extra; ex.disabled = false;
+  document.getElementById("stExtraUitleg").textContent = opt.extra ? opt.extra.uitleg || "" : "";
+  ex.textContent = opt.extra ? opt.extra.knop || "" : "";
+  ex.onclick = opt.extra ? async () => {
+    ex.disabled = true;
+    let ok = true; try { ok = (await opt.extra.actie()) !== false; } catch(e){ ok = false; console.error("extra", e); }
+    if(!ok){ ex.disabled = false; uit.textContent = "Dat lukte niet. Probeer het nog eens."; return; }
+    gedaan = true; if(d.open) d.close();
+  } : null;
   document.getElementById("stSluit").onclick = () => d.close();
   teken();
   d.showModal();
@@ -16961,6 +17018,26 @@ async function bewaarRij(q, wat){
   if(!data || !data.length) return `${wat} is niet bewaard (niet gevonden). Herlaad de app en probeer het opnieuw.`;
   return "";
 }
+/* 04-12-2026 h (Bart: "Die prijzen ... die willen kunnen veranderen"): de prijzen van het diner voor op de rekening (producten Diner en
+   Diner kind; dezelfde als in Prijzen). Gasten zien ze niet meer op hun pagina (sinds 04-12-2026 f), wel op de rekening na Gedaan. */
+/* review h: ook een product dat in Prijzen uit staat vinden (dan zegt Meer dat); het actieve gaat voor */
+const dinerProduct = naam => { const l = (producten || []).filter(p => p.naam === naam); return l.find(p => p.actief !== false) || l[0] || null; };
+const dinerPrijsTekst = naam => { const p = dinerProduct(naam); return !p ? "Nog geen product " + naam + " (zie Prijzen)"
+  : `${eur(Number(p.prijs) || 0)} op de rekening` + (p.actief === false ? " · staat uit in Prijzen" : ""); };
+async function wijzigDinerPrijs(naam){
+  if(alsPersoneel()){ alert(NIET_VOOR_PERSONEEL); return; } /* review h: zoals Prijzen; de rij is voor personeel ook verborgen */
+  const p = dinerProduct(naam); if(!p){ alert(NIET_GEVONDEN("De prijs van " + naam)); return; }
+  const t = prompt(`Nieuwe prijs voor ${naam === "Diner" ? "het diner, per persoon" : "het diner, per kind tot 12 jaar"} (nu ${eur(Number(p.prijs) || 0)})`, String(p.prijs).replace(".", ","));
+  if(t === null) return;
+  /* review h: zoals leesPrijs (geen rekenfout bij 19,99): eerst de vorm, dan afronden op centen */
+  const ruw = String(t).trim().replace(/^€\s*/, "");
+  if(!/^\d{1,3}([.,]\d{1,2})?$/.test(ruw)){ alert("Typ een bedrag, bijvoorbeeld 20 of 22,50."); return; }
+  const n = Math.round(parseFloat(ruw.replace(",", ".")) * 100) / 100;
+  if(!(n > 0) || n > 500){ alert("Typ een bedrag tussen 0 en 500 euro."); return; }
+  const oud = p.prijs; p.prijs = n; tekenMeer();
+  const fout = await bewaarRij(db.from("producten").update({ prijs:n }).eq("id", p.id), `De prijs van ${naam}`);
+  if(fout){ p.prijs = oud; tekenMeer(); alert(fout); }
+}
 const NIET_GEVONDEN = wat => `${wat} is niet bewaard (product niet gevonden). Herlaad de app en probeer het opnieuw.`;
 async function prAanUit(id){
   const p = producten.find(x => x.id === id && magAanUit(x)), err = document.getElementById("prErr");
@@ -17156,14 +17233,73 @@ const QR = (() => {
 })();
 /* één nieuwe aanvraaglink maken (tabel camper_aanvragen); gebruikt door Kopiëren en door QR-code tonen */
 /* elke tik maakt bewust een nieuwe link: zo kan dezelfde link nooit per ongeluk naar twee gasten gaan (een ongebruikte link kan in de Inbox weg) */
-async function aanvraagMaak(knop, taal, naam, uit){
+async function aanvraagMaak(knop, taal, naam, uit, qr){
   const code = nieuweCode();
   knop.disabled = true;
   uit.innerHTML = `<div class="berichtuit">Link maken…</div>`;
-  const { error } = await db.from("camper_aanvragen").insert({ code, taal, naam: naam || null });
+  /* 04-12-2026 g: een QR-code aan de poort krijgt qr (die gast staat er al: geen opvolgbericht); een gewone link zoals vroeger */
+  let { error } = await db.from("camper_aanvragen").insert(qr ? { code, taal, naam: naam || null, qr: true } : { code, taal, naam: naam || null });
+  /* review g: kent de database de kolom qr (nog) niet, dan zoals vroeger, zonder qr (de QR-code aan de poort moet altijd werken) */
+  if(error && qr && /\bqr\b|PGRST204|42703/i.test(String(error.message || "") + " " + String(error.code || ""))){
+    ({ error } = await db.from("camper_aanvragen").insert({ code, taal, naam: naam || null }));
+  }
   knop.disabled = false;
   if(error){ uit.innerHTML = `<div class="berichtuit waarschuw">De link kon niet gemaakt worden. (${vrij(error.message)})</div>`; return null; }
-  return `${location.origin}${MAP}?ontbijt=${code}`; /* 25-10-2026 e (review): één vorm, via MAP */
+  return aanvraagLink(code); /* 25-10-2026 e (review): één vorm, via MAP */
+}
+const aanvraagLink = code => `${location.origin}${MAP}?ontbijt=${code}`;
+/* 04-12-2026 g (Bart: "bij mensen die we een link hebben gestuurd ... die na 24 uur nog niet hebben gereageerd moeten we een reminder te
+   zien krijgen met een opvolgbericht"; akkoord "Opvolgbericht bij akkoord"): bovenaan Vandaag "Opvolgbericht sturen · <naam>" voor een
+   aanvraaglink die na opvolgUren() uur (standaard 24) nog niet is ingevuld, tot 7 dagen na het maken. Twee links voor dezelfde naam en
+   taal binnen een uur (je tikte twee keer) tellen als één; is er één van ingevuld, dan geen herinnering. Niet bij een QR-code aan de
+   poort (qr) en niet als er al is opgevolgd (opgevolgd_op, ook "Niet meer nodig"). Het bericht gaat met de nieuwste link, in de taal van
+   de link (camperOpvolg in teksten.js); het telefoonnummer wordt niet bewaard, dus WhatsApp vraagt het contact. Instellingen
+   aanvraag_opvolgen (uit/aan, geen rij = aan) en aanvraag_opvolgen_uren (1 tot 72, geen rij = 24; review: met meer uren bleef er van de 7 dagen te weinig over) in Meer > Gasten. */
+const OPVOLG_DAGEN = 7, OPVOLG_SAMEN_MS = 60 * 60e3;
+const opvolgAan = () => (instellingen.aanvraag_opvolgen || "aan") !== "uit";
+const opvolgUren = () => { const t = String(instellingen.aanvraag_opvolgen_uren || "").trim(); return /^\d{1,2}$/.test(t) && +t >= 1 && +t <= 72 ? +t : 24; };
+function opvolgGroepen(nuMs){
+  if(!opvolgAan()) return [];
+  const nu = typeof nuMs === "number" ? nuMs : Date.now();
+  const lijst = (camperAanvragen || []).filter(a => a && a.code && isFinite(Date.parse(a.aangemaakt)))
+    .slice().sort((x, y) => Date.parse(x.aangemaakt) - Date.parse(y.aangemaakt));
+  const groepen = [];
+  for(const a of lijst){
+    const t = Date.parse(a.aangemaakt), naam = String(a.naam || "").trim().toLocaleLowerCase("nl");
+    /* zonder naam nooit samen (dan kunnen het twee verschillende gasten zijn); review g: ook een link in een andere taal (eerst de verkeerde
+       taal gekozen) hoort erbij; de nieuwste link bepaalt de taal */
+    const g = naam ? groepen.find(x => x.naam === naam && t - x.laatst <= OPVOLG_SAMEN_MS) : null;
+    if(g){ g.leden.push(a); g.laatst = t; } else groepen.push({ naam, eerst: t, laatst: t, leden: [a] });
+  }
+  /* review g: heeft dezelfde naam later (binnen 7 dagen) een link ingevuld, dan is het geregeld (link kwijt, nieuwe gestuurd) */
+  const laterIngevuld = g => !!g.naam && lijst.some(a => a.ingevuld_op && String(a.naam || "").trim().toLocaleLowerCase("nl") === g.naam
+    && Date.parse(a.aangemaakt) >= g.eerst && Date.parse(a.aangemaakt) - g.eerst <= OPVOLG_DAGEN * 864e5);
+  return groepen.filter(g => !g.leden.some(a => a.ingevuld_op || a.opgevolgd_op || a.qr) && !laterIngevuld(g)
+    && nu - g.laatst >= opvolgUren() * 36e5 && nu - g.laatst <= OPVOLG_DAGEN * 864e5);
+}
+const opvolgNieuwste = g => g.leden[g.leden.length - 1];
+function opvolgTekst(a, taal){
+  const tk = TK(taal) || TK("nl"), f = (tk && tk.camperOpvolg) || (TK("nl") || {}).camperOpvolg;
+  return f ? f({ naam: aanhef(a.naam), link: aanvraagLink(a.code) }).join("\n") : "";
+}
+async function opvolgZet(g){
+  /* review g: na een verversing (haal) zijn g.leden oude kopieën; daarom ook de rijen met hetzelfde id in de huidige lijst bijwerken */
+  const ids = new Set(g.leden.map(a => String(a.id)));
+  const rijen = () => [...g.leden, ...(camperAanvragen || []).filter(a => ids.has(String(a.id)) && !g.leden.includes(a))];
+  const nu = new Date().toISOString(), oud = new Map(rijen().map(a => [a, a.opgevolgd_op || null]));
+  rijen().forEach(a => { a.opgevolgd_op = nu; }); if(modus === "nu") tekenNu();
+  for(const a of g.leden){
+    const { error } = await db.from("camper_aanvragen").update({ opgevolgd_op: nu }).eq("id", a.id);
+    if(error){ rijen().forEach(x => { x.opgevolgd_op = oud.has(x) ? oud.get(x) : null; }); if(modus === "nu") tekenNu(); alert("Opslaan mislukt: " + error.message); return false; }
+  }
+  return true;
+}
+function opvolgSturen(id){
+  const g = opvolgGroepen().find(x => x.leden.some(a => String(a.id) === String(id))); if(!g) return;
+  const a = opvolgNieuwste(g);
+  stuurKeuze({ titel:"Opvolgbericht aanvraaglink", wie:`${a.naam || "Naam niet ingevuld"} · ${TAAL_NL[a.taal] || a.taal || ""}`, taal: a.taal || "nl",
+    tekstVoor: t => opvolgTekst(a, t), onderwerp:"Finca KaYu", zetVink: () => opvolgZet(g),
+    extra: { uitleg:"Heeft de gast al gereageerd of is het al geregeld?", knop:"Niet meer nodig", actie: () => opvolgZet(g) } });
 }
 async function aanvraagKopieer(){
   const taal = document.getElementById("aTaal").value, naam = document.getElementById("aNaam").value.trim(), uit = document.getElementById("aUit");
@@ -17194,7 +17330,7 @@ async function aanvraagQr(){
   const taal = document.getElementById("aTaal").value, naam = document.getElementById("aNaam").value.trim(), uit = document.getElementById("aUit");
   const knop = document.getElementById("aQr"); if(knop.disabled) return;
   if(!linkToch()) return;
-  const link = await aanvraagMaak(knop, taal, naam, uit); if(!link) return;
+  const link = await aanvraagMaak(knop, taal, naam, uit, true); if(!link) return;
   /* 13-11-2026 c (Bart): de QR-link krijgt het kenmerk &qr=1; dat gaat via het formulier mee naar de gastenpagina (13-11-2026 e: daar de WhatsApp-knop) */
   const beeld = QR.svg(link + "&qr=1", 260);
   if(!beeld){ uit.innerHTML = `<div class="berichtuit waarschuw">De QR-code lukte niet. Gebruik Check-inbericht kopiëren.</div>`; return; }
@@ -18153,11 +18289,15 @@ if(NIEUW){
     if(w === "facebook"){ wijzigFacebook(); return; }
     if(w === "radteksten"){ openRadTeksten(); return; } /* 19-11-2026 e */
     if(w === "berichtteksten"){ openTekstSet("bericht"); return; } /* 20-11-2026 f */
+    if(w === "dinerteksten"){ openTekstSet("diner"); return; } /* 04-12-2026 h */
+    if(w === "dinerprijs"){ wijzigDinerPrijs(kn.dataset.dinerprod); return; } /* 04-12-2026 h */
     if(w === "barlampaan"){ barLampAanWissel(); return; } /* 21-11-2026 g */
     if(w === "barlampfotos"){ openInfoFotos(); return; }
     if(w === "hlfotos" && HL_GROEPEN.includes(kn.dataset.hlgroep)){ openInfoFotos(kn.dataset.hlgroep); return; } /* 23-11-2026 a */
     if(w === "herkomst"){ herkomstWissel(); return; }
     if(w === "aankomst"){ bewaarInstelling("aankomst_afvinken", aankomstAan() ? "uit" : "aan"); return; } /* 04-12-2026 d */
+    if(w === "opvolg"){ bewaarInstelling("aanvraag_opvolgen", opvolgAan() ? "uit" : "aan"); return; } /* 04-12-2026 g */
+    if(w === "opvolguren"){ wijzigOpvolgUren(); return; } /* 04-12-2026 g */
     if(w === "agendaprijzen"){ agendaPrijzenWissel(); return; } /* 28-11-2026 */
     if(w === "agendaterug"){ wijzigAgendaTerug(); return; }
     if(w === "prijsafspraak"){ wijzigPrijsafspraak(); return; }

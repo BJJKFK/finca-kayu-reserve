@@ -1989,7 +1989,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     e.preventDefault();
     if (!CODE){ toonFout(t('fCode')); return; }
     var n = parseInt(aantalSel.value, 10) || 1;
-    if (aanvraag){ var fv = verblijfFout(); if (fv){ if (fv.teLang) toonTeLang(); else toonFout(fv.tekst, fv.veld); return; } }
+    if (aanvraag){ var fv = verblijfFout(); if (fv){ if (fv.teLang) toonTeLang(); else if (fv.vol) toonVol(); else toonFout(fv.tekst, fv.veld); return; } }
     if (aanvraag && !aantalSel.value){ toonFout(t('fAantal'), aantalSel); return; }
     for (var i = 1; i <= n; i++){
       var f = persoonFout(i);
@@ -2090,6 +2090,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     if (!/^[0-2]?[0-9][:.][0-5][0-9]$/.test($('aTijd').value.trim())) return { tekst: t('fATijd'), veld: $('aTijd') };
     if (!(lengteGetal() > 0)) return { tekst: t('fALengteFout'), veld: $('aLengte') };
     if (teLang()) return { teLang: true };
+    if (ruimteVolNu()) return { vol: true }; /* 04-12-2026 g (Bart: "Bij alles vol, ook het versturen blokkeren") */
     return null;
   }
   /* bevestiging na het versturen; wordt bij een taalwissel opnieuw opgebouwd (in de nieuwe taal) */
@@ -2154,17 +2155,34 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
      vraagt het formulier de database (camper_aanvraag_ruimte, alleen lezen) of er plek is op het veld, alleen boven (parkeerplaats B&B)
      of nergens, en toont dan onder de datums een geel kader. Zonder antwoord (geen verbinding, oude database): geen kader, zoals vroeger. */
   var ruimteNu = { sleutel:'', stand:'' }, ruimteWeet = {}, ruimteBezig = '';
-  function ruimteAppKnop(){
+  function ruimteAppKnop(id){
     var naam = [waarde('p1_', 'nombre'), waarde('p1_', 'apellido1')].filter(Boolean).join(' ') || aanvraagNaam;
     var inD = $('aAankomst').value, uitD = $('aVertrek').value, data = '';
     try { var loc = taal === 'en' ? 'en-GB' : intlTaal(); data = new Intl.DateTimeFormat(loc, { day:'numeric', month:'long' }).formatRange(new Date(inD + 'T12:00:00'), new Date(uitD + 'T12:00:00')); }
     catch(e){ data = inD + ' / ' + uitD; }
     var tekst = t('aVolApp', { data: data }) + (naam ? ' ' + naam : '');
-    return '<a class="appknop" id="ruimteAppKnop" href="https://wa.me/34722162962?text=' + encodeURIComponent(tekst) + '" target="_blank" rel="noopener">' + esc(t('fALangKnop')) + '</a>';
+    return '<a class="appknop" id="' + (id || 'ruimteAppKnop') + '" href="https://wa.me/34722162962?text=' + encodeURIComponent(tekst) + '" target="_blank" rel="noopener">' + esc(t('fALangKnop')) + '</a>';
+  }
+  /* 04-12-2026 g (Bart: "Bij alles vol, ook het versturen blokkeren"): staat er voor deze datums 'vol', dan gaat de aanvraag niet weg
+     (net als bij een camper die te lang is). Weet het formulier het (nog) niet, dan gaat hij wel, zoals vroeger; de database zet hem dan
+     op Pitch 1 met een waarschuwing. */
+  function ruimteVolNu(){ var s = ruimteSleutelNu(); return aanvraag && Object.prototype.hasOwnProperty.call(ruimteWeet, s) && ruimteWeet[s] === 'vol'; }
+  function toonVol(){
+    verdictBox.hidden = false; verdictBox.className = 'verdict bad';
+    verdictBox.innerHTML = '<span><b>' + esc(t('aVol')) + '</b></span>' + ruimteAppKnop('ruimteFoutKnop');
+    wisVeldFouten();
+    var m = $('aRuimteMelding'); if (m && !m.hidden) m.scrollIntoView({ behavior:'smooth', block:'center' });
+    /* het kan intussen anders zijn (iemand zegde af): nog een keer vragen; is er nu wel plek, dan verdwijnt het kader en lukt versturen */
+    ruimteVraagNu(true);
   }
   function tekenRuimteMelding(){
     var m = $('aRuimteMelding'); if (!m) return;
     var inD = $('aAankomst').value, uitD = $('aVertrek').value;
+    /* 04-12-2026 g: de rode melding bovenaan (na een geweigerde verzending) weg zodra deze datums niet meer vol zijn */
+    if (verdictBox.querySelector('#ruimteFoutKnop')){
+      if (ruimteNu.stand !== 'vol'){ verdictBox.hidden = true; verdictBox.innerHTML = ''; }
+      else verdictBox.innerHTML = '<span><b>' + esc(t('aVol')) + '</b></span>' + ruimteAppKnop('ruimteFoutKnop'); /* review g: andere datums die ook vol zijn: het appje met de nieuwe datums */
+    }
     if (!aanvraag || ruimteNu.sleutel !== inD + '|' + uitD || (ruimteNu.stand !== 'nood' && ruimteNu.stand !== 'vol')){ m.hidden = true; m.innerHTML = ''; return; }
     m.innerHTML = '<span>📍 ' + esc(t(ruimteNu.stand === 'nood' ? 'aNood' : 'aVol')) + '</span>' + (ruimteNu.stand === 'vol' ? ruimteAppKnop() : '');
     m.hidden = false;
@@ -2174,20 +2192,23 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
   var ruimteTimer = null;
   function toonRuimteMelding(){ clearTimeout(ruimteTimer); ruimteTimer = setTimeout(ruimteVraagNu, 150); }
   function ruimteSleutelNu(){ return $('aAankomst').value + '|' + $('aVertrek').value; }
-  function ruimteVraagNu(){
+  function ruimteVraagNu(opnieuw){
     var inD = $('aAankomst').value, uitD = $('aVertrek').value, sleutel = inD + '|' + uitD;
     if (!aanvraag || !/^\d{4}-\d{2}-\d{2}$/.test(inD) || !/^\d{4}-\d{2}-\d{2}$/.test(uitD) || uitD <= inD){ ruimteNu = { sleutel:'', stand:'' }; tekenRuimteMelding(); return; }
-    /* al bekend (deze datums eerder gevraagd) of de vraag loopt al: niet nog eens vragen */
-    if (Object.prototype.hasOwnProperty.call(ruimteWeet, sleutel)){ ruimteNu = { sleutel: sleutel, stand: ruimteWeet[sleutel] }; tekenRuimteMelding(); return; }
+    /* al bekend (deze datums eerder gevraagd) of de vraag loopt al: niet nog eens vragen; opnieuw (04-12-2026 g, na een geweigerde
+       verzending): wel vragen, en tot het antwoord er is het oude antwoord laten staan (anders kan versturen tussendoor alsnog lukken) */
+    if (!opnieuw && Object.prototype.hasOwnProperty.call(ruimteWeet, sleutel)){ ruimteNu = { sleutel: sleutel, stand: ruimteWeet[sleutel] }; tekenRuimteMelding(); return; }
     if (ruimteBezig === sleutel) return;
     ruimteBezig = sleutel;
-    ruimteNu = { sleutel: sleutel, stand:'' }; tekenRuimteMelding();
+    if (!opnieuw){ ruimteNu = { sleutel: sleutel, stand:'' }; tekenRuimteMelding(); }
     rpc('camper_aanvraag_ruimte', { p_code: CODE, p_van: inD, p_tot: uitD }).then(function(j){
       var stand = typeof j === 'string' ? j : ''; ruimteWeet[sleutel] = stand;
       if (ruimteBezig === sleutel) ruimteBezig = '';
       if (sleutel !== ruimteSleutelNu()) return; /* de datums zijn intussen weer veranderd */
       ruimteNu = { sleutel: sleutel, stand: stand }; tekenRuimteMelding();
-    }).catch(function(){ if (ruimteBezig === sleutel) ruimteBezig = ''; if (sleutel === ruimteSleutelNu()){ ruimteNu = { sleutel: sleutel, stand:'' }; tekenRuimteMelding(); } });
+    }).catch(function(){ if (ruimteBezig === sleutel) ruimteBezig = '';
+      /* geen antwoord: wat we al wisten blijft gelden (bij een eerste vraag is dat niets) */
+      if (sleutel === ruimteSleutelNu()){ ruimteNu = { sleutel: sleutel, stand: Object.prototype.hasOwnProperty.call(ruimteWeet, sleutel) ? ruimteWeet[sleutel] : '' }; tekenRuimteMelding(); } });
   }
   /* bij versturen: bovenaan dezelfde melding met knop, het vakje rood, en naar de melding onder het vakje */
   function toonTeLang(){
