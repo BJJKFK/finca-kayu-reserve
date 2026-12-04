@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="04-12-2026 c"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="04-12-2026 d"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -1335,6 +1335,23 @@
   html.nieuw .kalr .c > b.e{right:50%;border-radius:0 999px 999px 0}
   html.nieuw .kalr .c > b.k{background:#C3CDDA} html.nieuw .kalr .c > b.c{background:#E2CD9C} html.nieuw .kalr .c > b.g{background:#E3AE9A} html.nieuw .kalr .c > b.x{background:#CFDCC8} html.nieuw .kalr .c > b.gs{background:#DED6CE}
   html.nieuw .kalr .c > b.weg{opacity:.55}
+  /* 04-12-2026 d: aankomst nog niet afgevinkt (open balk, zoals Google Agenda een uitnodiging zonder antwoord) en Komt niet */
+  html.nieuw .kalr .c > b.akopen, html.nieuw .kalr .c > b.aknee{background:var(--card,#fff)!important;border-top:2px solid var(--akr);border-bottom:2px solid var(--akr);box-sizing:border-box}
+  html.nieuw .kalr .c > b.akopen.s, html.nieuw .kalr .c > b.aknee.s{border-left:2px solid var(--akr)}
+  html.nieuw .kalr .c > b.akopen.e, html.nieuw .kalr .c > b.aknee.e{border-right:2px solid var(--akr)}
+  html.nieuw .kalr .c > b.akopen i, html.nieuw .kalr .c > b.aknee i{top:-2px}
+  html.nieuw .kalr .c > b.c{--akr:#CEB069} html.nieuw .kalr .c > b.k{--akr:#8C9EB6} html.nieuw .kalr .c > b.k.fam{--akr:#96AF8C} html.nieuw .kalr .c > b.g{--akr:#C8826A}
+  html.nieuw .kalr .c > b.aknee{--akr:#BDC1C6!important} html.nieuw .kalr .c > b.aknee i{text-decoration:line-through;color:#5F6368}
+  /* onderin het profiel: Aangekomen? Ja / Komt niet (blijft onderin staan tijdens scrollen) */
+  .akvoet{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:10px;margin:14px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card,#fff);border-top:1px solid var(--line,#EEE7DF)}
+  .akvoet b{font-size:16px;font-weight:600;color:var(--tekst,#1f1f1f)}
+  .akvoet b:first-child{margin-right:auto}
+  .akvoet button[data-akzet]{height:40px;padding:0 20px;border:0;border-radius:999px;background:#F5DFC5;color:#594323;font:inherit;font-size:15px;font-weight:500;cursor:pointer;margin:0}
+  .akvoet small{color:#5F6368;font-size:13px}
+  .akvoet .akvink{width:22px;height:22px;border-radius:50%;background:#1E8E3E;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto}
+  .akvoet .akvink + b{margin-right:0}
+  .akvoet .aknietkop{color:#5F6368}
+  .akvoet button.akwijzig{margin-left:auto;height:auto;padding:6px 0;background:none;color:#5F6368;font-size:13px;text-decoration:underline}
   /* 24-10-2026 d: kamer dichtgezet (familie, vrienden): grijs gestreept */
   html.nieuw .kalr .c > b.d{background:repeating-linear-gradient(135deg,#DED6CE 0 6px,#EAE6DF 6px 12px)}
   /* 24-10-2026 f: familie of vrienden met gastenpagina: groen, zoals de eigen plekken G en C */
@@ -1388,6 +1405,7 @@
   .kallang{display:block;margin:10px 0 0;padding:6px 14px;border:1px solid #DED6CE;border-radius:999px;background:var(--card);color:var(--tekst);font-size:13px;font-weight:600;cursor:pointer} /* 30-10-2026 e */
   html.nieuw .kallegenda{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:11px;color:var(--muted);margin-top:10px}
   html.nieuw .kallegenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  html.nieuw .kallegenda i.akl{background:#fff;border:2px solid #CEB069;box-sizing:border-box}
   html.nieuw .kallegenda i.k{background:#C3CDDA} html.nieuw .kallegenda i.c{background:#E2CD9C} html.nieuw .kallegenda i.g{background:#E3AE9A} html.nieuw .kallegenda i.x{background:#CFDCC8} html.nieuw .kallegenda i.gs{background:#DED6CE}
   html.nieuw .agoud > div > .blok{margin-top:10px}
   /* KaYu 2.0: vensters (profiel, honesty bar, boodschappen, to do, exporteren) als schuifpaneel van onderen, in dezelfde stijl */
@@ -2779,6 +2797,10 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <!-- 09-11-2026 b: herkomst van een kamerboeking in de agenda (B, A, W), standaard aan -->
     <div class="meerkaart">
       <div class="meerinst"><span><b>Herkomst in de agenda</b><small id="mpHerkomst"></small></span><button type="button" class="meerzet" data-meer="herkomst" id="meerHerkomst"></button></div>
+    </div>
+    <!-- 04-12-2026 d: aankomst afvinken (open balk tot Ja of Komt niet), standaard aan -->
+    <div class="meerkaart">
+      <div class="meerinst"><span><b>Aankomst afvinken</b><small id="mpAankomst"></small></span><button type="button" class="meerzet" data-meer="aankomst" id="meerAankomst"></button></div>
     </div>
     <!-- 28-11-2026: prijs per nacht uit MyTourist onder de datum in de kalender (alleen eigenaar), standaard aan -->
     <div class="meerkaart alleenEigenaar">
@@ -4259,7 +4281,9 @@ const naarApp = r => ({ id:r.id, naam:r.naam, plek:r.plek, in:r.aankomst, uit:r.
      vertrekdatum waarvoor hij is gestuurd (review 23-10 e): verlengt de gast, dan geldt hij niet meer en komt hij terug. */
   herinnering: typeof r.herinnering_vertrek === "string" ? r.herinnering_vertrek : "", overzichtGestuurd:!!r.overzicht_gestuurd,
   /* 24-10-2026 b: moment van uitchecken (alleen lezen; de check-out zet hem, "Uitchecken terugdraaien" maakt hem leeg) */
-  uitgecheckt: r.uitgecheckt || null });
+  uitgecheckt: r.uitgecheckt || null,
+  /* 04-12-2026 d: aankomst afgevinkt (alleen lezen; het profiel zet ze met een eigen update) */
+  aangekomen: r.aangekomen || null, nietGekomen: r.niet_gekomen || null });
 const naarDb = b => ({ plek:b.plek, naam:b.naam, aankomst:b.in, vertrek:b.uit,
   personen:b.personen, telefoon:b.tel, kenteken:b.kent, medereizigers:b.gezel,
   dier:b.dier, dier_aantal:b.dierAantal, stroom_dagen:b.stroomDagen,
@@ -7153,7 +7177,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "04-12-2026 c";
+const VERSIE = "04-12-2026 d";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -11208,7 +11232,9 @@ function kalenderBlok(vandaag){
       /* 24-11-2026 d (Bart: "Ik zie in de agenda niet wie ik al heb uitgecheckt"): wie vandaag vertrekt, wordt pas lichter na het uitchecken;
          eerder vertrokken altijd licht; dichtgezet en de eigen plekken G en C (geen check-out) zoals vroeger op de datum */
       const klaar = b.uit < vandaag || (b.uit === vandaag && (b.dicht || eigenRij || b.gestald /* review: gestald wordt niet uitgecheckt */ || (kamer ? !!kUitgecheckt(b) : !!b.uitgecheckt)));
-      return `<b class="${klas} ${soort}${klaar ? " weg" : ""}" ${sleutel}>${label ? `<i${maxW ? ` style="max-width:${maxW}px"` : ""}>${fotoR}${rond}${vrij(tekst)}</i>` : ""}</b>`;
+      /* 04-12-2026 d: aankomst nog niet afgevinkt = open balk; Komt niet = open balk met grijze, doorgestreepte naam */
+      const ak = b.dicht || eigenRij ? "" : aankomstStand(b, kamer);
+      return `<b class="${klas} ${soort}${klaar ? " weg" : ""}${ak === "open" ? " akopen" : ak === "nee" ? " aknee" : ""}" ${sleutel}>${label ? `<i${maxW ? ` style="max-width:${maxW}px"` : ""}>${fotoR}${rond}${vrij(tekst)}</i>` : ""}</b>`;
     };
     /* eerst de boekingen van deze rij eruit halen, dan per dag alleen die paar vergelijken (190 dagen x 16 rijen) */
     const vanRij = bron.filter(x => hoort(x) && x.uit >= eersteDag && x.in <= laatsteDag);
@@ -11245,7 +11271,7 @@ function kalenderBlok(vandaag){
   const noodInGebruik = NOOD.filter(x => boekingen.some(b => b.plek === x && b.in <= laatsteDag && b.uit > eersteDag));
   rijen += `<div class="kalsub"><span class="n">Camperplaatsen</span></div>` + [...VAST, ...noodInGebruik].map(x => rij(false, x, x.replace("Pitch ", "P").replace("Boven ", "B"))).join("");
   h += `<div class="kalscroll" data-kalscrollbox="1"><div class="kalbinnen" style="--n:${N};--kol:${KOL}px">` + kop + rijen + `</div></div>`;
-  h += `<div class="kallegenda"><span><i class="k"></i>Kamer</span><span><i class="c"></i>Camper</span><span><i class="g"></i>Hele finca</span><span><i class="gs"></i>Gestald</span><span><i class="x"></i>G gastenverblijf, C camper H&M (zelf invullen)</span>${herkomstAan() ? Object.entries(HERKOMST_NAAM).map(([l, n]) => `<span data-hklegenda="${l}"><u class="hk hk${l}">${l}</u>${n}</span>`).join("") + `<span>Geen rondje: rechtstreeks geboekt of familie</span>` : ""}<span><i class="fes"></i>Feestdag Spanje</span><span><i class="fnl"></i>Feestdag Nederland</span><span><i class="vnl"></i>Schoolvakantie NL</span><span><i class="sch"></i>Schoolvrij Coín</span><span>Tik op een datum of balk: welke feestdag of vakantie die dag</span><span>Veeg naar links en rechts voor andere dagen</span>${laatsteDag > FEEST_TOT ? `<span class="feestlet">Feestdagen en vakanties na 31 december 2027 staan er nog niet in. Vraag Claude ze bij te werken.</span>` : laatsteDag > SCHOOL_TOT ? `<span class="feestlet">Schoolvrije dagen in Coín na 9 september 2027 staan er nog niet in. Vraag Claude ze bij te werken.</span>` : ""}${FEEST_ONBEKEND && eersteDag <= "2027-12-31" && laatsteDag >= "2027-01-01" ? `<span class="feestnog">${FEEST_ONBEKEND} Vraag Claude ze toe te voegen zodra ze bekend zijn.</span>` : ""}</div>`;
+  h += `<div class="kallegenda"><span><i class="k"></i>Kamer</span><span><i class="c"></i>Camper</span><span><i class="g"></i>Hele finca</span><span><i class="gs"></i>Gestald</span>${aankomstAan() ? `<span><i class="akl"></i>Open: nog niet afgevinkt als aangekomen</span>` : ""}<span><i class="x"></i>G gastenverblijf, C camper H&M (zelf invullen)</span>${herkomstAan() ? Object.entries(HERKOMST_NAAM).map(([l, n]) => `<span data-hklegenda="${l}"><u class="hk hk${l}">${l}</u>${n}</span>`).join("") + `<span>Geen rondje: rechtstreeks geboekt of familie</span>` : ""}<span><i class="fes"></i>Feestdag Spanje</span><span><i class="fnl"></i>Feestdag Nederland</span><span><i class="vnl"></i>Schoolvakantie NL</span><span><i class="sch"></i>Schoolvrij Coín</span><span>Tik op een datum of balk: welke feestdag of vakantie die dag</span><span>Veeg naar links en rechts voor andere dagen</span>${laatsteDag > FEEST_TOT ? `<span class="feestlet">Feestdagen en vakanties na 31 december 2027 staan er nog niet in. Vraag Claude ze bij te werken.</span>` : laatsteDag > SCHOOL_TOT ? `<span class="feestlet">Schoolvrije dagen in Coín na 9 september 2027 staan er nog niet in. Vraag Claude ze bij te werken.</span>` : ""}${FEEST_ONBEKEND && eersteDag <= "2027-12-31" && laatsteDag >= "2027-01-01" ? `<span class="feestnog">${FEEST_ONBEKEND} Vraag Claude ze toe te voegen zodra ze bekend zijn.</span>` : ""}</div>`;
   h += `<button type="button" class="kallang" data-kallang="1">${kalLang ? "Terug naar een half jaar vooruit (sneller)" : "Verder vooruit kijken, tot 2 jaar"}</button>`;
   el.innerHTML = `<h2><span class="kt">${gi2("cal")}Kalender</span><b>tik op een balk of een lege dag</b></h2>` + h;
   return el;
@@ -13682,6 +13708,8 @@ function tekenMeer(){
     : instaNaam() ? `Deze naam klopt niet, dus gasten zien geen kaart "Mooie foto gemaakt?". Tik om hem te verbeteren.` : `Leeg: gasten zien geen kaart "Mooie foto gemaakt?".`);
   meerZet("mpHerkomst", herkomstAan() ? "Staat aan: in de agenda staat vóór de naam van een kamergast een rondje met B (Booking.com), A (Airbnb) of W (eigen website). Geen rondje: rechtstreeks geboekt of familie." : "Staat uit: geen rondjes met de herkomst in de agenda.");
   meerZet("meerHerkomst", herkomstAan() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpAankomst", aankomstAan() ? "Staat aan: vanaf de aankomstdag is de balk in de agenda open (wit met een rand) tot je in het profiel Aangekomen? Ja of Komt niet kiest. Komt niet maakt de naam grijs en doorgestreept; er wordt niets geannuleerd." : "Staat uit: alle balken zijn gevuld, zoals vroeger.");
+  meerZet("meerAankomst", aankomstAan() ? "Uitzetten" : "Aanzetten");
   meerZet("mpAgendaPrijzen", (instellingen.agenda_prijzen || "aan") !== "uit" ? (webSeizoenen().length || webKapot()
     ? "Staat aan: onder elke datum in de kalender staat klein de prijs per nacht van een kamer op de website. Tik op een datum voor de websiteprijs, de prijs op Booking.com (uit MyTourist), de hele finca en de prijsafspraken. Alleen jij en Loes zien het."
     : "Staat aan: onder elke datum in de kalender staat klein de prijs per nacht van een kamer uit MyTourist (die prijs gaat ook naar Booking.com), want er staan geen websiteprijzen in. Tik op een datum voor de prijs per kamer, de hele finca en de prijsafspraken. Alleen jij en Loes zien het.") : "Staat uit: geen prijzen in de kalender.");
@@ -15245,6 +15273,68 @@ const pkSnel = (wa, telAttr, linkAttr, taalAttr, taalTekst, coAttr, uitgecheckt)
   `</div>`;
 const uitgechecktTijd = t => { const d = t ? new Date(t) : null; return d && !isNaN(d) ? `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : ""; };
 const kUitgecheckt = k => (vinkjes[k.nr] || {}).uitgecheckt || null;
+/* 04-12-2026 d (Bart: "dat we ook kunnen zien of iedereen is binnengekomen die dag"): aankomst afvinken zoals Google Agenda een
+   uitnodiging. Vanaf de aankomstdag is de balk open (wit met een rand) tot Bart in het profiel Ja of Komt niet kiest. Ja = gevulde balk,
+   Komt niet = open balk met een grijze, doorgestreepte naam (verder verandert er niets: niets geannuleerd of vrijgegeven).
+   Campers: boekingen.aangekomen en niet_gekomen; kamers: kamer_vinkjes.aangekomen en niet_gekomen. Geldt voor aankomsten vanaf
+   AANKOMST_VANAF, zodat gasten die er al waren geen open balk krijgen. Instelling aankomst_afvinken (geen rij = aan). */
+/* op de testsite eerder, zodat je het daar met de gasten van nu kunt proberen (keuze blijft daar in het tabblad) */
+const AANKOMST_VANAF = TESTVERSIE ? "2026-11-01" : "2026-12-05";
+const aankomstAan = () => (instellingen.aankomst_afvinken || "aan") !== "uit";
+/* testsite (review 04-12 d): de keuze alleen in dit tabblad, nooit in de database (zoals PROBEER_SLEUTELS) */
+const akSleutel = (x, kamer) => (kamer ? "k:" + x.nr : "c:" + x.id);
+const akProbeer = () => { if(!TESTVERSIE) return {}; try { return JSON.parse(sessionStorage.getItem("kayu_probeer_aankomst") || "{}") || {}; } catch(e){ return {}; } };
+/* review 04-12 d: een antwoord van vóór de aankomstdag telt niet (datum verschoven, of MyTourist wijzigde de boeking): dan weer open */
+const aankomstVan = (x, kamer) => { const pr = akProbeer()[akSleutel(x, kamer)], v = pr ? { aangekomen: pr.ja, nietGekomen: pr.nee } : kamer ? { aangekomen: (vinkjes[x.nr] || {}).aangekomen, nietGekomen: (vinkjes[x.nr] || {}).niet_gekomen } : x;
+  const telt = t => t && iso(new Date(t)) >= (x.in || "") ? t : null;
+  return { ja: telt(v.aangekomen), nee: telt(v.nietGekomen) }; };
+/* "open" (nog geen antwoord), "ja", "nee" of "" (niet van toepassing) */
+const aankomstStand = (x, kamer) => {
+  if(!aankomstAan() || !x || x.dicht || x.gestald || x.oud || DEMO(kamer ? x.nr : x.id)) return "";
+  if(kamer && (x.bron === "eigen" || String(x.nr || "").indexOf("eigen-") === 0)) return ""; /* review 04-12 d: gastenverblijf, zoals de eigen plekken */
+  if(!x.in || x.in < AANKOMST_VANAF) return "";
+  const a = aankomstVan(x, kamer);
+  if(a.nee) return "nee";
+  if(a.ja) return "ja";
+  const vd = iso(new Date());
+  if(x.in > vd || (x.uit || "") < vd || (kamer ? kUitgecheckt(x) : x.uitgecheckt)) return "";
+  return "open";
+};
+/* onderin het profiel: de vraag (open), of het antwoord met wijzigen (op de aankomstdag, en bij Komt niet zolang het verblijf loopt) */
+const aankomstVoet = (x, kamer) => {
+  const st = aankomstStand(x, kamer); if(!st) return "";
+  const vd = iso(new Date()), a = aankomstVan(x, kamer);
+  if(st === "ja" && x.in !== vd && iso(new Date(a.ja)) !== vd) return ""; /* review 04-12 d: ook een laat Ja blijft die dag zichtbaar */
+  if(st === "nee" && (x.uit || "") < vd) return "";
+  if(st === "open") return `<div class="akvoet" role="group" aria-label="Aangekomen?"><b>Aangekomen?</b><button type="button" data-akzet="ja">Ja</button><button type="button" data-akzet="nee">Komt niet</button></div>`;
+  return `<div class="akvoet">` + (st === "ja" ? `<span class="akvink" aria-hidden="true">✓</span><b>Aangekomen</b><small>${uitgechecktTijd(a.ja)}</small>`
+    : `<b class="aknietkop">Komt niet</b>`) + `<button type="button" class="akwijzig" data-akzet="weg">wijzigen</button></div>`;
+};
+let aankomstBezig = false;
+const aankomstKoppel = (body, x, kamer) => body.querySelectorAll("[data-akzet]").forEach(kn => kn.onclick = async () => {
+  if(aankomstBezig) return;
+  const w = kn.dataset.akzet, nu = new Date().toISOString();
+  const zet = { aangekomen: w === "ja" ? nu : null, niet_gekomen: w === "nee" ? nu : null };
+  aankomstBezig = true; body.querySelectorAll("[data-akzet]").forEach(k => k.disabled = true);
+  try {
+    if(TESTVERSIE){ const m = akProbeer(); m[akSleutel(x, kamer)] = { ja: zet.aangekomen, nee: zet.niet_gekomen };
+      try { sessionStorage.setItem("kayu_probeer_aankomst", JSON.stringify(m)); } catch(e){} }
+    else if(kamer){
+      const voor = vinkjes[x.nr] ? Object.assign({}, vinkjes[x.nr]) : null;
+      vinkjes[x.nr] = Object.assign({ nr:x.nr }, vinkjes[x.nr] || {}, zet, { bijgewerkt: nu });
+      const { error } = await db.from("kamer_vinkjes").upsert(Object.assign({ nr:x.nr, bijgewerkt: nu }, zet), { onConflict: "nr" });
+      if(error){ if(voor) vinkjes[x.nr] = voor; else delete vinkjes[x.nr]; alert("Opslaan mislukt: " + error.message); }
+    } else {
+      const { error } = await db.from("boekingen").update(zet).eq("id", x.id);
+      if(error) alert("Opslaan mislukt: " + error.message);
+      else { const vb = boekingen.find(y => y.id === x.id); [x, vb].forEach(y => { if(y){ y.aangekomen = zet.aangekomen; y.nietGekomen = zet.niet_gekomen; } }); }
+    }
+  } catch(e){ alert("Opslaan mislukt: " + (e && e.message || e)); }
+  finally { aankomstBezig = false; }
+  /* review 04-12 d: alleen opnieuw tekenen als het profiel nog open is (niet weer openspringen na Sluiten) */
+  if(document.getElementById("detail").open) toonDetailOpnieuw(); else body.querySelectorAll("[data-akzet]").forEach(k => k.disabled = false);
+  if(modus === "nu") tekenNu();
+});
 const pkZoneRij = (kop, knopAttr, knopTekst) => `<div class="zonerij"><p class="zone">${kop}</p>${knopAttr ? `<button type="button" class="klein" ${knopAttr}>${knopTekst}</button>` : ""}</div>`;
 /* ontbijt en extra's samen: de regel zegt in het kort wat er is, open = de details */
 const pkOntbijtExtras = (nr, totDatum, extraRegels) => {
@@ -15355,9 +15445,10 @@ function toonDetail(b){
       (b.dier?item("Huisdier", `${(b.dierAantal>1?b.dierAantal+" ":"")}${vrij(b.dier)}${b.dierAantal>1?"en":""}`):"") +
       (b.gezel?item("Samen met", vrij(b.gezel)):"") +
       (b.adres?item("Woonadres", vrij(b.adres)):"") +
-    `</div>`;
+    `</div>` + aankomstVoet(b, false);
 
   const dB = document.getElementById("dBody");
+  aankomstKoppel(dB, b, false); /* 04-12-2026 d */
   dB.querySelectorAll("[data-cdvink]").forEach(kn => kn.onclick = async () => {
     const veld = kn.dataset.cdvink;
     if(veld === "bericht"){
@@ -16311,10 +16402,12 @@ function toonKamerDetail(k){
     rij(`data-kdtel="1"`, "Telefoon", kTel(k) ? `${vrij(kTel(k))}${tel ? "" : " (zonder landcode)"}` : "nog niet bekend") +
     vast("Geboekt via", BRON[k.bron] || (k.bron ? k.bron : "MyTourist")) + `</div>`;
 
+  h += aankomstVoet(k, true); /* 04-12-2026 d */
   document.getElementById("dBody").innerHTML = h;
   document.getElementById("dEdit").hidden = true;
   document.getElementById("dDel").hidden = true;
   const body = document.getElementById("dBody");
+  aankomstKoppel(body, k, true);
   radKoppel(body, k.nr, kNaam(k) || k.kamer, `Kamer: de korting gaat alleen van wat de gast hier betaalt (ontbijt en bar, nu ${eur(kamerOpenstaand(k.nr))}). Staat er weinig open, kies dan het drankje.`, () => toonKamerDetail(k)); /* 19-11-2026 d */
   body.querySelectorAll("[data-kdnotitie]").forEach(kn => kn.onclick = async () => {
     const t = notitieVraag(kNaam(k) || "de gast", k.kamer, kNotitie(k)); if(t === null) return;
@@ -18061,6 +18154,7 @@ if(NIEUW){
     if(w === "barlampfotos"){ openInfoFotos(); return; }
     if(w === "hlfotos" && HL_GROEPEN.includes(kn.dataset.hlgroep)){ openInfoFotos(kn.dataset.hlgroep); return; } /* 23-11-2026 a */
     if(w === "herkomst"){ herkomstWissel(); return; }
+    if(w === "aankomst"){ bewaarInstelling("aankomst_afvinken", aankomstAan() ? "uit" : "aan"); return; } /* 04-12-2026 d */
     if(w === "agendaprijzen"){ agendaPrijzenWissel(); return; } /* 28-11-2026 */
     if(w === "agendaterug"){ wijzigAgendaTerug(); return; }
     if(w === "prijsafspraak"){ wijzigPrijsafspraak(); return; }
@@ -22704,7 +22798,7 @@ const LB_TABEL = { boekingen:"boeking", kamer_vinkjes:"kamergast", consumpties:"
   kamer_dicht:"kamer dicht", eigen_plekken:"eigen plek", producten:"product", taken:"taak", boodschappen:"boodschap", camper_aanvragen:"aanvraaglink",
   rad:"rad", tips:"tip", gast_teksten:"teksten voor gasten", personeel:"personeel",
   checkin_personen:"gegevens bij de check-in", poets_links:"poetslink", gast_fotos:"foto van een gast", info_fotos:"foto bij de info", kluis:"kluis" };
-const LB_VELD = { uitgecheckt:"Uitgecheckt", betaald:"Betaald", verblijf_betaald:"Verblijf betaald", afspraken_betaald:"Afspraken betaald", paspoort:"Paspoort",
+const LB_VELD = { uitgecheckt:"Uitgecheckt", aangekomen:"Aangekomen", niet_gekomen:"Komt niet", betaald:"Betaald", verblijf_betaald:"Verblijf betaald", afspraken_betaald:"Afspraken betaald", paspoort:"Paspoort",
   bericht:"Bericht", welkom:"Welkomstbericht", bedankt:"Bedankt", schoon:"Schoon", naam:"Naam", plek:"Plek", aankomst:"Aankomst", vertrek:"Vertrek", personen:"Personen",
   telefoon:"Telefoon", aantal:"Aantal", prijs:"Prijs", totaal:"Totaal", contant:"Contant", tikkie:"Per bank of verzoek",
   tikkie_binnen:"Geld binnen", status:"Status", bedrag:"Bedrag", betaald_met:"Betaald met", categorie:"Soort", omschrijving:"Omschrijving", waarde:"Waarde",
