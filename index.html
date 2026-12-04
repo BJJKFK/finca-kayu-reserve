@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="04-12-2026 e"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="04-12-2026 f"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -7008,42 +7008,45 @@ function gOnderbalk(t){
    startpagina (schets E, door Bart gekozen) en op de pagina Eten, met het aanvraagformulier (soort "diner", met kinderen). Voor campers
    "Ontbijt, tijdelijk niet beschikbaar" met een WhatsApp-knop als ontbijt voor campers uit staat. Instellingen diner en ontbijt_campers_tonen
    (geen rij = aan; de database houdt zich er ook aan). Nederlands goedgekeurd door Bart 04-12. */
+/* 04-12-2026 f (Bart: "de inleiding is goed ... Reserveer dan een tafeltje bij ons in de bar, dan zorgen wij voor het eten. Vraag ons naar de
+   mogelijkheden ... dan kunnen ze contact met ons opnemen via WhatsApp"; akkoord op tekst, appje en geen prijs): geen formulier en geen prijs
+   meer bij het diner, maar de knop "Stuur ons een WhatsApp" met een klaargezet appje (wa, plus de naam van de gast). */
 const DINER_TEKST = {
   nl:{ kort:"Diner", opAanvraag:"Op aanvraag", obKort:"Niet beschikbaar", naam:"Dineren op Finca KaYu", sub:"Een avondje uit zonder weg te gaan", kop:"Eten", kinderen:"Kinderen", wens:"Welke avond? Dieetwensen of allergieën?",
-    info:"Een avondje uit zonder weg te gaan. Wij zorgen voor een verrassingsmenu met een voorgerecht en een hoofdgerecht, boven bij ons in de bar. € {p_diner} per persoon, kinderen tot 12 jaar € {p_diner_kind}. Drankjes pak je zelf uit de bar en zet je op je lijst. Laat ons weten wanneer jullie willen komen en of er dieetwensen of allergieën zijn, dan spreken we samen een datum en tijd af.",
+    info:"Een avondje uit zonder van de finca af te gaan? Reserveer een tafeltje bij ons in de bar, dan zorgen wij voor het eten. Vraag ons gerust naar de mogelijkheden.", wa:"Hoi Bart en Loes! Wij hebben interesse in een diner bij jullie in de bar. Wat zijn de mogelijkheden?", waKnop:"Stuur ons een WhatsApp",
     obNiet:"Tijdelijk niet beschikbaar", obWa:"Toch ontbijt? Stuur ons een WhatsAppje." },
   en:{ kort:"Dinner", opAanvraag:"On request", obKort:"Unavailable", naam:"Dinner at Finca KaYu", sub:"A night out without going anywhere", kop:"Food", kinderen:"Children", wens:"Which evening? Dietary wishes or allergies?",
-    info:"A night out without going anywhere. We prepare a surprise menu with a starter and a main course, up at our bar. € {p_diner} per person, children up to 12 € {p_diner_kind}. Help yourselves to drinks from the bar and add them to your list. Let us know when you would like to come and whether you have any dietary wishes or allergies, and we will agree on a date and time together.",
+    info:"A night out without leaving the finca? Book a table with us in the bar and we'll take care of the food. Feel free to ask us about the options.", wa:"Hi Bart and Loes! We're interested in dinner at your bar. What are the options?", waKnop:"Send us a WhatsApp",
     obNiet:"Temporarily unavailable", obWa:"Still fancy breakfast? Send us a WhatsApp." },
   de:{ kort:"Abendessen", opAanvraag:"Auf Anfrage", obKort:"Nicht verfügbar", naam:"Abendessen auf der Finca KaYu", sub:"Ein Abend auswärts, ohne wegzufahren", kop:"Essen", kinderen:"Kinder", wens:"Welcher Abend? Ernährungswünsche oder Allergien?",
-    info:"Ein Abend auswärts, ohne wegzufahren. Wir bereiten euch ein Überraschungsmenü mit Vorspeise und Hauptgericht zu, oben bei uns in der Bar. € {p_diner} pro Person, Kinder bis 12 Jahre € {p_diner_kind}. Getränke nehmt ihr euch selbst aus der Bar und tragt sie auf eure Liste ein. Sagt uns, wann ihr kommen möchtet und ob ihr Ernährungswünsche oder Allergien habt, dann vereinbaren wir zusammen Tag und Uhrzeit.",
+    info:"Ein Abend auswärts, ohne die Finca zu verlassen? Reserviert einen Tisch bei uns in der Bar, dann kümmern wir uns ums Essen. Fragt uns gern nach den Möglichkeiten.", wa:"Hallo Bart und Loes! Wir haben Interesse an einem Abendessen bei euch in der Bar. Welche Möglichkeiten gibt es?", waKnop:"Schickt uns eine WhatsApp",
     obNiet:"Vorübergehend nicht verfügbar", obWa:"Trotzdem Frühstück? Schickt uns eine WhatsApp." },
   es:{ kort:"Cena", opAanvraag:"Bajo petición", obKort:"No disponible", naam:"Cenar en Finca KaYu", sub:"Una noche especial sin tener que salir", kop:"Comida", kinderen:"Niños", wens:"¿Qué noche? ¿Preferencias alimentarias o alergias?",
-    info:"Una noche especial sin tener que salir. Os preparamos un menú sorpresa con un entrante y un plato principal, arriba en nuestro bar. {p_diner} € por persona, niños hasta 12 años {p_diner_kind} €. Las bebidas las cogéis vosotros mismos del bar y las apuntáis en vuestra lista. Decidnos cuándo queréis venir y si tenéis alguna preferencia alimentaria o alergia, y acordamos juntos el día y la hora.",
+    info:"¿Una noche especial sin salir de la finca? Reservad una mesa en nuestro bar y nosotros nos encargamos de la comida. No dudéis en preguntarnos por las opciones.", wa:"¡Hola, Bart y Loes! Nos interesa una cena en vuestro bar. ¿Qué opciones hay?", waKnop:"Mandadnos un WhatsApp",
     obNiet:"Temporalmente no disponible", obWa:"¿Aun así queréis desayuno? Mandadnos un WhatsApp." },
   it:{ kort:"Cena", opAanvraag:"Su richiesta", obKort:"Non disponibile", naam:"Cena alla Finca KaYu", sub:"Una serata fuori senza dover uscire", kop:"Cibo", kinderen:"Bambini", wens:"Quale sera? Esigenze alimentari o allergie?",
-    info:"Una serata fuori senza dover uscire. Vi prepariamo un menù a sorpresa con un antipasto e un piatto principale, su da noi al bar. € {p_diner} a persona, bambini fino a 12 anni € {p_diner_kind}. Le bevande le prendete voi stessi dal bar e le segnate sulla vostra lista. Fateci sapere quando volete venire e se avete esigenze alimentari o allergie, così concordiamo insieme giorno e ora.",
+    info:"Una serata fuori senza lasciare la finca? Prenotate un tavolo da noi al bar e al cibo pensiamo noi. Chiedeteci pure quali sono le possibilità.", wa:"Ciao Bart e Loes! Siamo interessati a una cena da voi al bar. Quali sono le possibilità?", waKnop:"Mandateci un WhatsApp",
     obNiet:"Temporaneamente non disponibile", obWa:"Volete comunque la colazione? Mandateci un WhatsApp." },
   fr:{ kort:"Dîner", opAanvraag:"Sur demande", obKort:"Indisponible", naam:"Dîner à la Finca KaYu", sub:"Une soirée au restaurant sans bouger", kop:"Repas", kinderen:"Enfants", wens:"Quel soir ? Préférences alimentaires ou allergies ?",
-    info:"Une soirée au restaurant sans bouger. Nous vous préparons un menu surprise avec une entrée et un plat principal, en haut chez nous au bar. {p_diner} € par personne, enfants jusqu'à 12 ans {p_diner_kind} €. Les boissons, vous les prenez vous-mêmes au bar et les ajoutez à votre liste. Dites-nous quand vous souhaitez venir et si vous avez des préférences alimentaires ou des allergies, et nous convenons ensemble d'une date et d'une heure.",
+    info:"Une soirée au restaurant sans quitter la finca ? Réservez une table chez nous au bar, nous nous occupons du repas. N'hésitez pas à nous demander ce qui est possible.", wa:"Bonjour Bart et Loes ! Nous aimerions dîner chez vous au bar. Quelles sont les possibilités ?", waKnop:"Envoyez-nous un WhatsApp",
     obNiet:"Temporairement indisponible", obWa:"Envie d'un petit-déjeuner quand même ? Envoyez-nous un WhatsApp." },
   pt:{ kort:"Jantar", opAanvraag:"A pedido", obKort:"Indisponível", naam:"Jantar na Finca KaYu", sub:"Uma noite fora sem sair daqui", kop:"Comida", kinderen:"Crianças", wens:"Que noite? Preferências alimentares ou alergias?",
-    info:"Uma noite fora sem sair daqui. Preparamos um menu surpresa com uma entrada e um prato principal, lá em cima no nosso bar. {p_diner} € por pessoa, crianças até 12 anos {p_diner_kind} €. As bebidas vocês tiram do bar e apontam na vossa lista. Digam-nos quando querem vir e se têm alguma preferência alimentar ou alergia, e combinamos juntos o dia e a hora.",
+    info:"Uma noite fora sem sair da finca? Reservem uma mesa no nosso bar e nós tratamos da comida. Perguntem-nos à vontade pelas possibilidades.", wa:"Olá Bart e Loes! Temos interesse num jantar no vosso bar. Quais são as possibilidades?", waKnop:"Mandem-nos uma mensagem no WhatsApp",
     obNiet:"Temporariamente indisponível", obWa:"Querem pequeno-almoço na mesma? Mandem-nos uma mensagem no WhatsApp." },
   cs:{ kort:"Večeře", opAanvraag:"Na vyžádání", obKort:"Nedostupné", naam:"Večeře na Finca KaYu", sub:"Večer venku, aniž byste museli odjet", kop:"Jídlo", kinderen:"Děti", wens:"Který večer? Stravovací přání nebo alergie?",
-    info:"Večer venku, aniž byste museli odjet. Připravíme vám překvapivé menu s předkrmem a hlavním chodem, nahoře u nás v baru. {p_diner} € za osobu, děti do 12 let {p_diner_kind} €. Nápoje si vezmete sami z baru a zapíšete si je na svůj seznam. Dejte nám vědět, kdy chcete přijít a zda máte nějaká stravovací přání nebo alergie, a společně se domluvíme na dni a čase.",
+    info:"Večer venku, aniž byste opustili finku? Rezervujte si stůl u nás v baru a o jídlo se postaráme my. Klidně se nás zeptejte na možnosti.", wa:"Ahoj Barte a Loes! Máme zájem o večeři u vás v baru. Jaké jsou možnosti?", waKnop:"Pošlete nám zprávu na WhatsApp",
     obNiet:"Dočasně nedostupné", obWa:"Přesto snídani? Pošlete nám zprávu na WhatsApp." },
   fi:{ kort:"Illallinen", opAanvraag:"Pyynnöstä", obKort:"Ei saatavilla", naam:"Illallinen Finca KaYussa", sub:"Ilta ulkona lähtemättä minnekään", kop:"Ruoka", kinderen:"Lapset", wens:"Mikä ilta? Ruokavaliotoiveita tai allergioita?",
-    info:"Ilta ulkona lähtemättä minnekään. Valmistamme teille yllätysmenun, jossa on alkuruoka ja pääruoka, ylhäällä meidän baarissamme. € {p_diner} henkilöltä, enintään 12-vuotiaat lapset € {p_diner_kind}. Juomat otatte itse baarista ja merkitsette ne listallenne. Kertokaa meille, milloin haluatte tulla ja onko teillä ruokavaliotoiveita tai allergioita, niin sovimme yhdessä päivän ja kellonajan.",
+    info:"Ilta ulkona lähtemättä fincalta? Varatkaa pöytä baaristamme, niin me huolehdimme ruoasta. Kysykää rohkeasti vaihtoehdoista.", wa:"Hei Bart ja Loes! Olemme kiinnostuneita illallisesta teidän baarissanne. Mitä vaihtoehtoja on?", waKnop:"Lähettäkää meille WhatsApp-viesti",
     obNiet:"Tilapäisesti ei saatavilla", obWa:"Haluatteko silti aamiaisen? Lähettäkää meille WhatsApp-viesti." },
   no:{ kort:"Middag", opAanvraag:"På forespørsel", obKort:"Ikke tilgjengelig", naam:"Middag på Finca KaYu", sub:"En kveld ute uten å dra noe sted", kop:"Mat", kinderen:"Barn", wens:"Hvilken kveld? Kostønsker eller allergier?",
-    info:"En kveld ute uten å dra noe sted. Vi lager en overraskelsesmeny med forrett og hovedrett, oppe hos oss i baren. € {p_diner} per person, barn opptil 12 år € {p_diner_kind}. Drikke tar dere selv fra baren og fører på listen deres. Si fra når dere vil komme og om dere har kostønsker eller allergier, så avtaler vi dag og klokkeslett sammen.",
+    info:"En kveld ute uten å forlate fincaen? Reserver et bord hos oss i baren, så sørger vi for maten. Spør oss gjerne om mulighetene.", wa:"Hei Bart og Loes! Vi er interessert i en middag hos dere i baren. Hvilke muligheter finnes det?", waKnop:"Send oss en WhatsApp",
     obNiet:"Midlertidig ikke tilgjengelig", obWa:"Vil dere likevel ha frokost? Send oss en WhatsApp." },
   sv:{ kort:"Middag", opAanvraag:"På förfrågan", obKort:"Inte tillgänglig", naam:"Middag på Finca KaYu", sub:"En kväll ute utan att åka iväg", kop:"Mat", kinderen:"Barn", wens:"Vilken kväll? Kostönskemål eller allergier?",
-    info:"En kväll ute utan att åka iväg. Vi lagar en överraskningsmeny med förrätt och huvudrätt, uppe hos oss i baren. € {p_diner} per person, barn upp till 12 år € {p_diner_kind}. Dryck tar ni själva från baren och skriver upp på er lista. Berätta när ni vill komma och om ni har några kostönskemål eller allergier, så bestämmer vi dag och tid tillsammans.",
+    info:"En kväll ute utan att lämna fincan? Boka ett bord hos oss i baren, så ordnar vi maten. Fråga oss gärna om möjligheterna.", wa:"Hej Bart och Loes! Vi är intresserade av en middag hos er i baren. Vilka möjligheter finns det?", waKnop:"Skicka ett meddelande på WhatsApp",
     obNiet:"Tillfälligt inte tillgängligt", obWa:"Vill ni ändå ha frukost? Skicka ett meddelande på WhatsApp till oss." },
   pl:{ kort:"Kolacja", opAanvraag:"Na życzenie", obKort:"Niedostępne", naam:"Kolacja w Finca KaYu", sub:"Wieczór na mieście bez wychodzenia", kop:"Jedzenie", kinderen:"Dzieci", wens:"Który wieczór? Preferencje żywieniowe lub alergie?",
-    info:"Wieczór na mieście bez wychodzenia. Przygotujemy dla was menu niespodziankę z przystawką i daniem głównym, na górze u nas w barze. € {p_diner} od osoby, dzieci do 12 lat € {p_diner_kind}. Napoje bierzecie sami z baru i dopisujecie do swojej listy. Dajcie nam znać, kiedy chcecie przyjść i czy macie jakieś preferencje żywieniowe lub alergie, a wspólnie ustalimy dzień i godzinę.",
+    info:"Wieczór na mieście bez opuszczania finki? Zarezerwujcie stolik u nas w barze, a my zajmiemy się jedzeniem. Śmiało pytajcie nas o możliwości.", wa:"Cześć Bart i Loes! Jesteśmy zainteresowani kolacją u was w barze. Jakie są możliwości?", waKnop:"Wyślijcie nam wiadomość na WhatsApp",
     obNiet:"Chwilowo niedostępne", obWa:"Mimo to śniadanie? Wyślijcie nam wiadomość na WhatsApp." }
 };
 const dinerT = (taal = gastTaal) => DINER_TEKST[taal] || DINER_TEKST.en;
@@ -7177,7 +7180,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "04-12-2026 e";
+const VERSIE = "04-12-2026 f";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -8415,10 +8418,10 @@ function tekenGast(){
         const obNietRij = obNietToon ? `<div class="gtegel gtniet" data-obniet="1" data-etenkaart="ontbijt"><div class="gtkop">${gIcoon("pan")}<b>${t.tabs.ontbijt}</b></div>` +
           `<div class="gtmid"><div class="gtinfo">${dt.obNiet}</div><div class="gtinfo">${dt.obWa}</div></div>` +
           `<div class="gtknop"><a class="gtwa" href="https://wa.me/34722162962" target="_blank" rel="noopener">${gIcoon("wa")} WhatsApp</a></div></div>` : "";
-        const dinerOpen = gastExtraOpen && gastExtraOpen.soort === "diner";
-        const dinerKaart = dinerHier ? `<div class="dag" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${dt.naam}</h2><div class="info">${metPrijzen(dt.info)}</div>` +
-          (dinerOpen && !gastData.betaald ? gastExtraFormHtml("diner", t) : !gastData.betaald ? `<div class="vink"><button data-gxopen="diner" class="aan"${gastAanvraagBezig ? " disabled" : ""}>${t.aanvragen}</button></div>`
-            : `<div class="melding">${gastBetaalWacht() ? t.barWacht : t.barBetaald}</div>`) +
+        /* 04-12-2026 f: geen formulier meer, alleen de WhatsApp-knop met een klaargezet appje (in de taal van de gast, met zijn naam) */
+        const dinerWa = `https://wa.me/34722162962?text=${encodeURIComponent(dt.wa + (gastData.gast ? " " + String(gastData.gast).split(" (")[0].trim() : ""))}`;
+        const dinerKaart = dinerHier ? `<div class="dag" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${dt.naam}</h2><div class="info">${dt.info}</div>` +
+          `<div class="vink"><a class="knop" data-dinerwa="1" href="${dinerWa}" target="_blank" rel="noopener">${gIcoon("wa")} ${dt.waKnop}</a></div>` +
           (gastData.aanvragen || []).filter(v => v.soort === "diner").slice().reverse().map(v => gastAanvraagItemHtml(v, t)).join("") + `</div>` : "";
         const rekTegel = tegel("rekening", "bon", t.tabs.rekening, `<div class="gtbedrag">${eur(rek.totaal)}</div>`,
           `<button data-gtab="bar" class="aan">${gIcoon("glas")} ${t.tabs.bar}</button>`);
@@ -8829,7 +8832,7 @@ function tekenGast(){
     const naarEten = kaart => { gastTab = "eten"; gastTabGekozen = true; gastVasteLijst = null; tekenGast();
       const blok = document.querySelector(`#gast [data-etenkaart="${kaart}"]`); if(blok){ blok.scrollIntoView({ block:"start" }); window.scrollBy(0, -70); } else window.scrollTo({ top:0 }); };
     bak.querySelectorAll("[data-gdiner]").forEach(kn => kn.onclick = e => { e.stopPropagation(); if(gastAanvraagBezig) return;
-      if(!gastData.betaald && (!gastExtraOpen || gastExtraOpen.soort !== "diner")) gastExtraOpen = { soort:"diner", aantal: Math.max(1, Math.min(20, Number(gastData.verblijf && gastData.verblijf.personen) || 1)), kind:0, wens:"" };
+      /* 04-12-2026 f: geen formulier meer; het tegeltje gaat naar de kaart Diner met de WhatsApp-knop */
       delete gastStatus.extra; naarEten("diner"); });
     bak.querySelectorAll("[data-etennaar]").forEach(kn => kn.onclick = e => { e.stopPropagation(); naarEten(kn.dataset.etennaar); });
     bak.querySelectorAll("[data-gxstuur]").forEach(kn => kn.onclick = () => { if(gastAanvraagBezig) return; gastExtraOpen.wens = leesWens(); kn.closest(".ontbl").querySelectorAll("button,textarea").forEach(e => e.disabled = true); bak.querySelectorAll("[data-gxopen]").forEach(e => e.disabled = true); gastAanvraagStuur(); });
@@ -13640,7 +13643,7 @@ function tekenMeer(){
   /* 04-12-2026 c */
   meerZet("mpCampObToon", camperObToonAan() ? "Staat aan: staat ontbijt voor campers uit, dan zien campers op hun startpagina Ontbijt, tijdelijk niet beschikbaar, met een WhatsApp-knop naar jullie." : "Staat uit: staat ontbijt voor campers uit, dan zien campers niets over ontbijt.");
   meerZet("meerCampObToon", camperObToonAan() ? "Uitzetten" : "Aanzetten");
-  meerZet("mpDiner", dinerAan() ? "Staat aan: gasten zien Diner in het blok Eten op hun startpagina (groepen niet) en kunnen het aanvragen. De aanvraag komt in Berichten. De prijzen (Diner en Diner kind) staan in de productenlijst." : "Staat uit: gasten zien het niet en kunnen het niet aanvragen.");
+  meerZet("mpDiner", dinerAan() ? "Staat aan: gasten zien Diner in het blok Eten op hun startpagina (groepen niet), zonder prijs, met een knop om jullie een WhatsApp te sturen. De prijzen voor op de rekening (Diner en Diner kind) staan in de productenlijst." : "Staat uit: gasten zien het niet.");
   meerZet("meerDiner", dinerAan() ? "Uitzetten" : "Aanzetten");
   meerZet("mpObVandaag", obVandaagAan() ? `Staat aan: tot het einde van het ontbijt (gewone tijd ${obStd().tot}) kunnen jullie bij Ontbijt vandaag nog een ontbijt invullen voor wie het vergat.`
     : "Staat uit: voor vandaag bestelt alleen de gast zelf (tot 07:30).");
