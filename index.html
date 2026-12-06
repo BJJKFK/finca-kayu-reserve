@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="04-12-2026 h"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="06-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -2644,9 +2644,10 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
 
   <div class="tarieven">
     <h3>Waar we mee rekenen</h3>
-    <div><span>Per nacht, tot en met 3 personen</span><b>€22,00</b></div>
-    <div><span>Elke persoon boven de 3, per nacht</span><b>€3,00</b></div>
-    <div><span>Stroom, per nacht</span><b>€3,00</b></div>
+    <!-- 06-12-2026 a: gevuld door vulTarieven() met de prijs van vandaag (CAMPER_PRIJZEN) -->
+    <div><span id="tarNacht">Per nacht</span><b id="tarNachtB"></b></div>
+    <div><span id="tarExtra">Elke extra persoon, per nacht</span><b id="tarExtraB"></b></div>
+    <div><span>Stroom, per nacht</span><b id="tarStroomB"></b></div>
   </div>
 
   <div class="voet">
@@ -3838,7 +3839,8 @@ function proefZaad(){
       boekingen.push(B(id, plek, naam, 0, 0, { aankomst: op(m, a), vertrek: op(m, v), personen: pers, stroom_dagen: sd, betaald: true, bedankt: true, paspoort: true, bericht: true, overzicht_gestuurd: true, uitgecheckt: op(m, v) + "T10:00:00Z" }));
       const bar = [{ naam: "Bier", prijs: 2.5, aantal: 2 + i }, { naam: "Koffie", prijs: 2, aantal: 1 }];
       bar.forEach((x, j) => consumpties.push({ id: `cc${id}${j}`, boeking_id: id, nr: null, ...x, soort: "camper", plek, gast: naam, datum: op(m, v - 1), bron: "gast", auto: false }));
-      const verblijf = nacht * 22 + nacht * Math.max(0, pers - 3) * 3 + sd.length * 3, totaal = r2(verblijf + bar.reduce((t, x) => t + x.prijs * x.aantal, 0));
+      /* 06-12-2026 a: per nacht zoals CAMPER_PRIJZEN; hier los uitgeschreven, want deze code draait al vóór die regels en bedrag() bestaan */
+      const verblijf = Array.from({ length: nacht }, (_, j) => 22 + Math.max(0, pers - (op(m, a + j) >= "2026-12-06" ? 2 : 3)) * 3).reduce((t, x) => t + x, 0) + sd.length * 3, totaal = r2(verblijf + bar.reduce((t, x) => t + x.prijs * x.aantal, 0));
       bonnen.push({ id: "bon" + id, nr: null, boeking_id: id, soort: "camper", plek, gast: naam, aankomst: op(m, a), vertrek: op(m, v), datum: op(m, v), regels: [{ naam: "Overnachting camperplek", prijs: 22, aantal: nacht }, ...bar],
         totaal, contant: wijze === "contant" ? totaal : 0, tikkie: wijze === "contant" ? 0 : totaal, tikkie_binnen: wijze === "contant" ? null : op(m, v) + "T18:00:00Z", rekening: wijze === "contant" ? null : wijze, tekst: "Proef", gemaakt: op(m, v) + "T10:00:00Z" }); }); });
   /* kosten: per maand (oude invoer), inkoopbonnen en uitgaven met btw */
@@ -4120,7 +4122,17 @@ const PARKEERPLAATS_BB = NOOD.filter(p => /^Boven \d$/.test(p));
 const opParkeerplaats = p => PARKEERPLAATS_BB.includes(p);
 const PLEKKEN = [...VAST, ...NOOD];
 const KORT = {"Pitch bocht":"B","Boven 1":"b1","Boven 2":"b2","Boven 3":"b3","Boven 4":"b4"};
-const TARIEF = 22, EXTRA = 3, STROOM = 3, INBEGREPEN = 3;
+const STROOM = 3;
+/* 06-12-2026 a (Bart: "Laten we eerst eventjes de overnachting op basis van 2 personen doen in plaats van 3", "Ik wil per vandaag die
+   prijzen veranderd hebben", "Gas erop"): de prijs van een camperplek is een regel per periode. Elke nacht krijgt de regel van de datum
+   van die nacht (de nacht van 6 op 7 december = 2026-12-06). Oude nachten houden hun regel, zodat de rekening van wie er al was en Cijfers
+   van vorige maanden niet met terugwerkende kracht veranderen. Stroom blijft STROOM (zelfde prijs als het product Stroom per nacht).
+   Een nieuwe prijs: een regel toevoegen met de eerste nacht waarop hij geldt (nooit een regel in het verleden wijzigen). */
+/* op volgorde van vanaf houden: camperRegel neemt de laatste regel waarvan vanaf niet na de datum ligt (review 06-12) */
+const CAMPER_PRIJZEN = [
+  { vanaf:"2000-01-01", tarief:22, inbegrepen:3, extra:3 },
+  { vanaf:"2026-12-06", tarief:22, inbegrepen:2, extra:3 } ];
+const camperRegel = d => { let r = CAMPER_PRIJZEN[0]; for(const x of CAMPER_PRIJZEN) if(String(d || "") >= x.vanaf) r = x; return r; };
 const VOORUIT = 14;
 const DG = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
 const MND = ["januari","februari","maart","april","mei","juni","juli","augustus",
@@ -4260,8 +4272,20 @@ const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y
 const nachten = b => Math.max(0, Math.round((parse(b.uit)-parse(b.in))/864e5));
 const nachtLijst = b => { const l=[], d=parse(b.in);
   for(let i=0;i<nachten(b);i++){ l.push(iso(d)); d.setDate(d.getDate()+1); } return l; };
-const extraPers = b => Math.max(0, (+b.personen||INBEGREPEN)-INBEGREPEN);
-const bedrag = b => nachten(b)*TARIEF + nachten(b)*extraPers(b)*EXTRA
+/* 06-12-2026 a: extra personen onder een regel; de nachten van een boeking in groepjes met dezelfde regel */
+const extraVan = (b, r) => Math.max(0, (+b.personen || r.inbegrepen) - r.inbegrepen);
+const camperGroepen = b => { const g = []; nachtLijst(b).forEach(d => { const r = camperRegel(d), l = g[g.length - 1];
+  if(l && l.r === r) l.n++; else g.push({ r, n:1, ex:extraVan(b, r) }); }); return g; };
+/* voor rekening, bon, profiel en Cijfers: nachten per prijs en extra personen per (aantal, prijs), samengevoegd. Eén regel voor de hele
+   boeking (zoals bijna altijd) geeft precies de regels van vroeger. */
+const camperDelen = b => { const nacht = [], extra = [];
+  camperGroepen(b).forEach(x => { const a = nacht.find(y => y.prijs === x.r.tarief); if(a) a.n += x.n; else nacht.push({ prijs:x.r.tarief, n:x.n });
+    if(x.ex){ const e = extra.find(y => y.ex === x.ex && y.prijs === x.r.extra); if(e) e.n += x.n; else extra.push({ ex:x.ex, prijs:x.r.extra, n:x.n }); } });
+  return { nacht, extra }; };
+/* de regel die nu het laatst geldt in de boeking (voor "tarief geldt voor N"), of die van de aankomst als er nog geen nachten zijn */
+const camperRegelVan = b => { const g = camperGroepen(b); return g.length ? g[g.length - 1].r : camperRegel(b.in || iso(new Date())); };
+const extraPers = b => extraVan(b, camperRegelVan(b));
+const bedrag = b => camperGroepen(b).reduce((s, x) => s + x.n * (x.r.tarief + x.ex * x.r.extra), 0)
                     + (b.stroomDagen||[]).length*STROOM;
 const eur = n => (Number(n) < 0 ? "- " : "") + "€ " + Math.abs(Number(n)).toFixed(2).replace(".", ",");
 const barVan = id => consumpties.filter(c => c.boeking_id === id);
@@ -4269,9 +4293,10 @@ const barTotaal = id => barVan(id).reduce((s,c) => s + Number(c.prijs)*c.aantal,
 const alles = b => bedrag(b) + barTotaal(b.id);
 /* de verblijfskosten van een camper als losse regels, samen precies bedrag(b) */
 const verblijfRegels = b => {
-  const n = nachten(b), ex = extraPers(b), st = (b.stroomDagen||[]).length, r = [];
-  if(n) r.push({ naam:"Overnachting camperplek", prijs:TARIEF, aantal:n });
-  if(n && ex) r.push({ naam:"Extra persoon per nacht", prijs:EXTRA, aantal:n*ex });
+  const st = (b.stroomDagen||[]).length, r = [], d = camperDelen(b), ex = [];
+  d.nacht.forEach(x => r.push({ naam:"Overnachting camperplek", prijs:x.prijs, aantal:x.n }));
+  d.extra.forEach(x => { const a = ex.find(y => y.prijs === x.prijs); if(a) a.aantal += x.n * x.ex; else ex.push({ naam:"Extra persoon per nacht", prijs:x.prijs, aantal:x.n * x.ex }); });
+  r.push(...ex);
   if(st) r.push({ naam:"Stroom per nacht", prijs:STROOM, aantal:st });
   return r;
 };
@@ -7204,7 +7229,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "04-12-2026 h";
+const VERSIE = "06-12-2026 a";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -7396,12 +7421,13 @@ function verlengHtml(){
   if(!i || !i.mag) return "";
   if(!gastVerleng.open) return `<div class="dag verleng"><div class="vink"><button data-gverleng="open" class="aan">${gIcoon("cal")} ${vrij(t.knop)}</button></div></div>`;
   const max = Math.max(0, Number(i.max) || 0);
-  const per = TARIEF + extraPers({ personen: i.personen }) * EXTRA + (i.stroom_door ? STROOM : 0);
+  /* 06-12-2026 a: elke nacht die erbij komt met de regel van die nacht */
+  const prijsVoor = n => Array.from({ length:n }, (_, k) => { const r = camperRegel(plusDagen(i.vertrek, k)); return r.tarief + extraVan({ personen:i.personen }, r) * r.extra + (i.stroom_door ? STROOM : 0); }).reduce((s, x) => s + x, 0);
   let h = `<div class="dag verleng"><h2>${gIcoon("cal")} ${vrij(t.knop)}</h2>`;
   if(!max || gastVerleng.status === "bezet") h += `<div class="info">${vrij(t.bezet)}</div>`;
   if(max){
     h += `<div class="info">${vrij(t.uitleg)}</div><div class="vlkeuzes">` +
-      Array.from({ length:max }, (_, k) => k + 1).map(n => `<button data-gvkeuze="${n}" class="${gastVerleng.keuze === n ? "gekozen" : ""}">${vrij(t.keuze(n, verlengDatum(plusDagen(i.vertrek, n)), eur(n * per).replace(" ", "\u00a0")))}</button>`).join("") + `</div>`;
+      Array.from({ length:max }, (_, k) => k + 1).map(n => `<button data-gvkeuze="${n}" class="${gastVerleng.keuze === n ? "gekozen" : ""}">${vrij(t.keuze(n, verlengDatum(plusDagen(i.vertrek, n)), eur(prijsVoor(n)).replace(" ", "\u00a0")))}</button>`).join("") + `</div>`;
     if(gastVerleng.keuze && gastVerleng.keuze <= max)
       h += `<div class="vink" style="margin-top:10px"><button data-gvbevestig="1" class="aan" style="width:100%;font-size:16px;padding:12px" ${gastVerleng.status === "bezig" ? "disabled" : ""}>${vrij(t.bevestig(verlengDatum(plusDagen(i.vertrek, gastVerleng.keuze))))}</button></div>`;
   }
@@ -7835,9 +7861,9 @@ function gastRekening(){
   const bar = gastData.bar || [];
   if(camper && gastData.verblijf){
     const v = gastData.verblijf, b = { in:v.in, uit:v.uit, personen:v.personen, stroomDagen:v.stroom_dagen || [] };
-    const n = nachten(b), ex = extraPers(b), st = (b.stroomDagen||[]).length;
-    if(n) r.push({ label:`${t.verblijf}: ${n} ${mvTaal(n, t.nacht, t.nacht24, t.nachten)} × ${eur(TARIEF)}`, bedrag:n*TARIEF });
-    if(ex && n) r.push({ label:`${ex} ${t.extra} × ${n} × ${eur(EXTRA)}`, bedrag:n*ex*EXTRA });
+    const d = camperDelen(b), st = (b.stroomDagen||[]).length; /* 06-12-2026 a */
+    d.nacht.forEach(x => r.push({ label:`${t.verblijf}: ${x.n} ${mvTaal(x.n, t.nacht, t.nacht24, t.nachten)} × ${eur(x.prijs)}`, bedrag:x.n*x.prijs }));
+    d.extra.forEach(x => r.push({ label:`${x.ex} ${t.extra} × ${x.n} × ${eur(x.prijs)}`, bedrag:x.n*x.ex*x.prijs }));
     if(st) r.push({ label:`${t.stroom}: ${st} × ${eur(STROOM)}`, bedrag:st*STROOM });
   } else {
     const l = (gastData.ontbijt || []).filter(o => ontbijtTelt(o) && o.datum <= gastData.tot);
@@ -10484,7 +10510,7 @@ function nuHierHtml(kamer, vandaag, morgen){
       if(!kNaam(x)) open.push(stip("naam"));
       /* het 24-uursbericht is alleen nog aan de orde voor wie nog moet komen of vandaag aankomt */
       if(!kVink(x,"bericht") && dagenTot(x.in) >= 0 && dagenTot(x.in) <= 1 && !kIsBijkamer(x)) open.push(stip("bericht")); /* 16-10-2026 a: een bijkamer krijgt geen eigen bericht */
-      if(kNieuw(x)){ const c = kCheckin(x); if(c === "leeg") open.push(stip("check-in")); else if(c === "controleren") open.push(stip("document")); }
+      if(kNieuw(x)){ const c = kCheckin(x); if(c === "leeg") open.push(stip("check-in")); else if(c === "controleren" && !docKomtNiet(x, true)) open.push(stip("document")); } /* 04-12-2026 i */
       else if(!kVink(x,"paspoort")) open.push(stip("paspoort"));
       else if(!kVink(x,"welkom")) open.push(stip("welkom"));
       /* 29-09-2026 d (keuze A): kamers rekenen af op de vertrekdag */
@@ -10995,17 +11021,18 @@ function tijdlijnBlok(vandaag, morgen){
         : borgOpen ? `${geld} · borg nog terugbetalen`
         : actieK || stK ? geld : `${geld}, geregeld`;
       rij("uit", "vóór 10:00", `Check-out · ${vrij(k.kamer)} · ${vrij(kNaam(k) || "naam onbekend")}`, "", st, nogGeld || afsprOpen ? "rood" : borgOpen || actieK || stK ? "oranje" : "groen", `data-agk="${vrij(k.nr)}"`, actieK); });
-    boekingen.filter(b => !b.gestald && b.in === dag).forEach(b => { const st = bNieuw(b) ? (cCheckin(b) === "leeg" ? "Check-in nog niet ingevuld" : cCheckin(b) === "controleren" ? "Document nog controleren" : "Ingecheckt, geregeld") : !b.paspoort ? "Paspoort nog niet gezien" : !b.bericht ? "Welkom nog niet gestuurd" : "Welkom gestuurd, geregeld";
-      rij("in", "vanaf 13:00", `Check-in · ${vrij(b.plek)} · ${vrij(b.naam)}`, `${b.personen} pers. · ${nachten(b)} ${nachten(b) === 1 ? "nacht" : "nachten"}`, st, st === "Document nog controleren" ? "oranje" : /nog niet/.test(st) ? "rood" : "groen", `data-agc="${vrij(b.id)}"`, isVandaag ? directCamper(b, "in") : null); });
+    boekingen.filter(b => !b.gestald && b.in === dag).forEach(b => { const st = bNieuw(b) ? (cCheckin(b) === "leeg" ? "Check-in nog niet ingevuld" : cCheckin(b) === "controleren" ? (docKomtNiet(b) ? "Komt niet" : "Document nog controleren") /* 04-12-2026 i */ : "Ingecheckt, geregeld") : !b.paspoort ? "Paspoort nog niet gezien" : !b.bericht ? "Welkom nog niet gestuurd" : "Welkom gestuurd, geregeld";
+      rij("in", "vanaf 13:00", `Check-in · ${vrij(b.plek)} · ${vrij(b.naam)}`, `${b.personen} pers. · ${nachten(b)} ${nachten(b) === 1 ? "nacht" : "nachten"}`, st, st === "Komt niet" ? "grijs" : st === "Document nog controleren" ? "oranje" : /nog niet/.test(st) ? "rood" : "groen", `data-agc="${vrij(b.id)}"`, isVandaag ? directCamper(b, "in") : null); });
     kamers.filter(k => k.in === dag).forEach(k => { const naam = kNaam(k);
       if(kNieuw(k)){ const c = kCheckin(k);
         /* 16-10-2026 a: samen geboekt; een bijkamer checkt in via de hoofdkamer en krijgt zelf geen rode regel */
         const hk = c === "samen" ? kGroepHoofd(k) : null, hc = hk ? kCheckin(hk) : "";
-        const st = !naam ? "Naam nog onbekend" : hk ? `Check-in via ${hk.kamer}` : c === "controleren" ? "Document nog controleren" : CI_LABEL[c];
+        const kn = c === "controleren" && docKomtNiet(k, true); /* 04-12-2026 i */
+        const st = !naam ? "Naam nog onbekend" : hk ? `Check-in via ${hk.kamer}` : kn ? "Komt niet" : c === "controleren" ? "Document nog controleren" : CI_LABEL[c];
         /* review 16-10: bij een groep ook hoeveel personen er zijn ingecheckt tegenover wat er op de kamers slaapt; te weinig = oranje */
         const samenSub = kSamen(k).length ? [`samen met ${kamersTekst(kSamen(k))}`, groepTelTekst(k)].filter(Boolean).join(" · ") : "";
         const weinig = kSamen(k).length && groepTeWeinig(k);
-        rij("in", "vanaf 15:00", `Check-in · ${vrij(k.kamer)} · ${vrij(naam || "naam onbekend")}`, vrij(samenSub), st, !naam || c === "leeg" ? "rood" : weinig ? "oranje" : hk ? (hc === "klaar" ? "groen" : "oranje") : c === "controleren" ? "oranje" : "groen", `data-agk="${vrij(k.nr)}"`, isVandaag ? directKamer(k, "in") : null); return; }
+        rij("in", "vanaf 15:00", `Check-in · ${vrij(k.kamer)} · ${vrij(naam || "naam onbekend")}`, vrij(samenSub), st, !naam || c === "leeg" ? "rood" : kn || (hk && hc === "controleren" && docKomtNiet(hk, true)) ? "grijs" : weinig ? "oranje" : hk ? (hc === "klaar" ? "groen" : "oranje") : c === "controleren" ? "oranje" : "groen", `data-agk="${vrij(k.nr)}"`, isVandaag ? directKamer(k, "in") : null); return; }
       const st = !naam ? "Naam nog onbekend" : !kVink(k, "paspoort") ? "Paspoort nog niet gezien" : !kVink(k, "welkom") ? "Welkom nog niet gestuurd" :
         (k.kamer === "Complete Finca" && !kVink(k, "borg_ontvangen")) ? "Borg nog niet ontvangen" : "Welkom gestuurd, geregeld";
       rij("in", "vanaf 15:00", `Check-in · ${vrij(k.kamer)} · ${vrij(naam || "naam onbekend")}`, "", st, /nog/.test(st) ? "rood" : "groen", `data-agk="${vrij(k.nr)}"`, isVandaag ? directKamer(k, "in") : null); });
@@ -11681,7 +11708,14 @@ function gastenboekGast(el){
     (wa ? `<div class="vink"><a class="knop" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a><a class="knop" href="tel:${vrij(g.tel.replace(/[^\d+]/g, ""))}">Bellen</a></div>` : "") +
     (g.uit && g.uit < iso(new Date()) ? `<p class="leeg">Dit verblijf is al voorbij; de app toont hier alleen wat er bewaard is.</p>` : "");
 }
+/* 06-12-2026 a: "Waar we mee rekenen" (oude opmaak) met de camperprijs van vandaag */
+function vulTarieven(){
+  const r = camperRegel(iso(new Date())), zet = (id, t) => { const e = document.getElementById(id); if(e) e.textContent = t; }, bd = x => "€" + Number(x).toFixed(2).replace(".", ",");
+  zet("tarNacht", `Per nacht, tot en met ${r.inbegrepen} personen`); zet("tarNachtB", bd(r.tarief));
+  zet("tarExtra", `Elke persoon boven de ${r.inbegrepen}, per nacht`); zet("tarExtraB", bd(r.extra)); zet("tarStroomB", bd(STROOM));
+}
 function tekenNu(){
+  vulTarieven();
   verversKamers(false);
   uitlegToepassen(); /* 05-11-2026 c: de i's in de vaste vensters volgen de instelling */
   const vandaag = iso(new Date());
@@ -11869,9 +11903,9 @@ function tekenNu(){
   actief.filter(b => bNieuw(b) && cCheckin(b) === "leeg" && b.uit > vandaag && dagenTot(b.in) <= 0 && dagenTot(b.in) >= -1 && !eigenRegel(b)) /* 30-09-2026 d: morgen en overmorgen staan bovenaan Vandaag */
     .forEach(b => letAdd(`<span data-naargast="c:${vrij(b.id)}">Check-in nog niet ingevuld door <b>${vrij(b.naam || "de gast")}</b> (${vrij(b.plek)}${dagenTot(b.in) === 1 ? ", komt morgen" : ""}) <span class="letbekijk">Bekijk ›</span></span>`, dagenTot(b.in) <= 0 ? "vandaag" : "later"));
   /* 24-11-2026 c: ook op de aankomst- en vertrekdag (die hebben daarnaast hun eigen regel met de knop), in de groep "boven" */
-  actief.filter(b => bNieuw(b) && cCheckin(b) === "controleren" && b.uit >= vandaag && dagenTot(b.in) <= 0)
+  actief.filter(b => bNieuw(b) && cCheckin(b) === "controleren" && b.uit >= vandaag && dagenTot(b.in) <= 0 && !docKomtNiet(b)) /* 04-12-2026 i */
     .forEach(b => letAdd(`<span data-naarcheckin="${vrij(b.id)}">Document controleren van <b>${vrij(b.naam || "de gast")}</b> (${vrij(b.plek)}) <span class="letbekijk">Controleren ›</span></span>`, "boven"));
-  kamers.filter(k => kNieuw(k) && kCheckin(k) === "controleren" && k.uit >= vandaag && dagenTot(k.in) <= 0)
+  kamers.filter(k => kNieuw(k) && kCheckin(k) === "controleren" && k.uit >= vandaag && dagenTot(k.in) <= 0 && !docKomtNiet(k, true)) /* 04-12-2026 i */
     .forEach(k => letAdd(`<span data-naarcheckin="${vrij(k.nr)}">Document controleren van <b>${vrij(kNaam(k) || "de gast")}</b> (${vrij(k.kamer)}) <span class="letbekijk">Controleren ›</span></span>`, "boven"));
   /* SES: mislukte of onzekere melding, of (zolang de koppeling uit staat) nog zelf melden */
   Object.values(ciStatus).filter(s => CI_SES_ACTIE.includes(s.status) || (s.status === "gecontroleerd" && !s.ses_wachtrij)).forEach(s => {
@@ -15335,7 +15369,8 @@ const uitgechecktTijd = t => { const d = t ? new Date(t) : null; return d && !is
 const kUitgecheckt = k => (vinkjes[k.nr] || {}).uitgecheckt || null;
 /* 04-12-2026 d (Bart: "dat we ook kunnen zien of iedereen is binnengekomen die dag"): aankomst afvinken zoals Google Agenda een
    uitnodiging. Vanaf de aankomstdag is de balk open (wit met een rand) tot Bart in het profiel Ja of Komt niet kiest. Ja = gevulde balk,
-   Komt niet = open balk met een grijze, doorgestreepte naam (verder verandert er niets: niets geannuleerd of vrijgegeven).
+   Komt niet = open balk met een grijze, doorgestreepte naam (niets geannuleerd of vrijgegeven; sinds 04-12-2026 i valt ook de herinnering
+   Document controleren weg, zie docKomtNiet).
    Campers: boekingen.aangekomen en niet_gekomen; kamers: kamer_vinkjes.aangekomen en niet_gekomen. Geldt voor aankomsten vanaf
    AANKOMST_VANAF, zodat gasten die er al waren geen open balk krijgen. Instelling aankomst_afvinken (geen rij = aan). */
 /* op de testsite eerder, zodat je het daar met de gasten van nu kunt proberen (keuze blijft daar in het tabblad) */
@@ -15359,6 +15394,21 @@ const aankomstStand = (x, kamer) => {
   const vd = iso(new Date());
   if(x.in > vd || (x.uit || "") < vd || (kamer ? kUitgecheckt(x) : x.uitgecheckt)) return "";
   return "open";
+};
+/* 04-12-2026 i (Bart: "Ja doe maar"): bij Komt niet geen herinnering "Document controleren" meer (Let op, hoofdactie, regel in Vandaag,
+   stip), zodat er niet uit gewoonte een gast die er nooit was bij SES wordt gemeld. De check-in blijft in het profiel te openen.
+   Wijzigen maakt Komt niet leeg: dan komt de herinnering terug. Volgt aankomstStand (instelling, AANKOMST_VANAF, antwoord vanaf de aankomstdag). */
+const komtNiet = (x, kamer) => aankomstStand(x, kamer) === "nee";
+/* review 04-12 i (SES): de herinnering Document controleren valt alleen weg als
+   1. bij een groep (samen geboekt, de check-in staat op de hoofdkamer) álle kamers Komt niet hebben: wie er wel is, moet naar SES;
+   2. de check-in niet ná de (laatste) Komt niet-tik is binnengekomen of bijgewerkt (checkin_status.bijgewerkt): dan is de gast er toch.
+   Weet de app het niet (geen tijd), dan blijft de herinnering staan. */
+const docKomtNiet = (x, kamer) => {
+  const groep = kamer ? [x, ...kSamen(x)] : [x];
+  if(!groep.every(y => komtNiet(y, kamer))) return false;
+  const s = ciStatus[kamer ? x.nr : x.id], ci = s && s.bijgewerkt ? new Date(s.bijgewerkt).getTime() : NaN;
+  if(!s || isNaN(ci)) return !s;
+  return groep.every(y => { const t = new Date(aankomstVan(y, kamer).nee).getTime(); return !isNaN(t) && ci <= t; });
 };
 /* onderin het profiel: de vraag (open), of het antwoord met wijzigen (op de aankomstdag, en bij Komt niet zolang het verblijf loopt) */
 const aankomstVoet = (x, kamer) => {
@@ -15447,8 +15497,8 @@ function toonDetail(b){
   /* de rekening als regels in een kaart (zoals bij een kamer), met één knop Afrekenen met het bedrag */
   const stuks = barVan(b.id).reduce((s,c)=>s+c.aantal,0), aanvB = aanvullendCamper(b);
   const rek =
-    `<div class="pkrij"><span>${n} ${n===1?"nacht":"nachten"} × ${eur(TARIEF)}</span><b>${eur(n*TARIEF)}</b></div>` +
-    (extraPers(b) ? `<div class="pkrij"><span>${extraPers(b)} extra ${extraPers(b)===1?"persoon":"personen"} × ${n} ${n===1?"nacht":"nachten"} × ${eur(EXTRA)}</span><b>${eur(n*extraPers(b)*EXTRA)}</b></div>` : "") +
+    (n ? camperDelen(b).nacht : [{ prijs:camperRegelVan(b).tarief, n:0 }]).map(x => `<div class="pkrij"><span>${x.n} ${x.n===1?"nacht":"nachten"} × ${eur(x.prijs)}</span><b>${eur(x.n*x.prijs)}</b></div>`).join("") + /* 06-12-2026 a */
+    camperDelen(b).extra.map(x => `<div class="pkrij"><span>${x.ex} extra ${x.ex===1?"persoon":"personen"} × ${x.n} ${x.n===1?"nacht":"nachten"} × ${eur(x.prijs)}</span><b>${eur(x.n*x.ex*x.prijs)}</b></div>`).join("") +
     ((b.stroomDagen||[]).length ? `<div class="pkrij"><span>Stroom, ${b.stroomDagen.length} ${b.stroomDagen.length===1?"nacht":"nachten"} × ${eur(STROOM)}</span><b>${eur(b.stroomDagen.length*STROOM)}</b></div>` : "") +
     (barTotaal(b.id) ? `<div class="pkrij"><span>Honesty bar, ${stuks} stuks</span><b>${eur(barTotaal(b.id))}</b></div>` : "") +
     /* 16-11-2026 (audit V01): kwam er na afrekenen nog iets bij, dan de bon en het aanvullende bedrag apart (de bon blijft zoals hij is) */
@@ -15483,7 +15533,7 @@ function toonDetail(b){
       item("Plek", vrij(b.plek)) +
       item("Check-in", `${DG[parse(b.in).getDay()]} ${datumLang(b.in)}${b.tijd ? ` rond ${vrij(b.tijd)}` : ""}`) +
       pkRij(`data-cdbewerk="1"`, "Check-out", `${DG[parse(b.uit).getDay()]} ${datumLang(b.uit)}`) +
-      pkRij(`data-cdbewerk="1"`, "Personen", `${b.personen}${extraPers(b)?` (${extraPers(b)} extra, tarief geldt voor ${INBEGREPEN})`:""}`) +
+      pkRij(`data-cdbewerk="1"`, "Personen", `${b.personen}${extraPers(b)?` (${extraPers(b)} extra, tarief geldt voor ${camperRegelVan(b).inbegrepen})`:""}`) +
       pkKlap(b.id, "stroom", "Stroom", (stroomN ? `${stroomN} ${stroomN === 1 ? "nacht" : "nachten"} · ${eur(stroomN*STROOM)}` : "geen") +
         (stroomZelf ? ` · gast tikte zelf ${stroomZelf} ${stroomZelf === 1 ? "nacht" : "nachten"} aan` : ""), stroomInhoud) +
       /* 21-10-2026 c (Bart): gasten vragen eerst; met één tik mag deze camper één keer zelf verlengen op zijn gastenpagina */
@@ -16217,7 +16267,7 @@ function hoofdActieKamer(k){
   const vandaag = iso(new Date());
   const betaald = kVink(k, "betaald"), bar = kamerOpenstaand(k.nr), open = bar - kAlContant(k);
   /* de wettelijke stappen (document, SES) gaan voor het afrekenen (review 27-09-2026) */
-  if(kNieuw(k) && k.uit > vandaag && kCheckin(k) === "controleren") return { tekst:"Document controleren", sel:"[data-kdcheckin]", soort:"controleren" };
+  if(kNieuw(k) && k.uit > vandaag && kCheckin(k) === "controleren" && !docKomtNiet(k, true)) return { tekst:"Document controleren", sel:"[data-kdcheckin]", soort:"controleren" }; /* 04-12-2026 i */
   if(kNieuw(k) && kSes(k)) return { tekst: kSes(k) === "actie" ? "SES-melding afhandelen" : "Nog melden bij SES", sel:"[data-kdcheckin]", soort:"ses" };
   /* 24-10-2026 b (Bart, CO2): op de vertrekdag is Check-out de hoofdactie; afrekenen, overzicht en bedankje zitten erin */
   if(!kUitgecheckt(k) && dagenTot(k.uit) <= 0 && dagenTot(k.uit) >= -1) return { tekst:"Check-out", sel:"[data-kdcheckout]", soort:"checkout" };
@@ -16251,7 +16301,7 @@ function hoofdActieCamper(b){
   if(!b.uitgecheckt && dagenTot(b.uit) <= 0 && dagenTot(b.uit) >= -1) return { tekst:"Check-out", sel:"[data-cdcheckout]", soort:"checkout" };
   /* campers met de nieuwe check-in (plan 29-09-2026): check-inlink sturen, document controleren; geen paspoort- en welkomstap meer */
   if(bNieuw(b)){
-    if(cCheckin(b) === "controleren" && b.uit > vandaag) return { tekst:"Document controleren", sel:"[data-cdcheckin]", soort:"controleren" };
+    if(cCheckin(b) === "controleren" && b.uit > vandaag && !docKomtNiet(b)) return { tekst:"Document controleren", sel:"[data-cdcheckin]", soort:"controleren" }; /* 04-12-2026 i */
     /* gast is er al en vertrekt vandaag of morgen: afrekenen gaat vóór de check-inlink */
     if(!b.betaald && dagenTot(b.uit) <= 1 && dagenTot(b.in) < 0) return { tekst:`Afrekenen · ${eur(alles(b) - (b.alContant || 0))}`, sel:"[data-dafrond]", soort:"afronden" };
     if(cCheckin(b) === "leeg" && b.uit > vandaag && dagenTot(b.in) <= 3) return { tekst:"Check-inlink sturen", sel:"[data-cdcilink]", soort:"cilink" };
@@ -17316,7 +17366,7 @@ async function aanvraagKopieer(){
   const t = TK(taal) || TK("nl");
   if(!t || !(t.camperAanvraag || (TK("nl") || {}).camperAanvraag)){ uit.innerHTML = `<div class="berichtuit waarschuw">De teksten zijn nog niet bijgewerkt. Sluit de app helemaal af en open hem opnieuw.</div>`; return; }
   const link = await aanvraagMaak(knop, taal, naam, uit); if(!link) return;
-  const tekst = (t.camperAanvraag || TK("nl").camperAanvraag)({ naam: aanhef(naam), link, route: (window.TEKSTEN && window.TEKSTEN.ROUTE) || "", tarief: TARIEF, extra: EXTRA, stroom: STROOM, inbegrepen: INBEGREPEN }).join("\n");
+  const tekst = (t.camperAanvraag || TK("nl").camperAanvraag)({ naam: aanhef(naam), link, route: (window.TEKSTEN && window.TEKSTEN.ROUTE) || "", tarief: camperRegel(iso(new Date())).tarief, extra: camperRegel(iso(new Date())).extra, stroom: STROOM, inbegrepen: camperRegel(iso(new Date())).inbegrepen }) /* 06-12-2026 a: de prijs van vandaag */.join("\n");
   const ok = await kopieer(tekst);
   uit.innerHTML = `<div class="berichtuit"><b>${waNr ? "Tik hieronder op 'WhatsApp naar " + vrij(telSchoon) + "': WhatsApp opent het gesprek met dit nummer, het bericht staat er al in." : ok ? "Gekopieerd. Plak het in het WhatsApp-gesprek met de gast." : "Kopiëren lukte niet: houd de tekst ingedrukt en kopieer hem zelf."}</b>` +
     `<textarea readonly data-atekst="1" style="margin-top:6px;width:100%;min-height:150px">${tekst.replace(/</g,"&lt;")}</textarea>` +
@@ -17401,7 +17451,7 @@ function velden(){
     plek: document.getElementById("fPlek").value,
     in: document.getElementById("fIn").value,
     uit: document.getElementById("fUit").value,
-    personen: +document.getElementById("fPers").value || INBEGREPEN,
+    personen: +document.getElementById("fPers").value || camperRegel(document.getElementById("fIn").value || iso(new Date())).inbegrepen, /* 06-12-2026 a */
     tel: document.getElementById("fTel").value.trim(),
     kent: document.getElementById("fKent").value.trim(),
     gezel: document.getElementById("fGezel").value.trim(),
@@ -17563,9 +17613,9 @@ function rekenMee(){
   const b = velden();
   const el = document.getElementById("mVal");
   if(!b.in || !b.uit || nachten(b) < 1){ el.textContent = "—"; return; }
-  const n = nachten(b), ex = extraPers(b);
+  const d = camperDelen(b); /* 06-12-2026 a */
   document.getElementById("mLbl").innerHTML =
-    `${n} × € ${TARIEF}` + (ex?` &middot; ${ex} extra × € ${EXTRA}`:"") +
+    d.nacht.map(x => `${x.n} × € ${x.prijs}`).join(" &middot; ") + d.extra.map(x => ` &middot; ${x.ex} extra × € ${x.prijs}` + (d.extra.length > 1 || x.n !== nachten(b) ? ` (${x.n} ${x.n === 1 ? "nacht" : "nachten"})` : "")).join("") +
     (b.stroomDagen.length?` &middot; stroom ${b.stroomDagen.length} × € ${STROOM}`:"");
   el.textContent = "€ " + bedrag(b);
 }
@@ -19157,7 +19207,7 @@ function fdMaand(m, B){
   const cmp = boekingen.filter(b => !b.gestald && !DEMO(b.id) && maandVan(b) === m);
   const zonderIn = [];
   cmp.forEach(b => { if(!b.in || !b.uit){ zonderIn.push(b); return; } const t = bedrag(b); if(!isFinite(t)){ zonderIn.push(b); return; }
-    const n = nachten(b), delen = [["camperplek", n * TARIEF], ["extra_persoon", n * extraPers(b) * EXTRA], ["stroom", (b.stroomDagen || []).length * STROOM]];
+    const cd = camperDelen(b), delen = [["camperplek", cd.nacht.reduce((s, x) => s + x.n * x.prijs, 0)], ["extra_persoon", cd.extra.reduce((s, x) => s + x.n * x.ex * x.prijs, 0)], ["stroom", (b.stroomDagen || []).length * STROOM]]; /* 06-12-2026 a */
     voeg("campers", t, fdRond(delen.reduce((x, [dn, bb]) => x + bb / (1 + btwTarief({ dienst: dn }, b.uit).t / 100), 0)), `${b.naam || "Zonder naam"} · ${b.plek} · ${kort(b.in)} tot ${kort(b.uit)}`, 1); });
   /* 3. alles wat in de app is aangetikt (bar, ontbijt, diensten, overnachting, fooi, korting), zoals Overzicht */
   /* 15-11-2026 e: zonder btw met het tarief van dat product of die dienst op de dag van de verkoop (of het tarief dat de database
@@ -22117,7 +22167,7 @@ function bonRegel(label, korter, n){
 function overzichtTekst(b, taal, opmaak){
   const t = T[taal] || T.nl;
   const vet = x => opmaak ? "*"+x+"*" : x;
-  const n = nachten(b), ex = extraPers(b), st = (b.stroomDagen||[]).length;
+  const n = nachten(b), cd = camperDelen(b), st = (b.stroomDagen||[]).length; /* 06-12-2026 a */
   const lijn = "-".repeat(BON);
   const bon = [];
   bon.push("FINCA KAYU", t.bonKop, lijn);
@@ -22126,8 +22176,8 @@ function overzichtTekst(b, taal, opmaak){
   bon.push(`${datumKort(b.in,taal)} - ${datumKort(b.uit,taal)}`);
   bon.push(`${n} ${mvTaal(n, t.nacht, t.nacht24, t.nachten)}, ${b.personen} ${mvTaal(b.personen, t.pers1, t.pers24, t.pers)}`);
   bon.push("");
-  bon.push(bonRegel(`${n} x ${bedragKort(TARIEF)}`, `${n}x`, n*TARIEF));
-  if(ex) bon.push(bonRegel(`${ex} ${t.extra} x ${bedragKort(EXTRA)}`, `${ex} ${t.extra}`, n*ex*EXTRA));
+  cd.nacht.forEach(x => bon.push(bonRegel(`${x.n} x ${bedragKort(x.prijs)}`, `${x.n}x`, x.n*x.prijs)));
+  cd.extra.forEach(x => bon.push(bonRegel(`${x.ex} ${t.extra} x ${bedragKort(x.prijs)}`, `${x.ex} ${t.extra}`, x.n*x.ex*x.prijs)));
   if(st) bon.push(bonRegel(`${t.stroom} ${st} x ${bedragKort(STROOM)}`, t.stroom, st*STROOM));
   bon.push(bonRegel(t.subtot, t.subtot, bedrag(b)));
   const bar = samenvoegen(barVan(b.id));
