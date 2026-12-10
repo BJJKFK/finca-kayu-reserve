@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="06-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="10-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -837,6 +837,50 @@
   @media (max-width:340px){ html.nieuw #gast .ettegel{padding:9px 2px 8px} html.nieuw #gast .ettegel b{font-size:12px} html.nieuw #gast .ettegel small{font-size:10.5px} }
   html.nieuw #gast .ettegel.uit .gi{background:#EEEBE7;color:#80868B}
   html.nieuw #gast .ettegel.uit b{color:#5F6368}
+  /* 09-12-2026 b: menukaart (schetsen 09-12-2026, rustig zoals Google: bijzaken klein en grijs) */
+  /* de kop van de menukaart als eigen witte kaart: witte letters op de achtergrond waren onleesbaar boven de heuvels (schets 09-12) */
+  #gast .mkop{background:var(--card,#fff);color:#1F1F1F;border-radius:14px;padding:12px 15px;margin:14px 0 10px}
+  #gast .mkop b{display:block;font-size:20px;font-weight:600} #gast .mkop small{font-size:13px;color:#5F6368}
+  #gast .mk h2.mkklap{cursor:pointer} #gast .mk .mkpijl{margin-left:auto;width:20px;height:20px;color:#5F6368;transform:rotate(90deg)} #gast .mk.open .mkpijl{transform:rotate(-90deg)}
+  #gast .mk .mksub{font-size:13px;color:#5F6368;margin:-2px 0 6px}
+  #gast .mk p{margin:6px 0;font-size:14px;line-height:1.45}
+  #gast .mk .mklab{font-size:12px;font-weight:600;letter-spacing:.06em;color:#5F6368;margin:12px 0 2px;text-transform:uppercase}
+  #gast .mkr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #F1E7DD} #gast .mkr:last-child{border-bottom:0}
+  #gast .mkr .t{flex:1;min-width:0} #gast .mkr .t b{display:block;font-size:16px;font-weight:500} #gast .mkr .t small{display:block;font-size:13px;color:#5F6368;margin-top:1px}
+  #gast .mkr .pr{font-size:14px;color:#5F6368;white-space:nowrap}
+  #gast .mkplus{width:36px;height:36px;border-radius:50%;border:1px solid #E5D8CB;background:#fff;color:#9E543E;font-size:22px;line-height:1;flex:none;cursor:pointer;padding:0}
+  #gast .mkstap{display:flex;align-items:center;background:#F4EBE2;border-radius:999px;flex:none}
+  #gast .mkstap button{width:34px;height:36px;border:0;background:none;font-size:20px;color:#9E543E;cursor:pointer;padding:0} #gast .mkstap button:disabled{opacity:.35}
+  #gast .mkstap i{font-style:normal;min-width:18px;text-align:center;font-weight:600}
+  #gast .mkui{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:1px solid #DADCE0;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;color:#5F6368;background:#fff;cursor:pointer}
+  #gast .mkui.aan{background:#F4EBE2;border-color:#F4EBE2;color:#1F1F1F;font-weight:600}
+  /* 09-12-2026 c: per stuk ui of saus, onder het gerecht over de hele breedte */
+  #gast .mkr{flex-wrap:wrap} #gast .mkstukken{flex-basis:100%;display:flex;flex-direction:column;gap:6px;margin-top:-2px}
+  #gast .mkstuk{display:flex;align-items:center;gap:8px} #gast .mkstuk .mkui{margin-top:0}
+  #gast .mknr{font-size:13px;color:#5F6368;min-width:14px;text-align:right}
+  #gast .mkveld.mksaus{width:auto;flex:1;max-width:260px;padding:6px 10px;font-size:16px;border-radius:999px;color:#1F1F1F}
+  #gast .mkchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  #gast .mkchip{border:1px solid #DADCE0;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;color:#1F1F1F;background:#fff}
+  #gast button.mkchip{cursor:pointer} #gast .mkchip.aan{background:#F4EBE2;border-color:#9E543E;font-weight:600} #gast .mkchip:disabled{opacity:.45;cursor:default}
+  #gast .mkprijs{font-size:15px;margin:6px 0 10px} #gast .mkprijs small{color:#5F6368;font-size:13px}
+  #gast .mkknop{display:inline-block;border:0;border-radius:999px;background:#F4EBE2;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;color:#1F1F1F;cursor:pointer;margin-top:4px}
+  #gast .mkgekozen{display:inline-block;margin:4px 0;background:#F4EBE2;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:#1F1F1F}
+  #gast .mkruimte{height:64px}
+  #gast .mkbalk{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;background:#9E543E;color:#fff;border:0;border-radius:999px;padding:14px 20px;display:flex;justify-content:space-between;gap:12px;font:inherit;font-size:16px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50;cursor:pointer}
+  #gast .mkwaas{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:60}
+  #gast .mksheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;box-sizing:border-box;background:#fff;color:#1F1F1F;border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));z-index:61;max-height:88vh;max-height:88dvh;overflow:auto}
+  #gast .mksheet .mkgreep{width:36px;height:4px;border-radius:2px;background:#DADCE0;margin:0 auto 10px}
+  #gast .mksheet h3{margin:0 0 8px;font-size:20px;font-weight:600}
+  #gast .mksr{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:5px 0} #gast .mksr small{color:#5F6368}
+  #gast .mksom{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:600;border-top:1px solid #F1E7DD;margin-top:4px;padding-top:8px}
+  #gast .mkvlab{font-size:13px;color:#5F6368;margin:12px 0 4px}
+  #gast .mkveld{box-sizing:border-box;border:1px solid #DADCE0;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;color:#1F1F1F;background:#fff;width:100%}
+  #gast .mkrij{display:flex;gap:8px;align-items:center;flex-wrap:wrap} #gast .mkrij .mkveld{flex:1;min-width:110px;width:auto}
+  #gast .mkrij2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;margin-top:12px}
+  #gast .mkverstuur{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;background:#9E543E;color:#fff;padding:15px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  #gast .mkannuleer{display:block;width:100%;margin-top:6px;border:0;background:none;color:#5F6368;padding:10px;font:inherit;font-size:15px;cursor:pointer}
+  #gast .mkverstuur:disabled, #gast .mkannuleer:disabled{opacity:.6}
+  #gast .mkklein{font-size:12px;color:#5F6368;margin-top:6px} #gast .mkfout{color:#b3261e;font-size:14px;margin-top:8px} #gast .mkfout:empty{display:none}
   html.nieuw #gast .gpagkop{font-size:22px;font-weight:600;color:#FFFFFF;margin:2px 4px 12px} /* wit op het groen, zoals de kop in schets B */
   html.nieuw #gast .gtknop a.gtwa{border-radius:999px;padding:9px 10px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;background:#EEEBE7;border:1px solid transparent;color:#1F1F1F;text-decoration:none;box-sizing:border-box} /* zelfde als de knop Bekijken */
   html.nieuw #gast .gtknop a.gtwa .gi{width:16px;height:16px}
@@ -1789,11 +1833,14 @@
   /* 20-10-2026 c: broodjes zelf toevoegen, weghalen en prijs aanpassen */
   .brsoort{margin:-2px 0 8px}
   .brsoort button.klein{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
-  .bsorij{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .bsorij{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .bsoknoppen{flex-basis:100%;display:flex;justify-content:flex-end;gap:8px} /* 10-12-2026 a: Uitzetten en Weghalen onder naam en prijs */
+  .bsorij.uit > span{color:var(--muted)}
   .bsorij span{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
   .bsorij span small{display:block;color:var(--muted);font-size:12px}
   .bsorij input{width:78px;flex:0 0 78px;padding:8px;text-align:right}
   .bsorij button.klein{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 11px;font:inherit;font-size:13px;color:var(--rood);cursor:pointer}
+  .bsorij button.klein[data-bsoaan]{color:var(--tekst)}
   .bsonieuw{display:grid;grid-template-columns:1fr 92px;gap:8px}
   /* 20-10-2026 e: gastenlink voor het gastenverblijf */
   #eiLink{width:100%;padding:11px 14px;border:1px solid var(--pine);border-radius:999px;background:var(--card);font:inherit;font-size:15px;font-weight:600;color:var(--pine);cursor:pointer}
@@ -2777,12 +2824,26 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <div class="meerkaart">
       <button class="meerrij" data-meer="checkin"><span><b id="meerCheckin">Check-in gasten</b><small id="mpCheckin"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
     </div>
+    <!-- 09-12-2026 a (Bart): Welkom terug, een camper die terugkomt zijn gegevens van vorige keer klaarzetten -->
+    <div class="meerkaart">
+      <div class="meerinst"><span><b>Welkom terug</b><small id="mpWelkomTerug"></small></span><button type="button" class="meerzet" data-meer="welkomterug" id="meerWelkomTerug"></button></div>
+      <div class="meerinst"><span><b>Welkom terug: de link werkt</b><small id="mpWelkomTerugDagen"></small></span><button type="button" class="meerzet" data-meer="welkomterugdagen" id="meerWelkomTerugDagen">Wijzigen</button></div>
+    </div>
     <div class="meerkaart">
       <button class="meerrij" data-meer="bMededeling"><span><b id="meerMededeling">Bericht aan alle gasten</b><small id="mpMededeling"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
       <button class="meerrij" data-meer="bAank"><span><b id="meerAank">Aankondiging</b><small id="mpAank"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
       <div class="meerinst"><span><b>Aankondiging ook voor wie die dag vertrekt</b><small id="mpAankVertrek"></small></span><button type="button" class="meerzet" data-meer="aankvertrek" id="meerAankVertrek"></button></div>
       <!-- 04-12-2026 b (Bart: "dit kan voor sommige mensen een reden zijn om 1 nachtje langer te blijven"): ook wie eerder vertrekt -->
       <div class="meerinst"><span><b>Uitnodiging ook voor wie eerder vertrekt</b><small id="mpAankEerder"></small></span><button type="button" class="meerzet" data-meer="aankeerder" id="meerAankEerder"></button></div>
+    </div>
+    <!-- 09-12-2026 b (Bart 09-12-2026): de menukaart voor gasten, alles op aanvraag; elk onderdeel aan/uit, gerechten in Producten en prijzen -->
+    <div class="meerkaart">
+      <div class="meerinst"><span><b>Menukaart: friet en snacks</b><small id="mpMenuFriet"></small></span><button type="button" class="meerzet" data-meer="menufriet" id="meerMenuFriet"></button></div>
+      <div class="meerinst"><span><b>Friet ook voor kamergasten</b><small id="mpMenuFrietVoor"></small></span><button type="button" class="meerzet" data-meer="menufrietvoor" id="meerMenuFrietVoor"></button></div>
+      <div class="meerinst"><span><b>Menukaart: paella</b><small id="mpMenuPaella"></small></span><button type="button" class="meerzet" data-meer="menupaella" id="meerMenuPaella"></button></div>
+      <div class="meerinst"><span><b>Paella: groepsprijs</b><small id="mpMenuPaellaGroep"></small></span><button type="button" class="meerzet" data-meer="menupaellagroep" id="meerMenuPaellaGroep">Wijzigen</button></div>
+      <button class="meerrij alleenEigenaar" data-meer="naarPrijzen"><span><b>Gerechten en prijzen</b><small id="mpMenuGerechten"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
+      <button class="meerrij" data-meer="menuteksten"><span><b>Teksten van de menukaart</b><small id="mpMenuTeksten"></small></span><svg class="gi meerpijl"><use href="#gi-pijl"/></svg></button>
     </div>
     <!-- 04-12-2026 c (Bart): dineren op aanvraag, op de startpagina en bij Extra's van de gast -->
     <div class="meerkaart">
@@ -3303,7 +3364,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
 </div></dialog>
 <dialog id="broodSoorten"><div class="dlg">
   <h3>Broodjes: soorten en prijzen</h3>
-  <p class="leeg" style="margin:0 0 10px">Deze broodjes kunnen campers op hun pagina bestellen. Pas een prijs aan, haal een broodje weg of voeg er een toe. Een nieuwe naam vertaalt de app vanzelf in de taal van de gast. Bestellingen die al gedaan zijn, blijven zoals ze zijn.</p>
+  <p class="leeg" style="margin:0 0 10px">Deze broodjes kunnen campers op hun pagina bestellen. Pas een prijs aan, zet een broodje even uit als je het niet hebt, haal het weg of voeg er een toe. Een nieuwe naam vertaalt de app vanzelf in de taal van de gast. Bestellingen die al gedaan zijn, blijven zoals ze zijn.</p>
   <div id="bsoLijst"></div>
   <p class="subkop">Nieuw broodje</p>
   <div class="bsonieuw">
@@ -3603,8 +3664,8 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
 <dialog id="prijzen"><div class="dlg">
   <h3>Producten en prijzen</h3>
   <!-- 30-10-2026 f (Bart): producten van de honesty bar aan- en uitzetten, weghalen en toevoegen -->
-  <p class="note" style="margin-top:0">Pas een prijs aan en tik op Opslaan; dat geldt voor alle nieuwe consumpties. Bij de honesty bar: met Uitzetten ziet de gast een product niet meer (bijvoorbeeld als het op is), met Aanzetten staat het er weer. Weghalen haalt het helemaal weg; wat gasten al hadden, blijft op hun rekening.</p>
-  <p class="subkop">Nieuw product voor de honesty bar (vul in en tik op Opslaan)</p>
+  <p class="note" style="margin-top:0">Pas een prijs aan en tik op Opslaan; dat geldt voor alle nieuwe consumpties. Bij de honesty bar en de menukaart (Friet, Snacks, Paella, Sauzen): met Uitzetten ziet de gast een product niet meer (bijvoorbeeld als het op is), met Aanzetten staat het er weer. Weghalen haalt het helemaal weg; wat gasten al hadden, blijft op hun rekening. Bij friet zet je met "Ui te kiezen" of de gast per portie met of zonder ui kan kiezen (standaard bij speciaal en oorlog); bij snacks met "Saus te kiezen" of de gast per stuk een saus uit Sauzen kan kiezen.</p>
+  <p class="subkop">Nieuw product voor de honesty bar of de menukaart (vul in en tik op Opslaan)</p>
   <div class="prnieuw">
     <div><label for="prNieuwNaam">Naam</label><input id="prNieuwNaam" maxlength="40" autocomplete="off" placeholder="Bijvoorbeeld: Estrella Galicia"></div>
     <div><label for="prNieuwPrijs">Prijs (€)</label><input id="prNieuwPrijs" inputmode="decimal" autocomplete="off" placeholder="2,50"></div>
@@ -3713,7 +3774,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   </div>
 </div></dialog>
 
-<script src="teksten.js?v=04122026g"></script>
+<script src="teksten.js?v=09122026a"></script>
 <script src="datumkiezer.js?v=01122026a"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -4161,6 +4222,8 @@ const campersOpen = () => (instellingen.ontbijt_campers || "open") === "open";
 const obVandaagAan = () => (instellingen.ontbijt_vandaag || "aan") === "aan";
 /* de winkel (broodjes voor campers): open of dicht, zelf te zetten met de knop op het startscherm */
 const winkelOpen = () => (instellingen.winkel_open || "open") === "open";
+/* 10-12-2026 a (review): de winkel is open én er staat minstens één broodje aan (gast_ontbijt geeft alleen broodjes die aan staan) */
+const gastWinkelKan = () => gastData.winkel_open !== false && (gastData.winkel || []).some(p => Number(p.prijs) > 0);
 /* 02-11-2026 a (Bart: "kun je er meteen een instelling van maken", "ik moet ook kunnen kiezen of ik open of dicht op zondag wil"):
    de tijden van de broodjes in Meer > Broodjes > Tijden. Instelling broodjes_tijden (JSON): ophalen_van, ophalen_tot, bestellen_tot
    (op de dag zelf), zondag ("open" of "dicht"). Zonder geldige instelling de vaste tijden van Finca KaYu; is één tijd ongeldig of
@@ -4897,7 +4960,7 @@ const radProefVanCode = code => Object.values(radProefLees()).find(x => x && x.c
 /* 20-11-2026 c (Bart: "als ik een prijs wijzig, moet de andere automatisch mee wijzigen"): de prijzen van knippen, massage, reiki en
    ontbijt op de Extra's- en ontbijtpagina komen uit de productenlijst (gast_prijzen, script database/20-11-2026-d-prijzen-uit-lijst.sql).
    Antwoordt de database niet (nog geen script, geen verbinding) of staat een product er niet in, dan de standaard: de lijst van 20-11-2026. */
-const PRIJS_STANDAARD = { knippen:24, knippen_kind:14, massage:60, reiki:149, ontbijt:10, ontbijt_kind:5, diner:20, diner_kind:10 }; /* 04-12-2026 c: diner (Bart: 20, kinderen 10) */
+const PRIJS_STANDAARD = { knippen:24, knippen_kind:14, massage:60, reiki:149, ontbijt:10, ontbijt_kind:5, diner:25, diner_kind:10 }; /* 04-12-2026 c: diner (Bart: 20, kinderen 10); 09-12-2026 b: 25 (Bart: "diner 2 gangen. €25 pp") */
 let gastPrijzen = null;
 async function gastPrijzenHaal(){
   if(!gastCode || !gastData || gastData.fout) return;
@@ -5664,7 +5727,14 @@ const TS = {
   diner: { sleutel:"diner_teksten", titel:"Teksten van het diner", delen:() => [{ k:"naam", naam:"Titel" }, { k:"info", naam:"Uitleg" },
       { k:"waKnop", naam:"Tekst op de knop" }, { k:"wa", naam:"Appje dat de gast met de knop stuurt (de app zet zijn naam erachter)" }],
     vast:(taal, k) => dinerT(taal)[k],
-    waar:"Zo staan ze op de gastenpagina bij het diner (pagina Eten), met de knop die WhatsApp opent.", alles:"Alle teksten van het diner" }
+    waar:"Zo staan ze op de gastenpagina bij het diner (pagina Eten), met de knop die WhatsApp opent.", alles:"Alle teksten van het diner" },
+  /* 09-12-2026 b (review; afspraak "elke functie is te personaliseren"): de vaste zinnen van de menukaart (instelling menu_teksten; de gast
+     krijgt ze via gast_ontbijt in het veld menukaart). Titel en uitleg van het diner staan bij Teksten van het diner. */
+  menu: { sleutel:"menu_teksten", titel:"Teksten van de menukaart", delen:() => [{ k:"kop", naam:"Kop" }, { k:"sub", naam:"Onder de kop" },
+      { k:"frietKop", naam:"Titel friet" }, { k:"frietIntro", naam:"Uitleg friet" }, { k:"afstemmen", naam:"Zin bij Wanneer (in elk aanvraagvenster)" },
+      { k:"paellaKop", naam:"Titel paella" }, { k:"paellaSub", naam:"Onder de titel paella" }, { k:"paellaInfo", naam:"Uitleg paella" }, { k:"dinerSub", naam:"Onder de titel diner" }],
+    vast:(taal, k) => menuT(taal)[k],
+    waar:"Zo staan ze op de gastenpagina op de menukaart (pagina Eten).", alles:"Alle teksten van de menukaart" }
 };
 /* 23-11-2026 a: de teksten van de foto's in de Handleiding, per groep een eigen tekstset (instelling info_<groep>_teksten) */
 HL_GROEPEN.forEach(g => { TS["hl_" + g] = { sleutel:"info_" + g + "_teksten", titel:"Teksten van " + HL_NAAM[g], delen:() => hlDelen(g), vast:(taal, k) => hlVast(g, taal, k),
@@ -7094,6 +7164,157 @@ const DINER_TEKST = {
     obNiet:"Chwilowo niedostępne", obWa:"Mimo to śniadanie? Wyślijcie nam wiadomość na WhatsApp." }
 };
 const dinerT = (taal = gastTaal) => DINER_TEKST[taal] || DINER_TEKST.en;
+/* 09-12-2026 b (Bart 09-12-2026: "een menukaart ... friet met sauzen en snacks ... aan de camper bezorgen. Of dat mensen hier komen zitten
+   ... Paella ... dineren ... Alles op aanvraag"; schetsen akkoord "Ja, top", friet als uitklapmenu met een knop Aanvragen): teksten van de
+   menukaart in 12 talen. De gerechten zelf zijn producten (groepen Friet, Snacks, Paella) met hun eigen vertaalde naam; hier alleen de vaste
+   zinnen en de uitleg bij twee bekende gerechten (oms, op de Nederlandse naam). */
+const MENU_T = {
+  nl:{ kop:"Menukaart", sub:"Alles op aanvraag", tegel:"Menukaart", frietKop:"Friet & snacks", frietSubCamper:"Bij je camper of bij ons in de bar", frietSubKamer:"Bij je kamer of bij ons in de bar",
+    vanaf:p => `vanaf ${p}`, frietIntro:"Zin in friet, vanavond of morgen? Laat het ons op tijd weten, dan staat het klaar wanneer jij wilt.", groepFriet:"Friet", groepSnacks:"Snacks", metUi:"Met ui",
+    oms:{ "Friet speciaal":"Mayonaise, curry en ui", "Friet oorlog":"Mayonaise, satésaus en ui" }, aanvragen:"Aanvragen", balk:n => `Aanvragen (${n})`, gekozen:n => `${n} gekozen`,
+    jullieAanvraag:"Jullie aanvraag", totaal:"Totaal", waar:"Waar?", bijCamper:"Bij onze camper", bijKamer:"Bij onze kamer", inBar:"In de bar", wanneer:"Wanneer?", vanavond:"Vanavond",
+    morgen:"Morgen",
+    tijd:"Hoe laat?", opmerking:"Opmerking", versturen:"Aanvraag versturen", naVersturen:"We laten je in de app weten of het lukt.",
+    paellaKop:"Paella", paellaSub:"Voor je hele gezelschap", paellaInfo:"Eén soort voor iedereen. Eet er iemand vegetarisch? Dan maken we een portie apart.", pp:"p.p.",
+    groepsprijs:(n, p) => `vanaf ${n} personen ${p} p.p.`, paellaAanvragen:"Paella aanvragen", dagTijd:"Welke dag en hoe laat?", personen:"Met hoeveel personen?", welke:"Welke paella?",
+    waarvanVega:"Waarvan vegetarisch", wensen:"Allergieën of wensen?", dinerSub:"2 gangen", dinerAanvragen:"Diner aanvragen",
+    kiesWaar:"Kies waar je het wilt hebben.", kiesTijd:"Kies hoe laat.", kiesSoort:"Kies welke paella.", metUiKort:"met ui", kiesDag:"Kies een dag.", zonderUiKort:"zonder ui", foutProduct:"Een van de gerechten is er nu niet. Kijk de kaart nog even na.",
+    foutDatum:"Deze dag kan niet. Kies een andere dag.", foutSoort:"Dit kan nu helaas niet worden aangevraagd.",
+    afstemmen:"Geef je wens door. Wij laten je weten of het lukt, of we stemmen samen een dag en tijd af.", geenSaus:"Geen saus", geenSausKort:"geen saus", saus:"Saus" },
+  en:{ kop:"Menu", sub:"Everything on request", tegel:"Menu", frietKop:"Fries & snacks", frietSubCamper:"At your motorhome or with us in the bar", frietSubKamer:"To your room or with us in the bar",
+    vanaf:p => `from ${p}`, frietIntro:"Fancy fries, tonight or tomorrow? Let us know in good time and they will be ready when you want.", groepFriet:"Fries", groepSnacks:"Snacks", metUi:"With onions",
+    oms:{ "Friet speciaal":"Mayonnaise, curry sauce and onions", "Friet oorlog":"Mayonnaise, satay sauce and onions" }, aanvragen:"Request", balk:n => `Request (${n})`, gekozen:n => `${n} chosen`,
+    jullieAanvraag:"Your request", totaal:"Total", waar:"Where?", bijCamper:"At our motorhome", bijKamer:"To our room", inBar:"In the bar", wanneer:"When?", vanavond:"Tonight",
+    morgen:"Tomorrow",
+    tijd:"What time?", opmerking:"Note", versturen:"Send request", naVersturen:"We'll let you know in the app whether it works.",
+    paellaKop:"Paella", paellaSub:"For your whole group", paellaInfo:"One kind for everyone. Is someone vegetarian? Then we make a separate portion.", pp:"p.p.",
+    groepsprijs:(n, p) => `from ${n} people ${p} p.p.`, paellaAanvragen:"Request paella", dagTijd:"Which day and what time?", personen:"How many people?", welke:"Which paella?",
+    waarvanVega:"Of which vegetarian", wensen:"Allergies or wishes?", dinerSub:"2 courses", dinerAanvragen:"Request dinner",
+    kiesWaar:"Choose where you'd like it.", kiesTijd:"Choose a time.", kiesSoort:"Choose which paella.", metUiKort:"with onions", kiesDag:"Choose a day.", zonderUiKort:"without onions", foutProduct:"One of the dishes isn't available right now. Please check the menu again.",
+    foutDatum:"That day isn't possible. Please choose another day.", foutSoort:"Sorry, this can't be requested right now.",
+    afstemmen:"Let us know your wish. We'll tell you whether it works, or we'll agree on a day and time together.", geenSaus:"No sauce", geenSausKort:"no sauce", saus:"Sauce" },
+  de:{ kop:"Speisekarte", sub:"Alles auf Anfrage", tegel:"Speisekarte", frietKop:"Pommes & Snacks", frietSubCamper:"An eurem Wohnmobil oder bei uns in der Bar", frietSubKamer:"Auf euer Zimmer oder bei uns in der Bar",
+    vanaf:p => `ab ${p}`, frietIntro:"Lust auf Pommes, heute Abend oder morgen? Sagt uns rechtzeitig Bescheid, dann ist alles fertig, wann ihr wollt.", groepFriet:"Pommes", groepSnacks:"Snacks", metUi:"Mit Zwiebeln",
+    oms:{ "Friet speciaal":"Mayonnaise, Currysoße und Zwiebeln", "Friet oorlog":"Mayonnaise, Erdnusssoße und Zwiebeln" }, aanvragen:"Anfragen", balk:n => `Anfragen (${n})`, gekozen:n => `${n} ausgewählt`,
+    jullieAanvraag:"Eure Anfrage", totaal:"Gesamt", waar:"Wo?", bijCamper:"An unserem Wohnmobil", bijKamer:"Auf unser Zimmer", inBar:"In der Bar", wanneer:"Wann?", vanavond:"Heute Abend",
+    morgen:"Morgen",
+    tijd:"Um wie viel Uhr?", opmerking:"Anmerkung", versturen:"Anfrage senden", naVersturen:"Wir sagen euch in der App, ob es klappt.",
+    paellaKop:"Paella", paellaSub:"Für eure ganze Gruppe", paellaInfo:"Eine Sorte für alle. Isst jemand vegetarisch? Dann machen wir eine Portion extra.", pp:"p. P.",
+    groepsprijs:(n, p) => `ab ${n} Personen ${p} p. P.`, paellaAanvragen:"Paella anfragen", dagTijd:"Welcher Tag und um wie viel Uhr?", personen:"Für wie viele Personen?", welke:"Welche Paella?",
+    waarvanVega:"Davon vegetarisch", wensen:"Allergien oder Wünsche?", dinerSub:"2 Gänge", dinerAanvragen:"Abendessen anfragen",
+    kiesWaar:"Wählt, wo ihr es haben möchtet.", kiesTijd:"Wählt eine Uhrzeit.", kiesSoort:"Wählt eine Paella.", metUiKort:"mit Zwiebeln", kiesDag:"Wählt einen Tag.", zonderUiKort:"ohne Zwiebeln", foutProduct:"Eines der Gerichte gibt es gerade nicht. Schaut bitte noch einmal auf die Karte.",
+    foutDatum:"Dieser Tag geht nicht. Wählt bitte einen anderen Tag.", foutSoort:"Das kann gerade leider nicht angefragt werden.",
+    afstemmen:"Sagt uns euren Wunsch. Wir sagen euch, ob es klappt, oder wir stimmen gemeinsam Tag und Uhrzeit ab.", geenSaus:"Keine Soße", geenSausKort:"keine Soße", saus:"Soße" },
+  es:{ kop:"Carta", sub:"Todo bajo petición", tegel:"Carta", frietKop:"Patatas fritas y snacks", frietSubCamper:"En vuestra autocaravana o con nosotros en el bar", frietSubKamer:"En vuestra habitación o con nosotros en el bar",
+    vanaf:p => `desde ${p}`, frietIntro:"¿Os apetecen patatas fritas, esta noche o mañana? Avisadnos con tiempo y estarán listas cuando queráis.", groepFriet:"Patatas fritas", groepSnacks:"Snacks", metUi:"Con cebolla",
+    oms:{ "Friet speciaal":"Mayonesa, salsa de curry y cebolla", "Friet oorlog":"Mayonesa, salsa satay y cebolla" }, aanvragen:"Pedir", balk:n => `Pedir (${n})`, gekozen:n => `Elegidos: ${n}`,
+    jullieAanvraag:"Vuestra petición", totaal:"Total", waar:"¿Dónde?", bijCamper:"En nuestra autocaravana", bijKamer:"En nuestra habitación", inBar:"En el bar", wanneer:"¿Cuándo?", vanavond:"Esta noche",
+    morgen:"Mañana",
+    tijd:"¿A qué hora?", opmerking:"Comentario", versturen:"Enviar petición", naVersturen:"Os diremos en la app si es posible.",
+    paellaKop:"Paella", paellaSub:"Para todo vuestro grupo", paellaInfo:"Un solo tipo para todos. ¿Alguien es vegetariano? Entonces hacemos una ración aparte.", pp:"por persona",
+    groepsprijs:(n, p) => `desde ${n} personas ${p} por persona`, paellaAanvragen:"Pedir paella", dagTijd:"¿Qué día y a qué hora?", personen:"¿Para cuántas personas?", welke:"¿Qué paella?",
+    waarvanVega:"De ellas vegetarianas", wensen:"¿Alergias o preferencias?", dinerSub:"2 platos", dinerAanvragen:"Pedir cena",
+    kiesWaar:"Elegid dónde lo queréis.", kiesTijd:"Elegid una hora.", kiesSoort:"Elegid qué paella.", metUiKort:"con cebolla", kiesDag:"Elegid un día.", zonderUiKort:"sin cebolla", foutProduct:"Uno de los platos no está disponible ahora. Revisad la carta de nuevo.",
+    foutDatum:"Ese día no es posible. Elegid otro día.", foutSoort:"Lo sentimos, ahora no se puede pedir.",
+    afstemmen:"Decidnos qué preferís. Os diremos si es posible, o acordamos juntos un día y una hora.", geenSaus:"Sin salsa", geenSausKort:"sin salsa", saus:"Salsa" },
+  it:{ kop:"Menù", sub:"Tutto su richiesta", tegel:"Menù", frietKop:"Patatine e snack", frietSubCamper:"Al vostro camper o da noi al bar", frietSubKamer:"Alla vostra camera o da noi al bar",
+    vanaf:p => `da ${p}`, frietIntro:"Voglia di patatine, stasera o domani? Fatecelo sapere in tempo e saranno pronte quando volete.", groepFriet:"Patatine", groepSnacks:"Snack", metUi:"Con cipolla",
+    oms:{ "Friet speciaal":"Maionese, salsa al curry e cipolla", "Friet oorlog":"Maionese, salsa satay e cipolla" }, aanvragen:"Richiedi", balk:n => `Richiedi (${n})`, gekozen:n => `Scelti: ${n}`,
+    jullieAanvraag:"La vostra richiesta", totaal:"Totale", waar:"Dove?", bijCamper:"Al nostro camper", bijKamer:"Alla nostra camera", inBar:"Al bar", wanneer:"Quando?", vanavond:"Stasera",
+    morgen:"Domani",
+    tijd:"A che ora?", opmerking:"Nota", versturen:"Invia richiesta", naVersturen:"Vi diremo nell'app se è possibile.",
+    paellaKop:"Paella", paellaSub:"Per tutto il vostro gruppo", paellaInfo:"Un solo tipo per tutti. Qualcuno è vegetariano? Allora facciamo una porzione a parte.", pp:"a persona",
+    groepsprijs:(n, p) => `da ${n} persone ${p} a persona`, paellaAanvragen:"Richiedi paella", dagTijd:"Quale giorno e a che ora?", personen:"Per quante persone?", welke:"Quale paella?",
+    waarvanVega:"Di cui vegetariani", wensen:"Allergie o richieste?", dinerSub:"2 portate", dinerAanvragen:"Richiedi cena",
+    kiesWaar:"Scegliete dove lo volete.", kiesTijd:"Scegliete un orario.", kiesSoort:"Scegliete quale paella.", metUiKort:"con cipolla", kiesDag:"Scegliete un giorno.", zonderUiKort:"senza cipolla", foutProduct:"Uno dei piatti al momento non è disponibile. Ricontrollate il menù.",
+    foutDatum:"Quel giorno non è possibile. Scegliete un altro giorno.", foutSoort:"Ci dispiace, al momento non si può richiedere.",
+    afstemmen:"Diteci cosa preferite. Vi diremo se è possibile, oppure concordiamo insieme giorno e ora.", geenSaus:"Senza salsa", geenSausKort:"senza salsa", saus:"Salsa" },
+  fr:{ kop:"Carte", sub:"Tout sur demande", tegel:"Carte", frietKop:"Frites et snacks", frietSubCamper:"À votre camping-car ou chez nous au bar", frietSubKamer:"Dans votre chambre ou chez nous au bar",
+    vanaf:p => `à partir de ${p}`, frietIntro:"Envie de frites, ce soir ou demain ? Prévenez-nous à temps et elles seront prêtes quand vous voulez.", groepFriet:"Frites", groepSnacks:"Snacks", metUi:"Avec oignons",
+    oms:{ "Friet speciaal":"Mayonnaise, sauce curry et oignons", "Friet oorlog":"Mayonnaise, sauce saté et oignons" }, aanvragen:"Demander", balk:n => `Demander (${n})`, gekozen:n => `Choisis : ${n}`,
+    jullieAanvraag:"Votre demande", totaal:"Total", waar:"Où ?", bijCamper:"À notre camping-car", bijKamer:"Dans notre chambre", inBar:"Au bar", wanneer:"Quand ?", vanavond:"Ce soir",
+    morgen:"Demain",
+    tijd:"À quelle heure ?", opmerking:"Remarque", versturen:"Envoyer la demande", naVersturen:"Nous vous dirons dans l'appli si c'est possible.",
+    paellaKop:"Paella", paellaSub:"Pour tout votre groupe", paellaInfo:"Une seule sorte pour tout le monde. Quelqu'un est végétarien ? Nous faisons alors une portion à part.", pp:"par personne",
+    groepsprijs:(n, p) => `à partir de ${n} personnes ${p} par personne`, paellaAanvragen:"Demander une paella", dagTijd:"Quel jour et à quelle heure ?", personen:"Pour combien de personnes ?", welke:"Quelle paella ?",
+    waarvanVega:"Dont végétariens", wensen:"Allergies ou souhaits ?", dinerSub:"2 plats", dinerAanvragen:"Demander un dîner",
+    kiesWaar:"Choisissez où vous le voulez.", kiesTijd:"Choisissez une heure.", kiesSoort:"Choisissez quelle paella.", metUiKort:"avec oignons", kiesDag:"Choisissez un jour.", zonderUiKort:"sans oignons", foutProduct:"Un des plats n'est pas disponible pour le moment. Regardez à nouveau la carte.",
+    foutDatum:"Ce jour n'est pas possible. Choisissez un autre jour.", foutSoort:"Désolés, ce n'est pas possible de le demander pour le moment.",
+    afstemmen:"Dites-nous ce que vous souhaitez. Nous vous dirons si c'est possible, ou nous conviendrons ensemble d'un jour et d'une heure.", geenSaus:"Sans sauce", geenSausKort:"sans sauce", saus:"Sauce" },
+  pt:{ kop:"Menu", sub:"Tudo a pedido", tegel:"Menu", frietKop:"Batatas fritas e snacks", frietSubCamper:"Na vossa autocaravana ou connosco no bar", frietSubKamer:"No vosso quarto ou connosco no bar",
+    vanaf:p => `a partir de ${p}`, frietIntro:"Apetecem-vos batatas fritas, hoje à noite ou amanhã? Avisem-nos a tempo e estarão prontas quando quiserem.", groepFriet:"Batatas fritas", groepSnacks:"Snacks", metUi:"Com cebola",
+    oms:{ "Friet speciaal":"Maionese, molho de caril e cebola", "Friet oorlog":"Maionese, molho satay e cebola" }, aanvragen:"Pedir", balk:n => `Pedir (${n})`, gekozen:n => `Escolhidos: ${n}`,
+    jullieAanvraag:"O vosso pedido", totaal:"Total", waar:"Onde?", bijCamper:"Na nossa autocaravana", bijKamer:"No nosso quarto", inBar:"No bar", wanneer:"Quando?", vanavond:"Hoje à noite",
+    morgen:"Amanhã",
+    tijd:"A que horas?", opmerking:"Observação", versturen:"Enviar pedido", naVersturen:"Dizemos-vos na app se é possível.",
+    paellaKop:"Paella", paellaSub:"Para todo o vosso grupo", paellaInfo:"Um só tipo para todos. Alguém é vegetariano? Então fazemos uma porção à parte.", pp:"por pessoa",
+    groepsprijs:(n, p) => `a partir de ${n} pessoas ${p} por pessoa`, paellaAanvragen:"Pedir paella", dagTijd:"Que dia e a que horas?", personen:"Para quantas pessoas?", welke:"Que paella?",
+    waarvanVega:"Das quais vegetarianas", wensen:"Alergias ou pedidos?", dinerSub:"2 pratos", dinerAanvragen:"Pedir jantar",
+    kiesWaar:"Escolham onde querem.", kiesTijd:"Escolham uma hora.", kiesSoort:"Escolham a paella.", metUiKort:"com cebola", kiesDag:"Escolham um dia.", zonderUiKort:"sem cebola", foutProduct:"Um dos pratos não está disponível de momento. Vejam o menu outra vez.",
+    foutDatum:"Esse dia não é possível. Escolham outro dia.", foutSoort:"Lamentamos, de momento não é possível pedir.",
+    afstemmen:"Digam-nos o que preferem. Dizemos-vos se é possível, ou combinamos juntos um dia e uma hora.", geenSaus:"Sem molho", geenSausKort:"sem molho", saus:"Molho" },
+  cs:{ kop:"Jídelní lístek", sub:"Vše na objednávku", tegel:"Menu", frietKop:"Hranolky a snacky", frietSubCamper:"K vašemu obytnému autu nebo u nás v baru", frietSubKamer:"K vašemu pokoji nebo u nás v baru",
+    vanaf:p => `od ${p}`, frietIntro:"Máte chuť na hranolky, dnes večer nebo zítra? Dejte nám vědět včas a budou hotové, kdy budete chtít.", groepFriet:"Hranolky", groepSnacks:"Snacky", metUi:"S cibulí",
+    oms:{ "Friet speciaal":"Majonéza, kari omáčka a cibule", "Friet oorlog":"Majonéza, arašídová omáčka a cibule" }, aanvragen:"Objednat", balk:n => `Objednat (${n})`, gekozen:n => `Vybráno: ${n}`,
+    jullieAanvraag:"Vaše objednávka", totaal:"Celkem", waar:"Kde?", bijCamper:"U našeho obytného auta", bijKamer:"U našeho pokoje", inBar:"V baru", wanneer:"Kdy?", vanavond:"Dnes večer",
+    morgen:"Zítra",
+    tijd:"V kolik hodin?", opmerking:"Poznámka", versturen:"Odeslat objednávku", naVersturen:"V aplikaci vám dáme vědět, jestli to půjde.",
+    paellaKop:"Paella", paellaSub:"Pro celou vaši skupinu", paellaInfo:"Jeden druh pro všechny. Je někdo vegetarián? Pak uděláme porci zvlášť.", pp:"za osobu",
+    groepsprijs:(n, p) => `od ${n} osob ${p} za osobu`, paellaAanvragen:"Objednat paellu", dagTijd:"Který den a v kolik hodin?", personen:"Pro kolik osob?", welke:"Jakou paellu?",
+    waarvanVega:"Z toho vegetariánů", wensen:"Alergie nebo přání?", dinerSub:"2 chody", dinerAanvragen:"Objednat večeři",
+    kiesWaar:"Zvolte, kam to chcete.", kiesTijd:"Zvolte čas.", kiesSoort:"Zvolte paellu.", metUiKort:"s cibulí", kiesDag:"Zvolte den.", zonderUiKort:"bez cibule", foutProduct:"Jedno z jídel teď není k dispozici. Podívejte se znovu na lístek.",
+    foutDatum:"Tento den nejde. Zvolte jiný den.", foutSoort:"Je nám líto, teď to nelze objednat.",
+    afstemmen:"Napište nám, co si přejete. Dáme vám vědět, jestli to půjde, nebo se společně domluvíme na dni a čase.", geenSaus:"Bez omáčky", geenSausKort:"bez omáčky", saus:"Omáčka" },
+  fi:{ kop:"Ruokalista", sub:"Kaikki tilauksesta", tegel:"Ruokalista", frietKop:"Ranskalaiset ja välipalat", frietSubCamper:"Matkailuautollenne tai meille baariin", frietSubKamer:"Huoneeseenne tai meille baariin",
+    vanaf:p => `alkaen ${p}`, frietIntro:"Tekeekö mieli ranskalaisia, tänä iltana tai huomenna? Kertokaa meille ajoissa, niin ne ovat valmiina kun haluatte.", groepFriet:"Ranskalaiset", groepSnacks:"Välipalat", metUi:"Sipulin kanssa",
+    oms:{ "Friet speciaal":"Majoneesi, currykastike ja sipuli", "Friet oorlog":"Majoneesi, satay-kastike ja sipuli" }, aanvragen:"Tilaa", balk:n => `Tilaa (${n})`, gekozen:n => `${n} valittu`,
+    jullieAanvraag:"Tilauksenne", totaal:"Yhteensä", waar:"Minne?", bijCamper:"Matkailuautollemme", bijKamer:"Huoneeseemme", inBar:"Baariin", wanneer:"Milloin?", vanavond:"Tänä iltana",
+    morgen:"Huomenna",
+    tijd:"Mihin aikaan?", opmerking:"Huomautus", versturen:"Lähetä tilaus", naVersturen:"Kerromme sovelluksessa, onnistuuko se.",
+    paellaKop:"Paella", paellaSub:"Koko seurueellenne", paellaInfo:"Yksi laji kaikille. Onko joku kasvissyöjä? Silloin teemme erillisen annoksen.", pp:"/hlö",
+    groepsprijs:(n, p) => `${n} hengestä alkaen ${p} /hlö`, paellaAanvragen:"Tilaa paella", dagTijd:"Mikä päivä ja mihin aikaan?", personen:"Kuinka monelle hengelle?", welke:"Mikä paella?",
+    waarvanVega:"Joista kasvissyöjiä", wensen:"Allergioita tai toiveita?", dinerSub:"2 ruokalajia", dinerAanvragen:"Tilaa illallinen",
+    kiesWaar:"Valitkaa paikka.", kiesTijd:"Valitkaa aika.", kiesSoort:"Valitkaa paella.", metUiKort:"sipulin kanssa", kiesDag:"Valitkaa päivä.", zonderUiKort:"ilman sipulia", foutProduct:"Yksi ruoista ei ole nyt saatavilla. Katsokaa ruokalista uudelleen.",
+    foutDatum:"Se päivä ei käy. Valitkaa toinen päivä.", foutSoort:"Valitettavasti tätä ei voi nyt tilata.",
+    afstemmen:"Kertokaa toiveenne. Kerromme, onnistuuko se, tai sovimme yhdessä päivän ja ajan.", geenSaus:"Ei kastiketta", geenSausKort:"ei kastiketta", saus:"Kastike" },
+  no:{ kop:"Meny", sub:"Alt på forespørsel", tegel:"Meny", frietKop:"Pommes frites og snacks", frietSubCamper:"Ved bobilen deres eller hos oss i baren", frietSubKamer:"På rommet deres eller hos oss i baren",
+    vanaf:p => `fra ${p}`, frietIntro:"Lyst på pommes frites, i kveld eller i morgen? Si fra i god tid, så er det klart når dere vil.", groepFriet:"Pommes frites", groepSnacks:"Snacks", metUi:"Med løk",
+    oms:{ "Friet speciaal":"Majones, currysaus og løk", "Friet oorlog":"Majones, sataysaus og løk" }, aanvragen:"Bestill", balk:n => `Bestill (${n})`, gekozen:n => `Valgt: ${n}`,
+    jullieAanvraag:"Forespørselen deres", totaal:"Totalt", waar:"Hvor?", bijCamper:"Ved bobilen vår", bijKamer:"På rommet vårt", inBar:"I baren", wanneer:"Når?", vanavond:"I kveld",
+    morgen:"I morgen",
+    tijd:"Hvilket klokkeslett?", opmerking:"Kommentar", versturen:"Send forespørsel", naVersturen:"Vi gir beskjed i appen om det går.",
+    paellaKop:"Paella", paellaSub:"For hele følget deres", paellaInfo:"Én type for alle. Er noen vegetarianere? Da lager vi en egen porsjon.", pp:"per person",
+    groepsprijs:(n, p) => `fra ${n} personer ${p} per person`, paellaAanvragen:"Bestill paella", dagTijd:"Hvilken dag og når?", personen:"Hvor mange personer?", welke:"Hvilken paella?",
+    waarvanVega:"Hvorav vegetarianere", wensen:"Allergier eller ønsker?", dinerSub:"2 retter", dinerAanvragen:"Bestill middag",
+    kiesWaar:"Velg hvor dere vil ha det.", kiesTijd:"Velg et klokkeslett.", kiesSoort:"Velg paella.", metUiKort:"med løk", kiesDag:"Velg en dag.", zonderUiKort:"uten løk", foutProduct:"En av rettene er ikke tilgjengelig nå. Se på menyen igjen.",
+    foutDatum:"Den dagen går ikke. Velg en annen dag.", foutSoort:"Beklager, dette kan ikke bestilles nå.",
+    afstemmen:"Si fra hva dere ønsker. Vi gir beskjed om det går, eller så avtaler vi dag og tid sammen.", geenSaus:"Uten saus", geenSausKort:"uten saus", saus:"Saus" },
+  sv:{ kop:"Meny", sub:"Allt på förfrågan", tegel:"Meny", frietKop:"Pommes frites och snacks", frietSubCamper:"Vid er husbil eller hos oss i baren", frietSubKamer:"Vid ert rum eller hos oss i baren",
+    vanaf:p => `från ${p}`, frietIntro:"Sugen på pommes frites, i kväll eller i morgon? Säg till i god tid, så är det klart när ni vill.", groepFriet:"Pommes frites", groepSnacks:"Snacks", metUi:"Med lök",
+    oms:{ "Friet speciaal":"Majonnäs, currysås och lök", "Friet oorlog":"Majonnäs, sataysås och lök" }, aanvragen:"Beställ", balk:n => `Beställ (${n})`, gekozen:n => `Valda: ${n}`,
+    jullieAanvraag:"Er förfrågan", totaal:"Totalt", waar:"Var?", bijCamper:"Vid vår husbil", bijKamer:"Vid vårt rum", inBar:"I baren", wanneer:"När?", vanavond:"I kväll",
+    morgen:"I morgon",
+    tijd:"Vilken tid?", opmerking:"Kommentar", versturen:"Skicka förfrågan", naVersturen:"Vi meddelar i appen om det går.",
+    paellaKop:"Paella", paellaSub:"För hela ert sällskap", paellaInfo:"En sort för alla. Är någon vegetarian? Då gör vi en egen portion.", pp:"per person",
+    groepsprijs:(n, p) => `från ${n} personer ${p} per person`, paellaAanvragen:"Beställ paella", dagTijd:"Vilken dag och vilken tid?", personen:"Hur många personer?", welke:"Vilken paella?",
+    waarvanVega:"Varav vegetarianer", wensen:"Allergier eller önskemål?", dinerSub:"2 rätter", dinerAanvragen:"Beställ middag",
+    kiesWaar:"Välj var ni vill ha det.", kiesTijd:"Välj en tid.", kiesSoort:"Välj paella.", metUiKort:"med lök", kiesDag:"Välj en dag.", zonderUiKort:"utan lök", foutProduct:"En av rätterna finns inte just nu. Titta på menyn igen.",
+    foutDatum:"Den dagen går inte. Välj en annan dag.", foutSoort:"Tyvärr kan detta inte beställas just nu.",
+    afstemmen:"Berätta vad ni önskar. Vi meddelar om det går, eller så kommer vi överens om dag och tid tillsammans.", geenSaus:"Utan sås", geenSausKort:"utan sås", saus:"Sås" },
+  pl:{ kop:"Menu", sub:"Wszystko na zamówienie", tegel:"Menu", frietKop:"Frytki i przekąski", frietSubCamper:"Przy waszym kamperze lub u nas w barze", frietSubKamer:"Do waszego pokoju lub u nas w barze",
+    vanaf:p => `od ${p}`, frietIntro:"Macie ochotę na frytki, dziś wieczorem lub jutro? Dajcie nam znać wcześniej, a będą gotowe, kiedy zechcecie.", groepFriet:"Frytki", groepSnacks:"Przekąski", metUi:"Z cebulą",
+    oms:{ "Friet speciaal":"Majonez, sos curry i cebula", "Friet oorlog":"Majonez, sos satay i cebula" }, aanvragen:"Zamów", balk:n => `Zamów (${n})`, gekozen:n => `Wybrano: ${n}`,
+    jullieAanvraag:"Wasze zamówienie", totaal:"Razem", waar:"Gdzie?", bijCamper:"Przy naszym kamperze", bijKamer:"Do naszego pokoju", inBar:"W barze", wanneer:"Kiedy?", vanavond:"Dziś wieczorem",
+    morgen:"Jutro",
+    tijd:"O której?", opmerking:"Uwagi", versturen:"Wyślij zamówienie", naVersturen:"Damy wam znać w aplikacji, czy się uda.",
+    paellaKop:"Paella", paellaSub:"Dla całej waszej grupy", paellaInfo:"Jeden rodzaj dla wszystkich. Ktoś jest wegetarianinem? Wtedy zrobimy osobną porcję.", pp:"za osobę",
+    groepsprijs:(n, p) => `od ${n} osób ${p} za osobę`, paellaAanvragen:"Zamów paellę", dagTijd:"Który dzień i o której?", personen:"Dla ilu osób?", welke:"Jaka paella?",
+    waarvanVega:"W tym wegetarian", wensen:"Alergie lub życzenia?", dinerSub:"2 dania", dinerAanvragen:"Zamów kolację",
+    kiesWaar:"Wybierzcie, gdzie chcecie je dostać.", kiesTijd:"Wybierzcie godzinę.", kiesSoort:"Wybierzcie paellę.", metUiKort:"z cebulą", kiesDag:"Wybierzcie dzień.", zonderUiKort:"bez cebuli", foutProduct:"Jedno z dań jest teraz niedostępne. Sprawdźcie menu jeszcze raz.",
+    foutDatum:"Ten dzień nie jest możliwy. Wybierzcie inny dzień.", foutSoort:"Niestety teraz nie można tego zamówić.",
+    afstemmen:"Napiszcie, czego sobie życzycie. Damy znać, czy się uda, albo razem ustalimy dzień i godzinę.", geenSaus:"Bez sosu", geenSausKort:"bez sosu", saus:"Sos" }
+};
+const menuT = (taal = gastTaal) => MENU_T[taal] || MENU_T.en;
 /* 04-12-2026 h: gast: Barts eigen tekst (gast_ontbijt geeft diner_teksten mee, zelfde vorm als de andere tekstsets) of de vaste tekst.
    Zonder het veld (database van vóór h) de vaste tekst. */
 /* review h: op de testsite de teksten zoals in deze browser geprobeerd (zoals het rad en de Handleiding), anders uit gast_ontbijt */
@@ -7106,6 +7327,13 @@ Object.keys(GT).forEach(l => { if(GT[l].extraNamen) GT[l].extraNamen.diner = din
 const gastDinerAan = () => !!(gastData && !gastData.fout && gastData.diner != null && gastData.diner !== "uit");
 const gastObNietToon = () => !!(gastData && gastData.ontbijt_campers_tonen != null && gastData.ontbijt_campers_tonen !== "uit");
 const dinerAan = () => (instellingen.diner || "aan") !== "uit";
+/* 09-12-2026 b: instellingen van de menukaart in beheer (geen rij = de standaard, zoals de database) */
+const menuInst = (k, std) => { const v = String(instellingen[k] == null ? "" : instellingen[k]).trim(); return v || std; };
+const menuFrietAan = () => menuInst("menu_friet", "aan") !== "uit";
+const menuFrietIedereen = () => menuInst("menu_friet_voor", "campers") === "iedereen";
+const menuPaellaAan = () => menuInst("menu_paella", "aan") !== "uit";
+const menuPaellaVanaf = () => { const t = menuInst("menu_paella_vanaf", "10"); return /^\d{1,3}$/.test(t) ? +t : 10; };
+const menuPaellaGroepsprijs = () => { const t = menuInst("menu_paella_groepsprijs", "17.50"); return /^\d{1,3}(\.\d{1,2})?$/.test(t) && +t > 0 ? +t : null; };
 const camperObToonAan = () => (instellingen.ontbijt_campers_tonen || "aan") !== "uit";
 const aanvraagBedrag = v => (Number(v.prijs) || 0) * (Number(v.aantal) || 0) + (Number(v.prijs_kind) || 0) * (Number(v.kind) || 0);
 const EXTRAS = ["knippen","knippen_kind","massage","tour","reiki","buggy","padel","workstay","dj"];
@@ -7229,7 +7457,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "06-12-2026 a";
+const VERSIE = "10-12-2026 a";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -7328,8 +7556,12 @@ const TAAL_NL = { nl:"Nederlands", en:"Engels", de:"Duits", es:"Spaans", it:"Ita
 const GAST_VRIJ = ["data-gtip", "data-gawens", "data-gwieveld", "data-gxwens"];
 /* review b: ook de cursor in de velden waarvan de tekst al in het geheugen staat (ontbijtopmerking, ontbijtidee, opmerking bij broodjes),
    en zonder dat de pagina naar het veld springt */
-const GAST_CURSOR = [...GAST_VRIJ, "data-gopm", "data-gidee", "data-gbropm"];
+const GAST_CURSOR = [...GAST_VRIJ, "data-gopm", "data-gidee", "data-gbropm", "data-mkwens", "data-mktijd"]; /* 09-12-2026 b (review): menukaart */
+/* 09-12-2026 c (review): staat een keuzelijst van een saus open, dan niet verversen (anders gaat het lijstje dicht en is de keuze weg);
+   bij het verlaten van de keuzelijst alsnog */
+let gastVersWacht = false;
 function tekenGastVers(){
+  { const a = document.activeElement; if(a && a.matches && a.matches("#gastInhoud select[data-mksaus]")){ gastVersWacht = true; return; } }
   const bak = document.getElementById("gastInhoud"), oud = [];
   let cursor = null;
   if(bak) GAST_CURSOR.forEach(a => bak.querySelectorAll(`[${a}]`).forEach(el => {
@@ -7818,6 +8050,9 @@ async function brBevestig(datum){
   gastStatus["br" + datum] = "bezig"; tekenGast();
   const { data, error } = await db.rpc("gast_broodjes_zet", { p_code: gastCode, p_datum: datum, p_regels: c.regels, p_opmerking: c.opmerking || null });
   if(!error && data && data.fout === "broodjes_dicht"){ delete brConcept[datum]; try { gastData = await gastHaal(); } catch(e){} } /* 10-11-2026 b (review) */
+  /* 10-12-2026 a: alleen broodjes gekozen die intussen uit staan (de database zegt dan niet af): vers ophalen en terug naar de bewaarde
+     bestelling (review: niet de keuze inkorten, anders kon een tweede tik met een lege keuze de bestelling afzeggen) */
+  if(!error && data && data.fout === "niet_beschikbaar"){ delete brConcept[datum]; try { gastData = await gastHaal(); } catch(e){} }
   if(error || !data || data.fout){ gastStatus["br" + datum] = "fout"; tekenGast(); return; }
   delete brConcept[datum];
   gastStatus["br" + datum] = "ok";
@@ -8393,7 +8628,7 @@ function tekenGast(){
         if(morgen <= gastData.tot){
           const o = (gastData.broodjes || []).find(x => x.datum === morgen), st = brToestand(morgen);
           const sam = o ? brSamenvatting(o.regels) : "";
-          morgenH += `<div class="regel" data-gtab="broodjes" style="cursor:pointer"><span>${t.br.start}</span><b style="text-align:right;font-weight:500">${sam ? sam : (st === "zondag" ? t.br.zondag : st === "dagdicht" ? brDichtTekst(t.br, morgen) : st === "open" && gastData.winkel_open !== false ? t.nietBesteld + `<br><small style="color:var(--muted)">${t.bestelTot}</small>` : t.br.niets)}</b></div>`;
+          morgenH += `<div class="regel" data-gtab="broodjes" style="cursor:pointer"><span>${t.br.start}</span><b style="text-align:right;font-weight:500">${sam ? sam : (st === "zondag" ? t.br.zondag : st === "dagdicht" ? brDichtTekst(t.br, morgen) : st === "open" && gastWinkelKan() ? t.nietBesteld + `<br><small style="color:var(--muted)">${t.bestelTot}</small>` : t.br.niets)}</b></div>`;
         }
       }
       else if(morgen <= gastData.tot && !(camper && gastData.ontbijt_mag === false)){
@@ -8417,7 +8652,7 @@ function tekenGast(){
         const ontTab = gastIsWinkel() ? "broodjes" : "ontbijt";
         const mStatus = morgenH ? ((morgenH.match(/<b[^>]*>([\s\S]*)<\/b><\/div>$/) || [])[1] || "") : "";
         const mO = gastIsWinkel() ? (gastData.broodjes || []).find(x => x.datum === morgen && Object.keys(brAantallen(x.regels)).length) /* 10-11-2026 b: afgezegd telt niet */ : (gastData.ontbijt || []).find(x => x.datum === morgen);
-        const bestelbaar = !!morgenH && !mO && !gastIsGroep() && (gastIsWinkel() ? (brToestand(morgen) === "open" && gastData.winkel_open !== false) : gastToestand(morgen) === "open");
+        const bestelbaar = !!morgenH && !mO && !gastIsGroep() && (gastIsWinkel() ? (brToestand(morgen) === "open" && gastWinkelKan()) : gastToestand(morgen) === "open");
         const neeKan = bestelbaar && !gastIsWinkel();
         const ontTitel = morgenH ? (gastIsWinkel() ? t.br.start : t.startOntbijt) : t.tabs[ontTab];
         const tegel = (tab, icoon, titel, midden, knoppen) => `<div class="gtegel" data-gtab="${tab}"><div class="gtkop">${gIcoon(icoon)}<b>${titel}</b></div>` +
@@ -8440,7 +8675,8 @@ function tekenGast(){
            rij = aan; uit = geen tegeltje). Diner aan/uit: instelling diner. Is er niets extra's (diner uit en geen ontbijtmelding), of is het een
            groep, dan de regel van vroeger. */
         const dt = dinerT();
-        const dinerHier = gastDinerAan() && !gastIsGroep();
+        /* 09-12-2026 b: met het veld menukaart (nieuwe database) is het tegeltje de Menukaart (friet, paella of diner), anders het diner van vroeger */
+        const dinerHier = mkData() ? mkHier() : gastDinerAan() && !gastIsGroep();
         const obNiet = gastIsWinkel() && gastData.ontbijt_mag === false && morgen <= gastData.tot;
         const obNietToon = obNiet && gastObNietToon();
         const etenBlok = !gastIsGroep() && (dinerHier || obNietToon);
@@ -8450,7 +8686,7 @@ function tekenGast(){
           gastIsWinkel() ? etTegel('data-gtab="broodjes"', "brood", t.tabs.broodjes, bestelbaar ? tt.bestel : bekijk) : etTegel('data-gtab="ontbijt"', "pan", t.tabs.ontbijt, bestelbaar ? tt.bestel : bekijk),
           gastIsWinkel() && camperOntbijt ? etTegel('data-gtab="ontbijt"', "pan", t.tabs.ontbijt, camperObSam ? bekijk : tt.bestel) : "",
           obNietToon ? etTegel('data-etennaar="ontbijt"', "pan", t.tabs.ontbijt, dt.obKort, true) : "",
-          dinerHier ? etTegel('data-gdiner="1"', "bord", dt.kort, (gastData.aanvragen || []).some(v => v.soort === "diner" && v.status === "voorstel") ? t.voorstelKop : dt.opAanvraag) : "" ].filter(Boolean);
+          dinerHier ? etTegel('data-gdiner="1"', "bord", mkData() ? menuT().tegel : dt.kort, (gastData.aanvragen || []).some(v => (mkData() ? MK_SOORTEN.includes(v.soort) : v.soort === "diner") && v.status === "voorstel") ? t.voorstelKop : dt.opAanvraag) : "" ].filter(Boolean);
         const etenTegel = etenBlok ? `<div class="gtegel gteten" data-gtab="eten"><div class="gtkop">${gIcoon("bord")}<b>${dt.kop}</b></div>` +
           `<div class="gtmid">${mStatus ? `<div class="gtinfo">${ontTitel}: ${mStatus}</div>` : ""}` +
           (camperObSam ? `<div class="gtinfo">${t.startOntbijt}: <b>${camperObSam}</b></div>` : "") +
@@ -8471,7 +8707,7 @@ function tekenGast(){
         /* 04-12-2026 f: geen formulier meer, alleen de WhatsApp-knop met een klaargezet appje (in de taal van de gast, met zijn naam) */
         /* 04-12-2026 h: de teksten kan Bart in Meer wijzigen (dinerTekst); altijd als tekst getoond (vrij), nooit als html */
         const dinerWa = `https://wa.me/34722162962?text=${encodeURIComponent(dinerTekst("wa") + (gastData.gast ? " " + String(gastData.gast).split(" (")[0].trim() : ""))}`;
-        const dinerKaart = dinerHier ? `<div class="dag" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${vrij(dinerTekst("naam"))}</h2><div class="info">${vrij(dinerTekst("info"))}</div>` +
+        const dinerKaart = mkData() ? (gastTab === "eten" ? mkKaartHtml(t) : "") : dinerHier ? `<div class="dag" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${vrij(dinerTekst("naam"))}</h2><div class="info">${vrij(dinerTekst("info"))}</div>` +
           `<div class="vink"><a class="knop" data-dinerwa="1" href="${dinerWa}" target="_blank" rel="noopener">${gIcoon("wa")} ${vrij(dinerTekst("waKnop"))}</a></div>` +
           (gastData.aanvragen || []).filter(v => v.soort === "diner").slice().reverse().map(v => gastAanvraagItemHtml(v, t)).join("") + `</div>` : "";
         const rekTegel = tegel("rekening", "bon", t.tabs.rekening, `<div class="gtbedrag">${eur(rek.totaal)}</div>`,
@@ -8883,8 +9119,9 @@ function tekenGast(){
     const naarEten = kaart => { gastTab = "eten"; gastTabGekozen = true; gastVasteLijst = null; tekenGast();
       const blok = document.querySelector(`#gast [data-etenkaart="${kaart}"]`); if(blok){ blok.scrollIntoView({ block:"start" }); window.scrollBy(0, -70); } else window.scrollTo({ top:0 }); };
     bak.querySelectorAll("[data-gdiner]").forEach(kn => kn.onclick = e => { e.stopPropagation(); if(gastAanvraagBezig) return;
-      /* 04-12-2026 f: geen formulier meer; het tegeltje gaat naar de kaart Diner met de WhatsApp-knop */
-      delete gastStatus.extra; naarEten("diner"); });
+      /* 04-12-2026 f: geen formulier meer; het tegeltje gaat naar de kaart Diner met de WhatsApp-knop (09-12-2026 b: naar de menukaart) */
+      delete gastStatus.extra; naarEten(mkData() ? "menu" : "diner"); });
+    mkKoppel(bak); /* 09-12-2026 b */
     bak.querySelectorAll("[data-etennaar]").forEach(kn => kn.onclick = e => { e.stopPropagation(); naarEten(kn.dataset.etennaar); });
     bak.querySelectorAll("[data-gxstuur]").forEach(kn => kn.onclick = () => { if(gastAanvraagBezig) return; gastExtraOpen.wens = leesWens(); kn.closest(".ontbl").querySelectorAll("button,textarea").forEach(e => e.disabled = true); bak.querySelectorAll("[data-gxopen]").forEach(e => e.disabled = true); gastAanvraagStuur(); });
     const aidVan = kn => kn.closest("[data-aid]").dataset.aid;
@@ -8956,11 +9193,13 @@ function gastExtraFormHtml(soort, t){
 function gastAanvraagItemHtml(v, t){
   const esc = x => String(x || "").replace(/&/g,"&amp;").replace(/</g,"&lt;");
   let h = "";
-  const dnr = v.soort === "diner";
-  const naam = `${t.extraNamen[v.soort] || v.soort}${!dnr && v.aantal > 1 ? ` × ${v.aantal}` : ""}`;
+  const dnr = v.soort === "diner", mkm = v.soort === "friet" || v.soort === "paella", m = menuT(); /* 09-12-2026 b: menukaart */
+  const naam = mkm ? vrij(mkTekst(v.soort === "friet" ? "frietKop" : "paellaKop")) : `${t.extraNamen[v.soort] || v.soort}${!dnr && v.aantal > 1 ? ` × ${v.aantal}` : ""}`;
   const prijs = v.prijs ? eur(aanvraagBedrag(v)) : ""; /* 04-12-2026 c: met kinderen (diner); zonder kinderen gelijk aan prijs × aantal */
   h += `<div class="regel" style="display:block" data-aid="${v.id}"><b>${naam}</b>` +
     (dnr ? `<div class="info" data-dineraantal="1">${t.volw}: ${v.aantal}${Number(v.kind) > 0 ? ` · ${dinerT().kinderen}: ${Number(v.kind)}` : ""}</div>` : "") +
+    (Array.isArray(v.regels) ? v.regels.map(r => `<div class="info" data-mkregel="1">${Number(r && r.aantal) || 0}× ${esc(mkRegelNaam(r && r.naam))}${r && r.ui === true ? ", " + m.metUiKort : r && r.ui === false ? ", " + m.zonderUiKort : ""}${r && r.saus ? ", " + esc(mkRegelNaam(r.saus)) : ""}</div>`).join("") : "") +
+    (v.datum ? `<div class="info" data-mkwanneer="1">${esc(mkDag(v.datum))}${v.tijd ? " " + esc(v.tijd) : ""}${v.waar ? " · " + (v.waar === "bar" ? m.inBar : mkCamper() ? m.bijCamper : m.bijKamer) : ""}</div>` : "") +
     `${v.wens ? `<div class="info">"${esc(v.wens)}"</div>` : ""}`;
   if(v.status === "aanvraag") h += `<div class="info" style="color:var(--pine)">${t.aangevraagd}</div>`;
   else if(v.status === "anders") h += `<div class="info" style="color:var(--pine)">${t.wachtAnders}</div>`;
@@ -8978,6 +9217,256 @@ function gastAanvraagItemHtml(v, t){
   }
   h += `</div>`;
   return h;
+}
+/* 09-12-2026 b: de menukaart op de pagina Eten (Friet & snacks als uitklapkaart, Paella en Dineren, alles op aanvraag) zoals in de schetsen
+   van 09-12-2026. De gerechten komen uit gast_ontbijt (veld menukaart: aan/uit, instellingen en de producten van de groepen Friet, Snacks en
+   Paella); de aanvraag gaat naar gast_menu_aanvraag, dat zelf de prijzen opzoekt en alles nog eens nakijkt. Zonder het veld (database van
+   vóór dit script) blijft het diner zoals het was (tekst en WhatsApp-knop). Groepen (hele finca) zien het niet; na afrekenen geen nieuwe
+   aanvragen. Friet: vandaag of morgen (Bart 09-12: "alles op aanvraag ... dan stemmen we samen een tijd af": geen grens meer zoals 17:00);
+   alleen campers, tenzij menu_friet_voor "iedereen". */
+const MENU_GROEPEN = ["Friet", "Snacks", "Paella"];
+const mkData = () => (gastData && !gastData.fout && gastData.menukaart && typeof gastData.menukaart === "object") ? gastData.menukaart : null;
+const mkProducten = g => ((mkData() || {}).producten || []).filter(p => p && p.id && (Number(p.prijs) > 0 || (p.groep === "Sauzen" && Number(p.prijs) >= 0)) && (!g || [].concat(g).includes(p.groep)));
+const mkCamper = () => !!(gastData && isCamperPlek(gastData.kamer || ""));
+/* de klok van de finca (Madrid), niet die van de telefoon van de gast */
+const mkNu = () => { const d = new Date(), f = o => new Intl.DateTimeFormat("en-CA", Object.assign({ timeZone:"Europe/Madrid" }, o)).format(d);
+  return { dag: f({ year:"numeric", month:"2-digit", day:"2-digit" }), tijd: f({ hour:"2-digit", minute:"2-digit", hourCycle:"h23" }) }; };
+const mkPlus = (d, n) => { const x = parse(d); x.setDate(x.getDate() + n); return iso(x); };
+const MK_TIJD = /^([01]\d|2[0-3]):[0-5]\d$/;
+/* alleen avonden waarop de gast er is: vanaf de aankomstdag, vóór de vertrekdag (zelfde regel als gast_menu_aanvraag) */
+const mkBinnen = d => d >= String(gastData.van || "") && d < gastData.tot;
+const mkFrietVanavond = () => mkBinnen(mkNu().dag);
+const mkFrietMorgen = () => mkBinnen(mkPlus(mkNu().dag, 1));
+const mkOpen_ = () => !!mkData() && !gastIsGroep() && !gastData.betaald && mkNu().dag < gastData.tot;
+const mkFrietHier = () => { const m = mkData(); return mkOpen_() && m.friet !== "uit" && (mkCamper() || m.friet_voor === "iedereen")
+  && mkProducten(["Friet", "Snacks"]).length > 0 && (mkFrietVanavond() || mkFrietMorgen()); };
+const mkPaellaHier = () => mkOpen_() && mkData().paella !== "uit" && mkProducten("Paella").length > 0 && mkDatums().length > 0;
+const mkDinerHier = () => mkOpen_() && gastDinerAan() && mkDatums().length > 0;
+const mkHier = () => mkFrietHier() || mkPaellaHier() || mkDinerHier();
+const MK_SOORTEN = ["friet", "paella", "diner"];
+const mkVega = () => mkProducten("Paella").find(p => /vegetari/i.test(p.naam)) || null;
+/* paella: vanaf menu_paella_vanaf personen (0 = nooit) de groepsprijs, als die lager is (zelfde regel als gast_menu_aanvraag) */
+const mkPaellaVanaf = () => { const t = String((mkData() || {}).paella_vanaf || ""); return /^\d{1,3}$/.test(t) ? +t : 10; };
+const mkPaellaGroep = () => { const t = String((mkData() || {}).paella_groepsprijs || ""); return /^\d{1,3}(\.\d{1,2})?$/.test(t) && +t > 0 ? +t : null; };
+const mkPaellaPrijs = (p, pers) => { const g = mkPaellaGroep(), v = mkPaellaVanaf(); return v > 0 && pers >= v && g != null && g < Number(p.prijs) ? g : Number(p.prijs); };
+/* naam van een gerecht in de taal van de gast (zoals productNaam: naam_en/naam_de, naam_vertaald; anders Engels of Nederlands) */
+function mkNaam(p){
+  if(!p) return "";
+  if(gastTaal === "nl") return p.naam;
+  if(p["naam_" + gastTaal]) return p["naam_" + gastTaal];
+  let v = null; try { const j = JSON.parse(p.naam_vertaald || "{}"); v = j && typeof j === "object" && !Array.isArray(j) ? j[gastTaal] : null; } catch(e){}
+  if(typeof v === "string" && v.trim()) return v.trim();
+  return p.naam_en || p.naam;
+}
+/* eigen teksten van de menukaart (Meer > Gasten > Teksten van de menukaart; instelling menu_teksten, via gast_ontbijt), anders de vaste */
+const mkTekstenRuw = () => { const pi = TESTVERSIE ? (radProefLees().__inst || {}) : {}; return pi.menu_teksten != null ? pi.menu_teksten : (mkData() || {}).teksten; };
+const mkTekst = k => radEigenTekst(radTekstenLees(mkTekstenRuw()), gastTaal, k) || menuT()[k];
+const mkRegelNaam = naam => { const p = ((mkData() || {}).producten || []).find(x => x && x.naam === naam); return p ? mkNaam(p) : naam; };
+const MK_LOCALE = { en:"en-GB", no:"nb" };
+const mkDag = d => { try { return parse(d).toLocaleDateString(MK_LOCALE[gastTaal] || gastTaal, { weekday:"short", day:"numeric", month:"short" }); } catch(e){ return d; } };
+const mkUiStd = p => p.groep === "Friet" && /speciaal|oorlog/i.test(p.naam);
+/* 09-12-2026 c (Bart: "ui alleen bij speciaal en oorlog", "per snack kiezen of je saus wil of niet ... iedereen wil een andere saus"):
+   per stuk een keuze. Ui alleen bij friet waar ui te kiezen is, saus (groep Sauzen) alleen bij snacks; instelling menu_keuzes (via gast_ontbijt,
+   zelfde regel als gast_menu_aanvraag): ui = lijst van gerechten (geen lijst = speciaal en oorlog), geen_saus = snacks zonder saus. */
+const mkKeuzes = () => { const k = (mkData() || {}).keuzes; return k && typeof k === "object" && !Array.isArray(k) ? k : {}; };
+const mkUiMag = p => !!p && p.groep === "Friet" && (Array.isArray(mkKeuzes().ui) ? mkKeuzes().ui.includes(p.id) : mkUiStd(p));
+const mkSauzen = () => mkProducten("Sauzen");
+const mkSausMag = p => !!p && p.groep === "Snacks" && mkSauzen().length > 0 && !(Array.isArray(mkKeuzes().geen_saus) && mkKeuzes().geen_saus.includes(p.id));
+const mkSausPrijs = id => { const x = mkSauzen().find(s => s.id === id); return x ? Number(x.prijs) || 0 : 0; };
+/* de keuze per stuk: een lijst zo lang als het aantal (nieuw stuk = de standaard, minder = de laatste eraf) */
+const mkLijst = (o, id, n, std) => { const a = Array.isArray(o[id]) ? o[id].slice(0, n) : []; while(a.length < n) a.push(std); o[id] = a; return a; };
+
+let mkOpen = false, mkKeus = {}, mkUi = {}, mkSaus = {}, mkSheet = null, mkForm = {}, mkFout = "", mkBezig = false, mkScroll = 0;
+const mkGekozen = () => mkProducten(["Friet", "Snacks"]).filter(p => (mkKeus[p.id] || 0) > 0);
+/* de regels van de aanvraag: per gerecht samengevoegd per keuze (2 met ui, 1 zonder; 2 met mayonaise, 1 zonder saus) */
+function mkRegels(){
+  const uit = [];
+  mkGekozen().forEach(p => { const n = mkKeus[p.id];
+    if(mkUiMag(p)){ const met = mkLijst(mkUi, p.id, n, mkUiStd(p)).filter(Boolean).length;
+      if(met) uit.push({ p, aantal: met, ui: true }); if(n - met) uit.push({ p, aantal: n - met, ui: false }); }
+    else if(mkSausMag(p)){ const a = mkLijst(mkSaus, p.id, n, "").map(x => mkSauzen().some(s => s.id === x) ? x : "");
+      mkSauzen().concat([{ id:"" }]).forEach(s => { const k = a.filter(x => x === s.id).length; if(k) uit.push({ p, aantal: k, saus: s.id || null }); }); }
+    else uit.push({ p, aantal: n }); });
+  return uit;
+}
+const mkRegelBedrag = r => r.aantal * (Number(r.p.prijs) + (r.saus ? mkSausPrijs(r.saus) : 0));
+const mkFrietTotaal = () => mkRegels().reduce((s, r) => s + mkRegelBedrag(r), 0);
+const mkStuks = () => mkGekozen().reduce((s, p) => s + mkKeus[p.id], 0);
+const mkDatums = () => { const l = [], nu = mkNu().dag, van = String(gastData.van || "") > nu ? String(gastData.van) : nu, tot = gastData.tot;
+  for(let d = van, i = 0; d < tot && i < 61; d = mkPlus(d, 1), i++) l.push(d); return l; };
+const mkStap = (attr, n, min, max) => `<div class="mkstap"><button type="button" ${attr}="-1" aria-label="−"${n <= min || mkBezig ? " disabled" : ""}>−</button><i>${n}</i><button type="button" ${attr}="1" aria-label="+"${n >= max || mkBezig ? " disabled" : ""}>+</button></div>`;
+
+function mkKaartHtml(t){
+  const m = menuT(), dt = dinerT();
+  const aanv = s => (gastData.aanvragen || []).filter(v => v.soort === s).slice().reverse().map(v => gastAanvraagItemHtml(v, t)).join("");
+  const fa = aanv("friet"), pa = aanv("paella"), da = aanv("diner");
+  const friet = mkFrietHier(), paella = mkPaellaHier(), diner = mkDinerHier();
+  if(!friet && !paella && !diner && !fa && !pa && !da) return "";
+  let h = `<div class="mkop" data-etenkaart="menu"><b>${vrij(mkTekst("kop"))}</b><small>${vrij(mkTekst("sub"))}</small></div>`;
+  if(friet || fa){
+    const alle = mkProducten(["Friet", "Snacks"]), min = alle.length ? Math.min(...alle.map(p => Number(p.prijs))) : 0, n = mkStuks();
+    h += `<div class="dag mk${mkOpen && friet ? " open" : ""}" data-etenkaart="friet"><h2${friet ? ` class="mkklap" data-mkklap="1" role="button" aria-expanded="${mkOpen ? "true" : "false"}"` : ""}>${gIcoon("bord")} ${vrij(mkTekst("frietKop"))}${friet ? `<svg class="gi mkpijl" aria-hidden="true"><use href="#gi-pijl"/></svg>` : ""}</h2>`;
+    if(friet){
+      h += `<div class="mksub">${mkCamper() ? m.frietSubCamper : m.frietSubKamer} · ${m.vanaf(eur(min))}</div><p>${vrij(mkTekst("frietIntro"))}</p>`;
+      if(mkOpen){
+        [["Friet", m.groepFriet], ["Snacks", m.groepSnacks]].forEach(([g, lab]) => {
+          const lijst = alle.filter(p => p.groep === g); if(!lijst.length) return;
+          h += `<div class="mklab">${lab}</div>` + lijst.map(p => { const k = mkKeus[p.id] || 0, oms = m.oms && m.oms[p.naam];
+            return `<div class="mkr" data-mkprod="${vrij(p.id)}"><div class="t"><b>${vrij(mkNaam(p))}</b>${oms ? `<small>${oms}</small>` : ""}` +
+              `</div><span class="pr">${eur(p.prijs)}</span>` +
+              (k ? mkStap(`data-mkid="${vrij(p.id)}" data-mkn`, k, 0, 20) : `<button type="button" class="mkplus" data-mkid="${vrij(p.id)}" data-mkn="1" aria-label="+ ${vrij(mkNaam(p))}"${mkBezig ? " disabled" : ""}>+</button>`) +
+              (k ? mkStukkenHtml(p, k) : "") + `</div>`; }).join("");
+        });
+      } else {
+        if(n) h += `<span class="mkgekozen">${m.gekozen(n)} · ${eur(mkFrietTotaal())}</span><br>`;
+        h += `<button type="button" class="mkknop" data-mkklap="1">${m.aanvragen}</button>`;
+      }
+    }
+    h += fa + `</div>`;
+  }
+  if(paella || pa){
+    const lijst = mkProducten("Paella"), p0 = lijst.length ? Math.min(...lijst.map(p => Number(p.prijs))) : 0, g = mkPaellaGroep(), v = mkPaellaVanaf();
+    h += `<div class="dag mk" data-etenkaart="paella"><h2>${gIcoon("bord")} ${vrij(mkTekst("paellaKop"))}</h2>`;
+    if(paella){
+      h += `<div class="mksub">${vrij(mkTekst("paellaSub"))}</div><div class="mkchips">${lijst.map(p => `<span class="mkchip">${vrij(mkNaam(p))}</span>`).join("")}</div><p>${vrij(mkTekst("paellaInfo"))}</p>` +
+        `<div class="mkprijs">${eur(p0)} ${m.pp}${v > 0 && g != null && g < p0 ? ` <small>· ${m.groepsprijs(v, eur(g))}</small>` : ""}</div>` +
+        `<button type="button" class="mkknop" data-mksheet="paella">${m.aanvragen}</button>`;
+    }
+    h += pa + `</div>`;
+  }
+  if(diner || da){
+    h += `<div class="dag mk" data-etenkaart="diner" data-soort="diner"><h2>${gIcoon("bord")} ${vrij(dinerTekst("naam"))}</h2>`;
+    if(diner) h += `<div class="mksub">${vrij(mkTekst("dinerSub"))}</div><p>${vrij(dinerTekst("info"))}</p><div class="mkprijs">${eur(gastPrijs("diner"))} ${m.pp}</div>` +
+      `<button type="button" class="mkknop" data-mksheet="diner">${m.aanvragen}</button>`;
+    h += da + `</div>`;
+  }
+  /* zwevende knop met het aantal en het bedrag zodra er friet gekozen is */
+  if(friet && mkStuks() && !mkSheet) h += `<div class="mkruimte"></div><button type="button" class="mkbalk" data-mksheet="friet"><span>${m.balk(mkStuks())}</span><span>${eur(mkFrietTotaal())}</span></button>`;
+  if(mkSheet) h += mkSheetHtml(t);
+  return h;
+}
+/* 09-12-2026 c: onder een gekozen gerecht per stuk de keuze (ui aan/uit, of een saus); bij 1 stuk zonder nummer */
+function mkStukkenHtml(p, k){
+  const m = menuT(), uit = mkBezig ? " disabled" : "", nr = j => k > 1 ? `<span class="mknr">${j + 1}</span>` : "", id = vrij(p.id);
+  if(mkUiMag(p)) return `<div class="mkstukken">` + mkLijst(mkUi, p.id, k, mkUiStd(p)).map((aan, j) =>
+    `<div class="mkstuk">${nr(j)}<button type="button" class="mkui${aan ? " aan" : ""}" data-mkui="${id}" data-mkj="${j}" aria-pressed="${aan ? "true" : "false"}" aria-label="${vrij(mkNaam(p))}${k > 1 ? " " + (j + 1) : ""}: ${vrij(m.metUi)}"${uit}>${aan ? "✓ " : ""}${m.metUi}</button></div>`).join("") + `</div>`;
+  if(mkSausMag(p)) return `<div class="mkstukken">` + mkLijst(mkSaus, p.id, k, "").map((s, j) =>
+    `<div class="mkstuk">${nr(j)}<select class="mkveld mksaus" data-mksaus="${id}" data-mkj="${j}" data-mksel="${id}-${j}" aria-label="${vrij(m.saus)}: ${vrij(mkNaam(p))}${k > 1 ? " " + (j + 1) : ""}"${uit}>` +
+    `<option value="">${vrij(m.geenSaus)}</option>` + mkSauzen().map(x => `<option value="${vrij(x.id)}"${x.id === s ? " selected" : ""}>${vrij(mkNaam(x))}${Number(x.prijs) > 0 ? " + " + eur(x.prijs) : ""}</option>`).join("") +
+    `</select></div>`).join("") + `</div>`;
+  return "";
+}
+const mkRegelTekst = r => { const m = menuT(); return r.ui === true ? m.metUiKort : r.ui === false ? m.zonderUiKort : r.saus ? mkNaam(mkSauzen().find(s => s.id === r.saus)) : mkSausMag(r.p) ? m.geenSausKort : ""; };
+function mkSheetHtml(t){
+  const m = menuT(), f = mkForm, uit = mkBezig ? " disabled" : "", fout = `<div class="mkfout" role="alert">${mkFout ? vrij(mkFout) : ""}</div>`;
+  const slot = `${fout}<button type="button" class="mkverstuur" data-mkstuur="1"${uit}>${m.versturen}</button><button type="button" class="mkannuleer" data-mksluit="1"${uit}>${t.annuleren}</button><div class="mkklein">${m.naVersturen}</div>`;
+  const wens = (ph) => `<textarea class="mkveld" data-mkwens="1" rows="2" maxlength="500"${ph ? ` placeholder="${vrij(ph)}"` : ""}${uit}>${vrij(f.wens || "")}</textarea>`;
+  const dagTijd = () => `<div class="mkvlab">${m.dagTijd}</div><div class="mkrij"><select class="mkveld" data-mkdatum="1" aria-label="${vrij(m.dagTijd)}"${uit}>${mkDatums().map(d => `<option value="${d}"${d === f.datum ? " selected" : ""}>${vrij(mkDag(d))}</option>`).join("")}</select>` +
+    `<input type="time" class="mkveld" data-mktijd="1" step="900" value="${vrij(f.tijd || "")}" aria-label="${vrij(m.tijd)}"${uit}></div><div class="mkklein">${vrij(mkTekst("afstemmen"))}</div>`;
+  let h = `<div class="mkwaas" data-mksluit="1"></div><div class="mksheet" role="dialog" aria-modal="true"><div class="mkgreep"></div>`;
+  if(mkSheet === "friet"){
+    const vanavond = mkFrietVanavond(), morgen = mkFrietMorgen();
+    h += `<h3>${m.jullieAanvraag}</h3>` + mkRegels().map(r => { const x = mkRegelTekst(r); return `<div class="mksr"><span>${r.aantal}× ${vrij(mkNaam(r.p))}${x ? ` <small>· ${vrij(x)}</small>` : ""}</span><span>${eur(mkRegelBedrag(r))}</span></div>`; }).join("") +
+      `<div class="mksom"><span>${m.totaal}</span><span>${eur(mkFrietTotaal())}</span></div>` +
+      `<div class="mkvlab">${m.waar}</div><div class="mkchips"><button type="button" class="mkchip${f.waar === "plek" ? " aan" : ""}" data-mkwaar="plek"${uit}>${mkCamper() ? m.bijCamper : m.bijKamer}</button><button type="button" class="mkchip${f.waar === "bar" ? " aan" : ""}" data-mkwaar="bar"${uit}>${m.inBar}</button></div>` +
+      `<div class="mkvlab">${m.wanneer}</div><div class="mkrij">` +
+      `<button type="button" class="mkchip${f.dag === "vanavond" ? " aan" : ""}" data-mkdag="vanavond"${vanavond && !mkBezig ? "" : " disabled"}>${m.vanavond}</button>` +
+      (morgen ? `<button type="button" class="mkchip${f.dag === "morgen" ? " aan" : ""}" data-mkdag="morgen"${uit}>${m.morgen}</button>` : "") +
+      `<input type="time" class="mkveld" data-mktijd="1" step="900" value="${vrij(f.tijd || "")}" aria-label="${vrij(m.tijd)}"${uit}></div>` +
+      `<div class="mkklein">${vrij(mkTekst("afstemmen"))}</div>` +
+      `<div class="mkvlab">${m.opmerking}</div>${wens("")}`;
+  } else if(mkSheet === "paella"){
+    const lijst = mkProducten("Paella"), vega = mkVega(), keus = lijst.find(p => p.id === f.soort), toonVega = !!vega && !!keus && keus.id !== vega.id;
+    const nv = toonVega ? Math.min(f.vega || 0, f.pers) : 0, hoofd = f.pers - nv;
+    const tot = keus ? hoofd * mkPaellaPrijs(keus, f.pers) + (nv ? nv * mkPaellaPrijs(vega, f.pers) : 0) : null;
+    h += `<h3>${m.paellaAanvragen}</h3>${dagTijd()}<div class="mkrij2"><span>${m.personen}</span>${mkStap("data-mkpers", f.pers, 1, 60)}</div>` +
+      `<div class="mkvlab">${m.welke}</div><div class="mkchips">${lijst.map(p => `<button type="button" class="mkchip${p.id === f.soort ? " aan" : ""}" data-mksoort="${vrij(p.id)}"${uit}>${vrij(mkNaam(p))}</button>`).join("")}</div>` +
+      (toonVega ? `<div class="mkrij2"><span>${m.waarvanVega}</span>${mkStap("data-mkvega", nv, 0, f.pers)}</div>` : "") +
+      `<div class="mkvlab">${m.wensen}</div>${wens("")}` +
+      (tot != null ? `<div class="mksom" style="margin-top:12px"><span>${f.pers} × ${eur(mkPaellaPrijs(keus, f.pers))}</span><span>${eur(tot)}</span></div>` : "");
+  } else {
+    /* Bart 09-12: "Haal die kinderprijs maar weg. Als mensen daar een vraag over hebben, dan mogen ze daar bij de opmerking zetten" */
+    const p = gastPrijs("diner");
+    h += `<h3>${m.dinerAanvragen}</h3>${dagTijd()}<div class="mkrij2"><span>${m.personen}</span>${mkStap("data-mkvolw", f.volw, 1, 20)}</div>` +
+      `<div class="mkvlab">${m.wensen}</div>${wens("")}` +
+      `<div class="mksom" style="margin-top:12px"><span>${f.volw} × ${eur(p)}</span><span>${eur(f.volw * p)}</span></div>`;
+  }
+  return h + slot + `</div>`;
+}
+function mkSheetOpen(soort){
+  const pers = Math.max(1, Math.min(20, Number(gastData.verblijf && gastData.verblijf.personen) || 2)), datums = mkDatums();
+  if(soort === "friet") mkForm = { waar: mkForm.waar || "plek", dag: mkFrietVanavond() ? "vanavond" : "morgen", tijd: "18:30", wens: mkSheet === "friet" ? mkForm.wens : "" };
+  else mkForm = { datum: datums[0] || "", tijd: "19:00", wens: "", pers, soort: null, vega: 0, volw: pers, kind: 0 };
+  mkSheet = soort; mkFout = ""; mkScroll = 0;
+}
+function mkKoppel(bak){
+  const teken = () => tekenGast();
+  /* review: elke tik tekent de pagina opnieuw; het venster houdt zijn plek (ook na het verversen elke minuut) */
+  const sh = bak.querySelector(".mksheet"); if(sh){ sh.scrollTop = mkScroll; sh.onscroll = () => { mkScroll = sh.scrollTop; }; }
+  bak.querySelectorAll("[data-mkklap]").forEach(kn => kn.onclick = () => { if(mkBezig) return; mkOpen = !mkOpen; teken(); });
+  bak.querySelectorAll("[data-mkn]").forEach(kn => kn.onclick = () => { if(mkBezig) return; const id = kn.dataset.mkid, p = mkProducten(["Friet", "Snacks"]).find(x => x.id === id); if(!p) return;
+    const n = Math.max(0, Math.min(20, (mkKeus[id] || 0) + Number(kn.dataset.mkn))); mkKeus[id] = n;
+    if(mkUiMag(p)) mkLijst(mkUi, id, n, mkUiStd(p)); if(mkSausMag(p)) mkLijst(mkSaus, id, n, ""); teken(); });
+  bak.querySelectorAll("[data-mkui]").forEach(kn => kn.onclick = () => { if(mkBezig) return; const id = kn.dataset.mkui, j = Number(kn.dataset.mkj) || 0;
+    if(Array.isArray(mkUi[id]) && j < mkUi[id].length) mkUi[id][j] = !mkUi[id][j]; teken(); });
+  bak.querySelectorAll("[data-mksaus]").forEach(i => { i.onchange = () => { if(mkBezig) return; const id = i.dataset.mksaus, j = Number(i.dataset.mkj) || 0, sel = i.dataset.mksel;
+      if(Array.isArray(mkSaus[id]) && j < mkSaus[id].length) mkSaus[id][j] = i.value; teken();
+      /* review c: na het opnieuw tekenen dezelfde keuzelijst weer de focus (pijltjes vorige/volgende op de iPhone blijven werken) */
+      const nw = document.querySelector(`#gastInhoud [data-mksel="${CSS.escape(sel)}"]`); if(nw) nw.focus({ preventScroll:true }); };
+    i.onblur = () => { if(gastVersWacht){ gastVersWacht = false; setTimeout(() => { const a = document.activeElement; if(!(a && a.matches && a.matches("#gastInhoud select[data-mksaus]"))) tekenGastVers(); }, 0); } }; });
+  bak.querySelectorAll("[data-mksheet]").forEach(kn => kn.onclick = () => { if(mkBezig) return; mkSheetOpen(kn.dataset.mksheet); teken(); });
+  bak.querySelectorAll("[data-mksluit]").forEach(kn => kn.onclick = () => { if(mkBezig) return; mkSheet = null; mkFout = ""; teken(); });
+  bak.querySelectorAll("[data-mkwaar]").forEach(kn => kn.onclick = () => { mkForm.waar = kn.dataset.mkwaar; mkFout = ""; teken(); });
+  bak.querySelectorAll("[data-mkdag]").forEach(kn => kn.onclick = () => { mkForm.dag = kn.dataset.mkdag; mkFout = ""; teken(); });
+  bak.querySelectorAll("[data-mksoort]").forEach(kn => kn.onclick = () => { mkForm.soort = kn.dataset.mksoort; mkFout = ""; teken(); });
+  const stap = (attr, k, min, max) => bak.querySelectorAll(`[${attr}]`).forEach(kn => kn.onclick = () => { if(mkBezig) return;
+    const hoog = typeof max === "function" ? max() : max; mkForm[k] = Math.max(min, Math.min(hoog, (Number(mkForm[k]) || 0) + Number(kn.getAttribute(attr))));
+    if(k === "pers") mkForm.vega = Math.min(mkForm.vega || 0, mkForm.pers); teken(); });
+  stap("data-mkpers", "pers", 1, 60); stap("data-mkvega", "vega", 0, () => mkForm.pers); stap("data-mkvolw", "volw", 1, 20);
+  bak.querySelectorAll("[data-mktijd]").forEach(i => i.oninput = () => { mkForm.tijd = i.value; });
+  bak.querySelectorAll("[data-mkdatum]").forEach(i => i.onchange = () => { mkForm.datum = i.value; });
+  bak.querySelectorAll("[data-mkwens]").forEach(i => i.oninput = () => { mkForm.wens = i.value; });
+  bak.querySelectorAll("[data-mkstuur]").forEach(kn => kn.onclick = () => mkStuur());
+}
+async function mkStuur(){
+  if(mkBezig || !mkSheet) return;
+  const m = menuT(), f = mkForm, nu = mkNu(), soort = mkSheet, zet = x => { mkFout = x; tekenGast(); };
+  let regels = null, datum = null, volw = null, kind = null, waar = null;
+  const tijdOk = d => MK_TIJD.test(f.tijd || "") && !(d === nu.dag && f.tijd <= nu.tijd);
+  if(soort === "friet"){
+    const lijst = mkGekozen(); if(!lijst.length){ mkSheet = null; tekenGast(); return; }
+    if(f.waar !== "plek" && f.waar !== "bar") return zet(m.kiesWaar);
+    if(f.dag !== "morgen" && !mkFrietVanavond()) return zet(m.kiesDag);
+    datum = f.dag === "morgen" ? mkPlus(nu.dag, 1) : nu.dag;
+    if(!tijdOk(datum)) return zet(m.kiesTijd);
+    regels = mkRegels().map(r => Object.assign({ id:r.p.id, aantal:r.aantal }, r.ui != null ? { ui:r.ui } : {}, r.saus ? { saus:r.saus } : {})); waar = f.waar;
+  } else {
+    datum = f.datum; if(!datum) return zet(m.kiesDag);
+    if(!tijdOk(datum)) return zet(m.kiesTijd);
+    if(soort === "paella"){
+      const keus = mkProducten("Paella").find(p => p.id === f.soort); if(!keus) return zet(m.kiesSoort);
+      const vega = mkVega(), nv = vega && vega.id !== keus.id ? Math.min(f.vega || 0, f.pers) : 0;
+      regels = [{ id:keus.id, aantal:f.pers - nv }].concat(nv ? [{ id:vega.id, aantal:nv }] : []).filter(r => r.aantal > 0);
+    } else { volw = f.volw; kind = 0; }
+  }
+  mkBezig = true; mkFout = ""; tekenGast();
+  try {
+    /* review: na 30 seconden zonder antwoord de foutmelding (en weer Annuleren), zoals bij de foto van de camper */
+    const { data, error } = await Promise.race([db.rpc("gast_menu_aanvraag", { p_code: gastCode, p_soort: soort, p_regels: regels, p_datum: datum, p_tijd: f.tijd,
+      p_waar: waar, p_wens: (f.wens || "").trim(), p_taal: gastTaal, p_volw: volw, p_kind: kind }),
+      new Promise(r => setTimeout(() => r({ data:null, error:{ message:"geen antwoord" } }), 30000))]);
+    if(error || !data || data.fout){
+      const c = data && data.fout;
+      mkFout = c === "product" ? m.foutProduct : c === "datum" ? m.foutDatum : c === "soort" || c === "betaald" || c === "verlopen" || c === "gesloten" ? m.foutSoort : (GT[gastTaal] || GT.nl).fout;
+      /* de kaart kan intussen veranderd zijn (gerecht uitgezet, onderdeel uit): opnieuw ophalen */
+      if(["product", "soort", "datum", "betaald"].includes(c)){ try { gastData = await gastHaal(); } catch(e){} if(!(mkSheet === "friet" ? mkFrietHier() : mkSheet === "paella" ? mkPaellaHier() : mkDinerHier())) mkSheet = null; }
+      return; }
+    if(soort === "friet"){ mkKeus = {}; mkUi = {}; mkSaus = {}; mkOpen = false; }
+    mkSheet = null; mkForm = {};
+    gastToast(m.naVersturen);
+    try { gastData = await gastHaal(); } catch(e){}
+  } catch(e){ mkFout = (GT[gastTaal] || GT.nl).fout; }
+  finally { mkBezig = false; tekenGast(); }
 }
 /* 11-11-2026 b (review, akkoord Bart): één tik is één aanvraag, ook bij een trage verbinding; de knop staat uit tot het antwoord er is */
 let gastAanvraagBezig = false;
@@ -12180,7 +12669,7 @@ function tekenNu(){
     const kopTekst = !winkelOpen() ? "dicht" : vd.length ? `vandaag: ${vdKlaar} van ${vd.length} afgehaald` : (morgenSom ? "morgen: " + morgenSom : "morgen: nog niets besteld");
     el.innerHTML = `<h2 class="klap" data-brtoggle="1">${NIEUW ? `<span class="kt">${gi2("brood")}Broodjes</span>` : "🥖 Broodjes"}<b>${kopTekst}</b></h2>` +
       (broodjesBlokOpen ? `<p class="info brtijden" style="color:var(--muted);margin:2px 0 6px">${(b => `Ophalen bij de bar ${b.ophalen_van}–${b.ophalen_tot} · bestellen tot ${b.bestellen_tot}${b.zondag === "open" ? "" : " · zondag dicht"}`)(brTijden())}${(d => d.volgt ? (d.open ? ` · vandaag ${d.van === d.tot ? "om " + d.van : d.van + "–" + d.tot}, bestellen tot ${d.bestellen_tot}` : " · vandaag geen broodjes") : "")(brDagApp(iso(new Date())))}</p>` /* 02-11-2026 a (Bart: "kun je er ergens bij zetten dat dit tussen 09:30 en 10:00 is") */ +
-        `<div class="brsoort"><button class="klein" data-brsoorten="1">✎ soorten en prijzen</button></div>` : "");
+        `<div class="brsoort alleenEigenaar"><button class="klein" data-brsoorten="1">✎ soorten en prijzen</button></div>` /* 10-12-2026 a (review): prijzen zijn niet voor personeel */ : "");
     if(broodjesBlokOpen){
       /* vandaag blijft staan tot 13:00, en daarna zolang er nog iemand niet heeft afgehaald */
       const dagenLijst = Object.keys(perDag).filter(d => d !== vandaag || new Date().getHours() < 13 || perDag[d].some(o => !o.afgehaald));
@@ -12199,7 +12688,7 @@ function tekenNu(){
         [...l].sort((a, b) => (a.afgehaald ? 1 : 0) - (b.afgehaald ? 1 : 0)).forEach(o => {
           const r = document.createElement("div"); r.className = "gast" + (o.afgehaald ? " klaar" : "");
           /* alle winkelproducten staan erbij, zodat je ter plekke ook iets kunt toevoegen wat niet besteld was */
-          const namen = [...new Set([...Object.keys(o.regels || {}).filter(n => Number(o.regels[n] && o.regels[n].aantal) > 0), ...producten.filter(p => p.groep === "Winkel" && Number(p.prijs) > 0).map(p => p.naam)])];
+          const namen = [...new Set([...Object.keys(o.regels || {}).filter(n => Number(o.regels[n] && o.regels[n].aantal) > 0), ...producten.filter(p => p.groep === "Winkel" && Number(p.prijs) > 0 && p.actief !== false).map(p => p.naam)])]; /* 10-12-2026 a: een uitgezet broodje alleen als het besteld is */
           /* KaYu efficiëntieronde 2 (27-09-2026 i): per gast één rij met bestelling en bedrag; Afgehaald is de hoofdknop,
              plus en min voor alle winkelproducten en Bericht pas na Aanpassen */
           const besteld = Object.entries(o.regels || {}).filter(([, v]) => Number(v && v.aantal) > 0);
@@ -13117,10 +13606,17 @@ function tekenAankBlok(bak, vandaag){
 }
 let aankOpen = new Set();
 /* ---------- extra's (knippen, massage, tour) en tips via de gastenpagina ---------- */
-const EXTRA_NAMEN = { diner:"Diner", knippen:"Knippen", knippen_kind:"Knippen kind", massage:"Massage", reiki:"Reiki bij Lincy", tour:"Fiets/wandeltour Málaga (Merle)", buggy:"Buggytour", padel:"Padel La Trocha", workstay:"Work & Stay", dj:"DJ" };
+const EXTRA_NAMEN = { diner:"Diner", friet:"Friet & snacks", paella:"Paella", knippen:"Knippen", knippen_kind:"Knippen kind", massage:"Massage", reiki:"Reiki bij Lincy", tour:"Fiets/wandeltour Málaga (Merle)", buggy:"Buggytour", padel:"Padel La Trocha", workstay:"Work & Stay", dj:"DJ" };
 /* 04-12-2026 c: het diner met volwassenen en kinderen ("Diner, 2 volw. + 1 kind") */
-const extraNaam = v => v.soort === "diner" ? `Diner, ${Number(v.aantal) || 1} volw.${Number(v.kind) > 0 ? ` + ${Number(v.kind)} ${Number(v.kind) === 1 ? "kind" : "kinderen"}` : ""}`
-  : `${EXTRA_NAMEN[v.soort] || vrij(v.soort)}${v.aantal > 1 ? ` × ${v.aantal}` : ""}`;
+/* 09-12-2026 b: friet en paella met hun regels ("Friet & snacks: 2× Friet speciaal met ui, 1× Kroket"), en bij de menukaart dag, tijd en waar */
+const MENU_WAAR_NL = { plek:"bij de plek", bar:"in de bar" };
+/* 09-12-2026 c: ui en saus per regel ("met ui", "met mayonaise"); de sausnaam met een kleine letter, behalve een afkorting zoals BBQ */
+const sausKlein = t => { const x = String(t || ""); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x; };
+const menuRegelExtra = r => r && r.ui === true ? " met ui" : r && r.ui === false ? " zonder ui" : r && r.saus ? " met " + vrij(sausKlein(r.saus)) : "";
+const extraWanneer = v => v.datum ? ` · ${DG[parse(v.datum).getDay()].slice(0, 2)} ${kort(v.datum)}${v.tijd ? " " + vrij(v.tijd) : ""}${v.waar ? " " + (v.waar === "plek" ? (isCamperPlek(v.plek || "") ? "bij de camper" : "bij de kamer") : MENU_WAAR_NL[v.waar] || vrij(v.waar)) : ""}` : "";
+const extraNaam = v => (v.soort === "diner" ? `Diner, ${Number(v.aantal) || 1} volw.${Number(v.kind) > 0 ? ` + ${Number(v.kind)} ${Number(v.kind) === 1 ? "kind" : "kinderen"}` : ""}`
+  : Array.isArray(v.regels) ? `${EXTRA_NAMEN[v.soort] || vrij(v.soort)}: ${v.regels.map(r => `${Number(r && r.aantal) || 0}× ${vrij(r && r.naam)}${menuRegelExtra(r)}`).join(", ")}`
+  : `${EXTRA_NAMEN[v.soort] || vrij(v.soort)}${v.aantal > 1 ? ` × ${v.aantal}` : ""}`) + extraWanneer(v);
 const wensTekst = v => `"${vrij(v.wens)}"${v.wens_nl && v.wens_nl.toLowerCase() !== (v.wens || "").toLowerCase() ? ` (${vrij(v.wens_nl)})` : ""}`;
 async function aanvraagVoorstel(id){
   const v = aanvragen.find(x => x.id === id); if(!v) return;
@@ -13135,15 +13631,18 @@ async function aanvraagVoorstel(id){
   Object.assign(v, { status:"voorstel", voorstel, voorstel_vertaald: vertaald, gezien:false, bijgewerkt: nu }); tekenNu();
   const { error } = await db.from("aanvragen").update({ status:"voorstel", voorstel, voorstel_vertaald: vertaald, bijgewerkt: nu }).eq("id", id);
   if(error) alert("Opslaan mislukt: " + error.message);
-  else nuMelding(vertaald || taal === "nl" ? `Voorstel "${voorstel}" staat bij ${v.gast || "de gast"} op de gastenpagina.` : `Voorstel opgeslagen, maar vertalen lukte niet: de gast ziet het Nederlands.`, "gelukt");
+  else nuMelding(vertaald || taal === "nl" ? `Voorstel "${vrij(voorstel)}" staat bij ${vrij(v.gast || "de gast")} op de gastenpagina.` : `Voorstel opgeslagen, maar vertalen lukte niet: de gast ziet het Nederlands.`, "gelukt");
 }
 /* 01-10-2026 b (wens Bart, feedback campergast): al afgesproken of al gedaan? Dan in één keer bevestigen en op de rekening zetten,
    met eerst de vraag hoeveel personen (ingevuld met het aantal uit de aanvraag). Zelfde rekeningregel als wanneer de gast zelf akkoord geeft. */
 const EXTRA_BON = { knippen:"Knippen", knippen_kind:"Knippen kind", massage:"Massage", reiki:"Reiki", diner:"Diner" };
-const gedaanKnop = v => v.prijs && EXTRA_BON[v.soort] ? `<button data-agedaan="${vrij(v.id)}">Gedaan, op de rekening</button>` : "";
+const gedaanKnop = v => v.prijs && (EXTRA_BON[v.soort] || Array.isArray(v.regels)) ? `<button data-agedaan="${vrij(v.id)}">Gedaan, op de rekening</button>` : "";
 const gedaanBezig = new Set();
 async function aanvraagGedaan(id){
-  const v = aanvragen.find(x => x.id === id); if(!v || !v.prijs || !EXTRA_BON[v.soort] || gedaanBezig.has(id)) return;
+  const v = aanvragen.find(x => x.id === id); if(!v || !v.prijs || gedaanBezig.has(id)) return;
+  /* 09-12-2026 b: friet en paella hebben regels met naam, prijs en aantal (uit de database); die gaan zo op de rekening, zonder vragen naar aantallen */
+  if(Array.isArray(v.regels)) return aanvraagGedaanRegels(v);
+  if(!EXTRA_BON[v.soort]) return;
   const diner = v.soort === "diner";
   const t = prompt(diner ? `Diner voor ${v.gast || "de gast"} op de rekening zetten (${eur(Number(v.prijs))} per volwassene). Hoeveel volwassenen?`
     : `${EXTRA_BON[v.soort]} voor ${v.gast || "de gast"} op de rekening zetten (${eur(Number(v.prijs))} per persoon). Hoeveel personen?`, String(v.aantal || 1));
@@ -13189,8 +13688,40 @@ async function aanvraagGedaan(id){
     consumpties.push(...((data && data.length) ? data : rijen));
     Object.assign(v, diner ? { status:"akkoord", aantal:n, kind:nk, prijs_kind: zet.prijs_kind, gezien:true } : { status:"akkoord", aantal:n, gezien:true });
     tekenNu();
-    nuMelding(diner ? `Diner voor ${n} ${n === 1 ? "volwassene" : "volwassenen"}${nk ? ` en ${nk} ${nk === 1 ? "kind" : "kinderen"}` : ""} (${eur(n * Number(v.prijs) + (pk != null ? nk * pk : 0))}) staat op de rekening van ${v.gast || "de gast"}.${nk && pk == null ? " Kinderen nog zelf op de rekening zetten (geen kinderprijs)." : ""}`
-      : `${n}× ${EXTRA_BON[v.soort]} (${eur(n * Number(v.prijs))}) staat op de rekening van ${v.gast || "de gast"}.`, "gelukt");
+    nuMelding(diner ? `Diner voor ${n} ${n === 1 ? "volwassene" : "volwassenen"}${nk ? ` en ${nk} ${nk === 1 ? "kind" : "kinderen"}` : ""} (${eur(n * Number(v.prijs) + (pk != null ? nk * pk : 0))}) staat op de rekening van ${vrij(v.gast || "de gast")}.${nk && pk == null ? " Kinderen nog zelf op de rekening zetten (geen kinderprijs)." : ""}`
+      : `${n}× ${EXTRA_BON[v.soort]} (${eur(n * Number(v.prijs))}) staat op de rekening van ${vrij(v.gast || "de gast")}.`, "gelukt");
+  } finally { gedaanBezig.delete(id); }
+}
+async function aanvraagGedaanRegels(v){
+  const id = v.id, regels = v.regels.filter(r => r && r.naam && Number(r.aantal) > 0 && isFinite(Number(r.prijs)));
+  if(!regels.length){ alert("Deze aanvraag heeft geen regels om op de rekening te zetten."); return; }
+  /* 09-12-2026 c: een saus komt als eigen regel op de rekening (zoals gast_aanvraag_antwoord): "2× Kroket" en "2× Mayonaise" */
+  const sp = r => r.saus && isFinite(Number(r.saus_prijs)) ? Number(r.saus_prijs) : 0;
+  const tot = regels.reduce((s, r) => s + Number(r.aantal) * (Number(r.prijs) + sp(r)), 0);
+  if(!confirm(`Op de rekening van ${v.gast || "de gast"} zetten?\n\n${regels.map(r => `${Number(r.aantal)}× ${r.naam}${r.ui === true ? " met ui" : r.ui === false ? " zonder ui" : r.saus ? " met " + sausKlein(r.saus) : ""} (${eur(Number(r.prijs))}${r.saus && sp(r) > 0 ? " + " + eur(sp(r)) : ""})`).join("\n")}\n\nTotaal ${eur(tot)}`)) return;
+  if(gedaanBezig.has(id)) return;
+  gedaanBezig.add(id);
+  try {
+    /* zoals aanvraagGedaan: eerst dichtzetten (alleen als hij nog open staat), dan de regels; lukt dat niet, dan weer open */
+    const oud = { status: v.status, gezien: !!v.gezien };
+    const { data: bij, error: e1 } = await db.from("aanvragen").update({ status:"akkoord", gezien:true, bijgewerkt: new Date().toISOString() })
+      .eq("id", id).in("status", ["aanvraag", "anders", "voorstel"]).select("id");
+    if(e1){ alert("Opslaan mislukt: " + e1.message); return; }
+    if(!bij || !bij.length){ alert("Deze aanvraag is intussen al bevestigd, misschien door de gast zelf. Er is niets extra op de rekening gezet."); await haal(); return; }
+    const camper = isCamperPlek(v.plek || "");
+    const rij = (naam, prijs, aantal) => ({ boeking_id: camper ? v.nr : null, nr: v.nr, naam, prijs, aantal,
+      soort: camper ? "camper" : "kamer", kamer: camper ? null : v.plek, plek: camper ? v.plek : null, gast: v.gast || null, datum: iso(new Date()), bron: "extra", auto: false });
+    const rijen = regels.map(r => rij(r.naam, Number(r.prijs), Number(r.aantal))).concat(regels.filter(r => r.saus).map(r => rij(String(r.saus), sp(r), Number(r.aantal))));
+    const { data, error } = await db.from("consumpties").insert(rijen).select();
+    if(error){
+      await db.from("aanvragen").update({ status: oud.status, gezien: oud.gezien }).eq("id", id);
+      alert("Op de rekening zetten mislukt: " + error.message + ". De aanvraag staat weer open.");
+      await haal(); return;
+    }
+    consumpties.push(...((data && data.length) ? data : rijen));
+    Object.assign(v, { status:"akkoord", gezien:true });
+    tekenNu();
+    nuMelding(`${vrij(EXTRA_NAMEN[v.soort] || v.soort)} (${eur(tot)}) staat op de rekening van ${vrij(v.gast || "de gast")}.`, "gelukt");
   } finally { gedaanBezig.delete(id); }
 }
 async function aanvraagKanNiet(id){
@@ -13708,10 +14239,22 @@ function tekenMeer(){
   /* 04-12-2026 c */
   meerZet("mpCampObToon", camperObToonAan() ? "Staat aan: staat ontbijt voor campers uit, dan zien campers op hun startpagina Ontbijt, tijdelijk niet beschikbaar, met een WhatsApp-knop naar jullie." : "Staat uit: staat ontbijt voor campers uit, dan zien campers niets over ontbijt.");
   meerZet("meerCampObToon", camperObToonAan() ? "Uitzetten" : "Aanzetten");
-  meerZet("mpDiner", dinerAan() ? "Staat aan: gasten zien Diner in het blok Eten op hun startpagina (groepen niet), zonder prijs, met een knop om jullie een WhatsApp te sturen. De prijzen voor op de rekening (Diner en Diner kind) staan in de productenlijst." : "Staat uit: gasten zien het niet.");
+  meerZet("mpDiner", dinerAan() ? "Staat aan: gasten zien Dineren op de menukaart (pagina Eten; groepen niet), met de prijs per persoon en een knop Aanvragen (dag, tijd, volwassenen en kinderen). Je ziet de aanvraag in Berichten." : "Staat uit: gasten zien het niet.");
   meerZet("meerDiner", dinerAan() ? "Uitzetten" : "Aanzetten");
+  /* 09-12-2026 b */
+  meerZet("mpMenuFriet", menuFrietAan() ? `Staat aan: ${menuFrietIedereen() ? "campers en kamergasten" : "campers"} zien Friet & snacks op de menukaart (pagina Eten) en vragen het aan voor vanavond of morgen, bij hun ${menuFrietIedereen() ? "plek" : "camper"} of in de bar. Je ziet de aanvraag in Berichten.` : "Staat uit: gasten zien geen friet en snacks.");
+  meerZet("meerMenuFriet", menuFrietAan() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpMenuFrietVoor", menuFrietIedereen() ? "Staat aan: ook kamergasten kunnen friet en snacks aanvragen." : "Staat uit: alleen campers (standaard).");
+  meerZet("meerMenuFrietVoor", menuFrietIedereen() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpMenuPaella", menuPaellaAan() ? "Staat aan: gasten zien Paella op de menukaart en vragen het aan voor een dag en tijd, met het aantal personen en de soort. Je ziet de aanvraag in Berichten." : "Staat uit: gasten zien geen paella.");
+  meerZet("meerMenuPaella", menuPaellaAan() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpMenuPaellaGroep", menuPaellaVanaf() > 0 && menuPaellaGroepsprijs() != null ? `Vanaf ${menuPaellaVanaf()} personen ${eur(menuPaellaGroepsprijs())} per persoon${menuPaellaVanaf() === 10 && menuPaellaGroepsprijs() === 17.5 ? " (standaard)" : ""}` : "Geen groepsprijs");
+  { const l = (producten || []).filter(p => isMenuProduct(p) && p.groep !== "Sauzen"), aan = l.filter(p => p.actief !== false).length;
+    const sz = (producten || []).filter(p => p.groep === "Sauzen"), szAan = sz.filter(p => p.actief !== false).length; /* 09-12-2026 c (review) */
+    meerZet("mpMenuGerechten", l.length ? `${aan} van ${l.length} gerechten staan aan (Friet, Snacks, Paella)${sz.length ? `, en ${szAan} van ${sz.length} sauzen` : ""}. Aan- en uitzetten, weghalen, toevoegen en prijzen in Producten en prijzen.` : "Nog geen gerechten (komen met het databasescript). Toevoegen in Producten en prijzen, soort Friet, Snacks of Paella."); }
   /* 04-12-2026 h: teksten en prijzen van het diner */
   meerZet("mpDinerTeksten", tsMeerTekst("diner"));
+  meerZet("mpMenuTeksten", tsMeerTekst("menu")); /* 09-12-2026 b */
   meerZet("mpDinerPrijs", dinerPrijsTekst("Diner"));
   meerZet("mpDinerPrijsKind", dinerPrijsTekst("Diner kind"));
   meerZet("mpObVandaag", obVandaagAan() ? `Staat aan: tot het einde van het ontbijt (gewone tijd ${obStd().tot}) kunnen jullie bij Ontbijt vandaag nog een ontbijt invullen voor wie het vergat.`
@@ -13734,6 +14277,11 @@ function tekenMeer(){
   /* 04-12-2026 b: ook wie eerder vertrekt */
   meerZet("mpAankEerder", aankEerderAan() ? "Staat aan: wie tussen nu en de avond hier is maar eerder vertrekt, staat ook in de lijst om een WhatsApp te sturen, met de vraag of ze langer willen blijven. Op hun eigen pagina zien ze de avond pas als ze langer blijven." : "Staat uit: wie eerder vertrekt, staat niet in de lijst.");
   meerZet("meerAankEerder", aankEerderAan() ? "Uitzetten" : "Aanzetten");
+  /* 09-12-2026 a: Welkom terug */
+  meerZet("mpWelkomTerug", welkomTerugAan() ? "Staat aan: vanaf de vertrekdag staat in het profiel van een camper die heeft ingecheckt de knop Welkom terug. Eén tik en de gast krijgt een link waarin zijn gegevens van vorige keer al klaarstaan: datums kiezen, aanvinken wie er meekomt, tekenen."
+    : "Staat uit: geen knop Welkom terug, en een link die je eerder stuurde vraagt weer alles opnieuw.");
+  meerZet("meerWelkomTerug", welkomTerugAan() ? "Uitzetten" : "Aanzetten");
+  meerZet("mpWelkomTerugDagen", `${welkomTerugDagen()} dagen na het sturen${welkomTerugDagen() === 30 ? " (standaard)" : ""}; daarna vult de gast alles opnieuw in`);
   /* 29-10-2026 a: To do met datum in Let op */
   meerZet("mpTodoLetOp", todoLetOpAan() ? "Staat aan: geef je een taak een datum, dan staat hij vanaf die dag ook bij Let op, tot je hem afvinkt. In Let op staat ook de knop Zelf iets toevoegen." : "Staat uit: To do is alleen een lijst.");
   meerZet("meerTodoLetOp", todoLetOpAan() ? "Uitzetten" : "Aanzetten");
@@ -13816,11 +14364,12 @@ function tekenMeer(){
   const brOpen = brAlle.filter(o => !o.afgehaald).length;
   const brTekst = brOpen ? `${brOpen} ${brOpen === 1 ? "bestelling" : "bestellingen"} nog op te halen` : brAlle.length ? "Niets meer op te halen" : "Nog geen bestellingen";
   meerZet("mpBrBest", brTekst);
-  meerZet("mpWinkel", winkelOpen() ? "Open: campers kunnen broodjes bestellen." : "Dicht: campers kunnen geen broodjes bestellen.");
+  meerZet("mpWinkel", !winkelOpen() ? "Dicht: campers kunnen geen broodjes bestellen." : producten.some(x => x.groep === "Winkel" && Number(x.prijs) > 0 && x.actief !== false) ? "Open: campers kunnen broodjes bestellen." : "Open, maar alle broodjes staan uit: campers kunnen niets bestellen."); /* 10-12-2026 a (review) */
   meerZet("meerBroodjes", winkelOpen() ? "Dichtzetten" : "Openzetten");
   meerZet("mpBrTijden", (b => `Ophalen ${b.ophalen_van}–${b.ophalen_tot} · bestellen tot ${b.bestellen_tot} · zondag ${b.zondag}`)(brTijden())); /* 02-11-2026 a */
-  const soorten = producten.filter(x => x.groep === "Winkel" && Number(x.prijs) > 0).sort((a, b) => (a.volgorde || 0) - (b.volgorde || 0));
-  meerZet("mpBrSoorten", soorten.length ? soorten.map(x => `${x.naam} ${eur(x.prijs)}`).join(" · ") : "Nog geen soorten");
+  const soorten = producten.filter(x => x.groep === "Winkel" && Number(x.prijs) > 0 && x.actief !== false).sort((a, b) => (a.volgorde || 0) - (b.volgorde || 0));
+  const brUit = producten.filter(x => x.groep === "Winkel" && x.actief === false).length; /* 10-12-2026 a */
+  meerZet("mpBrSoorten", (soorten.length ? soorten.map(x => `${x.naam} ${eur(x.prijs)}`).join(" · ") : brUit ? "Alle broodjes staan uit" : "Nog geen soorten") + (brUit && soorten.length ? ` · ${brUit} uit` : ""));
   /* schoonmaken */
   const poets = poetsStatusTekst(vandaag);
   meerZet("mpPoets", "Poets: " + poets);
@@ -14392,14 +14941,21 @@ const leesPrijs = t => { const s = String(t || "").trim().replace(/^€\s*/, "")
 function tekenBroodSoorten(){
   const ingevuld = {}; document.querySelectorAll("#bsoLijst [data-bsoprijs]").forEach(i => { ingevuld[i.dataset.bsoprijs] = i.value; });
   const lijst = bsoProducten();
-  document.getElementById("bsoLijst").innerHTML = lijst.length ? lijst.map(p =>
-    `<div class="bsorij"><span>${vrij(p.naam)}${Number(p.prijs) > 0 ? "" : "<small>Gasten zien hem niet (prijs 0)</small>"}</span>` +
+  /* 10-12-2026 a (Bart: "een broodjeselectie ... die je kan pauzeren als ik ze even niet heb, in plaats van verwijderen"): per broodje
+     Uitzetten/Aanzetten (producten.actief, zoals in Producten en prijzen); campers zien alleen wat aan staat (gast_ontbijt, script
+     database/10-12-2026-a-broodjes-pauze.sql) */
+  document.getElementById("bsoLijst").innerHTML = lijst.length ? lijst.map(p => { const uit = p.actief === false;
+    return `<div class="bsorij${uit ? " uit" : ""}"><span>${vrij(p.naam)}${uit ? "<small>Staat uit: campers zien hem niet</small>" : Number(p.prijs) > 0 ? "" : "<small>Gasten zien hem niet (prijs 0)</small>"}</span>` +
     `<input inputmode="decimal" autocomplete="off" data-bsoprijs="${vrij(p.id)}" aria-label="Prijs ${vrij(p.naam)}" value="${vrij(ingevuld[p.id] != null ? ingevuld[p.id] : prijsTekst(p.prijs))}">` +
-    `<button class="klein" data-bsoweg="${vrij(p.id)}">Weghalen</button></div>`).join("")
+    `<div class="bsoknoppen"><button class="klein" data-bsoaan="${vrij(p.id)}" aria-label="${uit ? "Aanzetten" : "Uitzetten"}: ${vrij(p.naam)}">${uit ? "Aanzetten" : "Uitzetten"}</button>` +
+    `<button class="klein" data-bsoweg="${vrij(p.id)}" aria-label="Weghalen: ${vrij(p.naam)}">Weghalen</button></div></div>`; }).join("")
     : `<p class="leeg">Er staan nu geen broodjes in de lijst. Campers kunnen dan niets bestellen.</p>`;
+  if(lijst.length && lijst.every(p => p.actief === false)) document.getElementById("bsoLijst").insertAdjacentHTML("beforeend", `<p class="leeg">Alle broodjes staan uit. Campers kunnen nu niets bestellen.</p>`);
+  document.querySelectorAll("#bsoLijst [data-bsoaan]").forEach(k => k.onclick = () => broodAanUit(k.dataset.bsoaan));
   document.querySelectorAll("#bsoLijst [data-bsoweg]").forEach(k => k.onclick = () => broodWeg(k.dataset.bsoweg));
 }
 function openBroodSoorten(){
+  if(alsPersoneel()){ alert(NIET_VOOR_PERSONEEL); return; } /* 10-12-2026 a (review): ook niet via Vandaag */
   document.getElementById("bsoLijst").innerHTML = "";
   document.getElementById("bsoNaam").value = ""; document.getElementById("bsoPrijs").value = "";
   document.getElementById("bsoErr").textContent = "";
@@ -14409,14 +14965,32 @@ function openBroodSoorten(){
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function bsoKnoppen(aan){ ["bsoOpslaan", "bsoSluit"].forEach(id => document.getElementById(id).disabled = !aan); document.querySelectorAll("#bsoLijst button").forEach(k => k.disabled = !aan); }
+/* review 20-10 c: open bestellingen (vandaag of later, nog niet afgehaald) met dit broodje noemen */
+function bsoOpenLetOp(p){
+  const vandaagIso = iso(new Date());
+  const open = new Set(broodjes.filter(o => o.datum >= vandaagIso && !o.afgehaald && !DEMO(o.nr) && Number(((o.regels || {})[p.naam] || {}).aantal) > 0).map(o => o.nr)).size;
+  return open ? `\n\nLet op: ${open === 1 ? "1 camper heeft" : open + " campers hebben"} dit broodje nog besteld. Die ${open === 1 ? "bestelling blijft" : "bestellingen blijven"} staan, dus dat moet je nog leveren. Past zo'n gast zijn bestelling zelf aan, dan valt dit broodje eruit.` : "";
+}
+/* 10-12-2026 a: even uitzetten (op) en weer aanzetten; alleen bij open bestellingen eerst een vraag */
+async function broodAanUit(id){
+  const p = producten.find(x => x.id === id && x.groep === "Winkel"), err = document.getElementById("bsoErr");
+  if(!p || bsoBezig) return;
+  const aanzetten = p.actief === false, let_op = aanzetten ? "" : bsoOpenLetOp(p);
+  if(let_op && !confirm(`${p.naam} uitzetten? Campers kunnen hem dan niet meer bestellen tot je hem weer aanzet.` + let_op)) return;
+  bsoBezig = true; bsoKnoppen(false);
+  let fout = "";
+  try {
+    fout = await bewaarRij(db.from("producten").update({ actief: aanzetten }).eq("id", p.id).eq("groep", "Winkel"), (aanzetten ? "Aanzetten" : "Uitzetten") + ` van ${p.naam}`);
+    if(!fout) await haal();
+  } finally { bsoBezig = false; bsoKnoppen(true); }
+  err.textContent = fout;
+  tekenBroodSoorten();
+}
 async function broodWeg(id){
   const p = producten.find(x => x.id === id && x.groep === "Winkel"), err = document.getElementById("bsoErr");
   if(!p || bsoBezig) return;
-  /* review 20-10 c: open bestellingen (vandaag of later, nog niet afgehaald) met dit broodje noemen */
-  const vandaagIso = iso(new Date());
-  const open = new Set(broodjes.filter(o => o.datum >= vandaagIso && !o.afgehaald && !DEMO(o.nr) && Number(((o.regels || {})[p.naam] || {}).aantal) > 0).map(o => o.nr)).size;
-  const let_op = open ? `\n\nLet op: ${open === 1 ? "1 camper heeft" : open + " campers hebben"} dit broodje nog besteld. Die ${open === 1 ? "bestelling blijft" : "bestellingen blijven"} staan, dus dat moet je nog leveren. Past zo'n gast zijn bestelling zelf aan, dan valt dit broodje eruit.` : "";
-  if(!confirm(`${p.naam} weghalen? Campers kunnen hem dan niet meer bestellen. Bestellingen die al gedaan zijn, blijven staan.` + let_op)) return;
+  const let_op = bsoOpenLetOp(p);
+  if(!confirm(`${p.naam} weghalen? Campers kunnen hem dan niet meer bestellen. Bestellingen die al gedaan zijn, blijven staan.\n\nHeb je hem maar even niet? Kies dan liever Uitzetten.` + let_op)) return;
   bsoBezig = true; bsoKnoppen(false);
   const { error } = await db.from("producten").delete().eq("id", p.id).eq("groep", "Winkel");
   bsoBezig = false; bsoKnoppen(true);
@@ -15006,6 +15580,27 @@ async function datumBericht(b){
 /* toestemming per gast (profiel van de camper): alleen waar zelf verlengen ook echt kan */
 const magVerlengenKnop = b => verlengWie() === "per_gast" && !b.gestald && !b.betaald && VAST.includes(b.plek) && b.uit >= iso(new Date());
 /* 04-12-2026 g: na hoeveel uur zonder antwoord het opvolgbericht op Vandaag komt (zonder nieuwe upsert: via bewaarInstelling) */
+/* 09-12-2026 a (review): hoe lang een Welkom terug-link de gegevens van vorige keer toont */
+async function wijzigWelkomTerugDagen(){
+  const t = prompt("Hoeveel dagen na het sturen werkt de link van Welkom terug? (1 tot en met 365)", String(welkomTerugDagen()));
+  if(t === null) return;
+  const n = t.trim(); if(!/^\d{1,3}$/.test(n) || +n < 1 || +n > 365){ alert("Kies een heel getal van 1 tot en met 365."); return; }
+  await bewaarInstelling("welkom_terug_dagen", String(+n));
+}
+/* 09-12-2026 b: de groepsprijs van de paella (vanaf hoeveel personen, prijs per persoon; 0 = geen) */
+async function wijzigMenuPaellaGroep(){
+  const a = prompt("Vanaf hoeveel personen geldt de groepsprijs voor paella? (0 = geen groepsprijs)", String(menuPaellaVanaf()));
+  if(a === null) return;
+  const n = a.trim(); if(!/^\d{1,2}$/.test(n)){ alert("Kies een heel getal van 0 tot en met 99."); return; }
+  if(+n === 0){ await bewaarInstelling("menu_paella_vanaf", "0"); return; }
+  const b = prompt(`Groepsprijs per persoon vanaf ${+n} personen (in euro, bijvoorbeeld 17,50)`, String(menuPaellaGroepsprijs() == null ? "" : menuPaellaGroepsprijs()).replace(".", ","));
+  if(b === null) return;
+  const ruw = b.trim().replace(/^€\s*/, "");
+  if(!/^\d{1,3}([.,]\d{1,2})?$/.test(ruw) || !(parseFloat(ruw.replace(",", ".")) > 0)){ alert("Typ een bedrag, bijvoorbeeld 17,50."); return; }
+  const prijs = (Math.round(parseFloat(ruw.replace(",", ".")) * 100) / 100).toFixed(2);
+  await bewaarInstelling("menu_paella_groepsprijs", prijs);
+  await bewaarInstelling("menu_paella_vanaf", String(+n));
+}
 async function wijzigOpvolgUren(){
   const t = prompt("Na hoeveel uur zonder antwoord wil je het opvolgbericht zien? (1 tot en met 72)", String(opvolgUren()));
   if(t === null) return;
@@ -15357,8 +15952,8 @@ const pkStappenKaart = (nr, stappenHtml) => {
 };
 /* de drie ronde knoppen; wa = nummer voor WhatsApp (leeg: knop Telefoon om het nummer in te vullen) */
 /* 24-10-2026 b (Bart): de vierde ronde knop is Check-out, altijd aanwezig (ook bij eerder vertrek); na het uitchecken "Uitgecheckt" met een vinkje */
-const pkSnel = (wa, telAttr, linkAttr, taalAttr, taalTekst, coAttr, uitgecheckt) =>
-  `<div class="pksnel">` +
+const pkSnel = (wa, telAttr, linkAttr, taalAttr, taalTekst, coAttr, uitgecheckt, voor) =>
+  `<div class="pksnel">` + (voor || "") + /* 09-12-2026 a: Welkom terug vooraan */
     (wa ? `<a class="pksnelknop" href="https://wa.me/${wa}" target="_blank" rel="noopener"><span class="pkrond"><svg class="gi wagroen"><use href="#gi-wa"/></svg></span>WhatsApp</a>`
         : `<button type="button" class="pksnelknop" ${telAttr}><span class="pkrond"><svg class="gi"><use href="#gi-chat"/></svg></span>Telefoon</button>`) +
     `<button type="button" class="pksnelknop" ${linkAttr}><span class="pkrond"><svg class="gi"><use href="#gi-huis"/></svg></span>Gastenpagina</button>` +
@@ -15523,7 +16118,8 @@ function toonDetail(b){
   document.getElementById("dBody").innerHTML =
     herinneringen(b) +
     `<p class="pksub">${vrij(b.plek)} · ${DG[parse(b.in).getDay()].slice(0,2)} ${kort(b.in)} tot ${DG[parse(b.uit).getDay()].slice(0,2)} ${kort(b.uit)} · ${n} ${n === 1 ? "nacht" : "nachten"} · ${b.personen} ${b.personen == 1 ? "persoon" : "personen"}</p>` +
-    pkSnel(waNummer(b.tel), `data-cdtel="1"`, `data-cdlink="1"`, `data-cdtaal="1"`, taalN, `data-cdcheckout="1"`, b.uitgecheckt) +
+    pkSnel(waNummer(b.tel), `data-cdtel="1"`, `data-cdlink="1"`, `data-cdtaal="1"`, taalN, `data-cdcheckout="1"`, b.uitgecheckt,
+      welkomTerugMag(b) ? `<button type="button" class="pksnelknop" data-cdterug="1"><span class="pkrond"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>Welkom terug</button>` : "") +
     (voor?`<div class="buur" data-ga="${voor.id}"><span>Vertrekt op je aankomstdag</span><b>${vrij(voor.naam)} &rsaquo;</b></div>`:"") +
     (na?`<div class="buur" data-ga="${na.id}"><span>Komt op je vertrekdag</span><b>${vrij(na.naam)} &rsaquo;</b></div>`:"") +
     `<p class="zone">Stappen${infoKnop("stappen")}</p>` + pkStappenKaart(b.id, stappen) + `<div id="cdUit"></div>` +
@@ -15588,6 +16184,7 @@ function toonDetail(b){
     toonDetail(b); tekenNu();
   });
   dB.querySelectorAll("[data-cdlink]").forEach(kn => kn.onclick = () => gastenpaginaOpen(b.id, "cdUit"));
+  dB.querySelectorAll("[data-cdterug]").forEach(kn => kn.onclick = () => welkomTerug(b, kn)); /* 09-12-2026 a */
   dB.querySelectorAll("[data-cdcheckout]").forEach(kn => kn.onclick = () => checkOutStart(null, b));
   pkKlapKoppel(dB, b.id);
   dB.querySelectorAll("[data-cdbewerk]").forEach(kn => kn.onclick = () => { document.getElementById("detail").close(); bewerkBoeking(b); });
@@ -17044,17 +17641,42 @@ const isBarProduct = p => BAR_GROEPEN.includes(p.groep) && p.naam !== "Ontbijt";
 /* 24-11-2026 e: Stroom per nacht (campers tikken het zelf aan op hun gastenpagina) kan uit en aan, maar niet weg; de prijs ligt vast
    op STROOM, zodat zelf aangetikte stroom altijd evenveel kost als stroom die jij in het profiel aanzet */
 const isStroomProduct = p => p.naam === "Stroom per nacht";
-const magAanUit = p => isBarProduct(p) || isStroomProduct(p);
+/* 09-12-2026 b (Bart: "ik moet zelf natuurlijk altijd producten kunnen verwijderen en kunnen toevoegen, aan of uitzetten"): de gerechten van de
+   menukaart (groepen Friet, Snacks, Paella) net als de honesty bar: aan/uit, weghalen en toevoegen. Ze staan niet in de honesty bar (gast_ontbijt
+   geeft alleen de bargroepen; isBarProduct kent ze niet). */
+const MENU_PROD_GROEPEN = ["Friet", "Snacks", "Paella", "Sauzen"]; /* 09-12-2026 c: Sauzen (bij snacks te kiezen) */
+/* 09-12-2026 c: per frietgerecht of ui te kiezen is, per snack of er saus bij kan (instelling menu_keuzes; geen rij = ui bij speciaal en
+   oorlog, saus bij alle snacks; zelfde regel als de database) */
+const menuKeuzes = () => { try { const j = JSON.parse(String(instellingen.menu_keuzes || "")); return j && typeof j === "object" && !Array.isArray(j) ? j : {}; } catch(e){ return {}; } };
+const menuUiStd = p => /speciaal|oorlog/i.test(p.naam);
+const menuUiMag = p => Array.isArray(menuKeuzes().ui) ? menuKeuzes().ui.includes(p.id) : menuUiStd(p);
+const menuSausMag = p => !(Array.isArray(menuKeuzes().geen_saus) && menuKeuzes().geen_saus.includes(p.id));
+async function prKeuze(soort, id){
+  const p = producten.find(x => x.id === id); if(!p || prBezig) return;
+  const k = menuKeuzes();
+  if(soort === "ui"){ const l = Array.isArray(k.ui) ? k.ui.slice() : producten.filter(x => x.groep === "Friet" && menuUiStd(x)).map(x => x.id);
+    k.ui = l.includes(id) ? l.filter(x => x !== id) : l.concat([id]); }
+  else { const l = Array.isArray(k.geen_saus) ? k.geen_saus.slice() : []; k.geen_saus = l.includes(id) ? l.filter(x => x !== id) : l.concat([id]); }
+  prBezig = true; prKnoppen(false);
+  try { await bewaarInstelling("menu_keuzes", JSON.stringify(k)); } finally { prBezig = false; prKnoppen(true); }
+  tekenPrijzen();
+}
+const isMenuProduct = p => !!p && MENU_PROD_GROEPEN.includes(p.groep);
+const magAanUit = p => isBarProduct(p) || isStroomProduct(p) || isMenuProduct(p);
 let prBezig = false;
 function tekenPrijzen(){
   const ingevuld = {}; document.querySelectorAll("#prijsLijst [data-pid]").forEach(i => { ingevuld[i.dataset.pid] = i.value; });
   const groepen = [...new Set(producten.map(p => p.groep))];
   document.getElementById("prijsLijst").innerHTML = groepen.map(g => `<p class="groep">${vrij(g)}</p>` + producten.filter(p => p.groep === g).map(p => {
-    const bar = isBarProduct(p), stroom = isStroomProduct(p), uit = p.actief === false;
-    return `<div class="prijsrij${bar || stroom ? " barprod" : ""}${uit ? " uit" : ""}"><span>${vrij(p.naam)}${uit ? "<small>Staat uit: gasten zien het niet</small>" : stroom ? `<small>Campers tikken dit zelf aan. Prijs vast € ${STROOM}, zoals stroom in het profiel.</small>` : ""}</span>` +
+    const bar = isBarProduct(p) || isMenuProduct(p), stroom = isStroomProduct(p), uit = p.actief === false;
+    return `<div class="prijsrij${bar || stroom ? " barprod" : ""}${uit ? " uit" : ""}"><span>${vrij(p.naam)}${uit ? `<small>Staat uit: gasten zien het niet${p.groep === "Winkel" ? " (aanzetten bij Broodjes, Soorten en prijzen)" : ""}</small>` : stroom ? `<small>Campers tikken dit zelf aan. Prijs vast € ${STROOM}, zoals stroom in het profiel.</small>` : ""}</span>` +
       `<input type="number" step="0.05" min="0" value="${vrij(stroom ? Number(p.prijs).toFixed(2) : ingevuld[p.id] != null ? ingevuld[p.id] : Number(p.prijs).toFixed(2))}" data-pid="${vrij(p.id)}" data-org="${vrij(Number(p.prijs).toFixed(2))}" aria-label="Prijs ${vrij(p.naam)}"${stroom ? ` readonly` : ""}>` +
-      (bar || stroom ? `<div class="prknoppen"><button type="button" data-praan="${vrij(p.id)}">${uit ? "Aanzetten" : "Uitzetten"}</button>${bar ? `<button type="button" data-prweg="${vrij(p.id)}">Weghalen</button>` : ""}</div>` : "") + `</div>`;
+      (bar || stroom ? `<div class="prknoppen"><button type="button" data-praan="${vrij(p.id)}">${uit ? "Aanzetten" : "Uitzetten"}</button>${bar ? `<button type="button" data-prweg="${vrij(p.id)}">Weghalen</button>` : ""}` +
+        (p.groep === "Friet" ? `<button type="button" data-prui="${vrij(p.id)}" aria-pressed="${menuUiMag(p)}">${menuUiMag(p) ? "✓ Ui te kiezen" : "Ui te kiezen: uit"}</button>` : "") +
+        (p.groep === "Snacks" ? `<button type="button" data-prsaus="${vrij(p.id)}" aria-pressed="${menuSausMag(p)}">${menuSausMag(p) ? "✓ Saus te kiezen" : "Saus te kiezen: uit"}</button>` : "") + `</div>` : "") + `</div>`;
   }).join("")).join("");
+  document.querySelectorAll("#prijsLijst [data-prui]").forEach(k => k.onclick = () => prKeuze("ui", k.dataset.prui));
+  document.querySelectorAll("#prijsLijst [data-prsaus]").forEach(k => k.onclick = () => prKeuze("saus", k.dataset.prsaus));
   document.querySelectorAll("#prijsLijst [data-praan]").forEach(k => k.onclick = () => prAanUit(k.dataset.praan));
   document.querySelectorAll("#prijsLijst [data-prweg]").forEach(k => k.onclick = () => prWeg(k.dataset.prweg));
 }
@@ -17100,7 +17722,7 @@ async function prAanUit(id){
   await haal(); tekenPrijzen(); tekenBar();
 }
 async function prWeg(id){
-  const p = producten.find(x => x.id === id && isBarProduct(x)), err = document.getElementById("prErr");
+  const p = producten.find(x => x.id === id && (isBarProduct(x) || isMenuProduct(x))), err = document.getElementById("prErr");
   if(!p || prBezig) return;
   if(!confirm(`${p.naam} weghalen? Gasten zien het dan niet meer en kunnen het niet meer aantikken. Wat gasten al hadden, blijft op hun rekening staan.\n\nIs het maar even op? Kies dan liever Uitzetten.`)) return;
   prBezig = true; prKnoppen(false);
@@ -17115,7 +17737,8 @@ document.getElementById("naarPrijzen").onclick = () => {
   document.getElementById("prijsLijst").innerHTML = "";
   const sel = document.getElementById("prNieuwGroep");
   const soorten = [...new Set(producten.filter(isBarProduct).map(p => p.groep))];
-  sel.innerHTML = (soorten.length ? soorten : BAR_GROEPEN).map(g => `<option value="${vrij(g)}">${vrij(g)}</option>`).join("");
+  sel.innerHTML = (soorten.length ? soorten : BAR_GROEPEN).map(g => `<option value="${vrij(g)}">${vrij(g)}</option>`).join("") +
+    `<optgroup label="Menukaart">${MENU_PROD_GROEPEN.map(g => `<option value="${g}">${g}</option>`).join("")}</optgroup>`; /* 09-12-2026 b */
   document.getElementById("prNieuwNaam").value = ""; document.getElementById("prNieuwPrijs").value = "";
   document.getElementById("prErr").textContent = "";
   tekenPrijzen();
@@ -17137,7 +17760,7 @@ document.getElementById("prOpslaan").onclick = async () => {
     const n = leesPrijs(prijsIn);
     if(n === null){ err.textContent = "Vul een prijs in voor het nieuwe product, bijvoorbeeld 2,50."; document.getElementById("prNieuwPrijs").focus(); return; }
     if(producten.some(p => p.naam.toLowerCase() === naam.toLowerCase())){ err.textContent = `Er staat al een product met de naam ${naam} in de app. Kies een andere naam.`; return; }
-    if(!BAR_GROEPEN.includes(groep)){ err.textContent = "Kies de soort van het nieuwe product."; return; }
+    if(!BAR_GROEPEN.includes(groep) && !MENU_PROD_GROEPEN.includes(groep)){ err.textContent = "Kies de soort van het nieuwe product."; return; }
     nieuw = { naam, prijs: n, groep };
   }
   prBezig = true; prKnoppen(false);
@@ -17171,7 +17794,7 @@ document.getElementById("prOpslaan").onclick = async () => {
   document.getElementById("prijzen").close();
   await haal();
   tekenBar();
-  if(nieuw && modus === "nu") nuMelding(`${vrij(nieuw.naam)} staat in de honesty bar.${mist.length ? ` Vertalen lukte niet in het ${mist.map(l => TAAL_NL[l] || l).join(", ")}: die gasten zien de naam niet in hun eigen taal.` : ""}`, mist.length ? "waarschuw" : "gelukt");
+  if(nieuw && modus === "nu") nuMelding(`${vrij(nieuw.naam)} staat ${MENU_PROD_GROEPEN.includes(nieuw.groep) ? "op de menukaart" : "in de honesty bar"}.${mist.length ? ` Vertalen lukte niet in het ${mist.map(l => TAAL_NL[l] || l).join(", ")}: die gasten zien de naam niet in hun eigen taal.` : ""}`, mist.length ? "waarschuw" : "gelukt");
 };
 
 /* ---------- boeking maken en aanpassen ---------- */
@@ -17298,6 +17921,48 @@ async function aanvraagMaak(knop, taal, naam, uit, qr){
   return aanvraagLink(code); /* 25-10-2026 e (review): één vorm, via MAP */
 }
 const aanvraagLink = code => `${location.origin}${MAP}?ontbijt=${code}`;
+/* 09-12-2026 a (Bart 09-12: "Moeten we daar niet ergens de knop neerzetten? Welkom terug ... net zoals zelf verlengen, een soort van link
+   stuurt ... meteen weer kunnen inchecken"; schetsen akkoord "Ja, top"): in het profiel van een camper, vanaf de vertrekdag en alleen als er
+   een check-in is, de knop Welkom terug. Eén tik maakt een aanvraaglink met terug_van = deze boeking (database 09-12-2026 a) en opent het
+   verstuurvenster (zoals zelf verlengen) met het bericht in de taal van de gast: het gewone aanvraagbericht (camperAanvraag), met drie regels
+   uit camperTerug (teksten.js). De gast ziet op de link zijn gegevens van vorige keer (alleen namen en het einde van het documentnummer) en
+   hoeft alleen datums te kiezen, te zeggen wie er meekomt en te tekenen. Instelling welkom_terug (geen rij = aan) in Meer > Gasten; de
+   database houdt zich er ook aan. Testsite: er wordt geen link bewaard (het venster zegt dat). */
+const welkomTerugAan = () => (instellingen.welkom_terug || "aan") !== "uit";
+/* review: hoe lang de link de gegevens van vorige keer toont (instelling welkom_terug_dagen, 1 tot en met 365, geen rij = 30; zelfde regel
+   als welkom_terug_dagen() in de database); daarna is het een gewone aanvraaglink */
+const welkomTerugDagen = () => { const t = String(instellingen.welkom_terug_dagen || "").trim(); return /^\d{1,3}$/.test(t) && +t >= 1 && +t <= 365 ? +t : 30; };
+const welkomTerugMag = b => !!(b && welkomTerugAan() && !DEMO(b.id) && !b.gestald && b.uit && dagenTot(b.uit) <= 0 && ciStatus[b.id]);
+function welkomTerugTekst(taal, naam, link){
+  const tk = TK(taal) || TK("nl"), f = tk.camperAanvraag || TK("nl").camperAanvraag, wt = tk.camperTerug || TK("nl").camperTerug, r = camperRegel(iso(new Date()));
+  const regels = f({ naam: aanhef(naam), link, route: (window.TEKSTEN && window.TEKSTEN.ROUTE) || "", tarief: r.tarief, extra: r.extra, stroom: STROOM, inbegrepen: r.inbegrepen });
+  if(wt && regels.length > 6){ regels[2] = wt[0]; regels[4] = wt[1]; regels[5] = wt[2]; }
+  return regels.join("\n");
+}
+let welkomTerugBezig = false;
+async function welkomTerug(b, knop){
+  if(welkomTerugBezig) return;
+  const taal = taalVan(b.id) || "nl", naam = aanhef(b.naam) || null;
+  /* review: een open Welkom terug-link voor deze boeking in dezelfde taal, met nog minstens een dag te gaan, opnieuw gebruiken */
+  const oud = (camperAanvragen || []).filter(a => a && String(a.terug_van || "") === String(b.id) && !a.ingevuld_op && a.taal === taal && a.code
+    && Date.now() - Date.parse(a.aangemaakt) < (welkomTerugDagen() - 1) * 864e5).sort((x, y) => Date.parse(y.aangemaakt) - Date.parse(x.aangemaakt))[0];
+  const code = oud ? oud.code : nieuweCode();
+  welkomTerugBezig = true; if(knop) knop.disabled = true;
+  let error = null;
+  try { if(!TESTVERSIE && !oud) ({ error } = await db.from("camper_aanvragen").insert({ code, taal, naam, terug_van: String(b.id) })); }
+  catch(e){ error = e; }
+  welkomTerugBezig = false; if(knop) knop.disabled = false;
+  if(error){
+    alert(/terug_van|PGRST204|42703/i.test(String(error.message || "") + " " + String(error.code || ""))
+      ? "Welkom terug werkt pas als de database is bijgewerkt (script 09-12-2026 a). Stuur deze gast nu de gewone aanvraaglink."
+      : `De link kon niet gemaakt worden. (${error.message || error})`);
+    return;
+  }
+  const link = aanvraagLink(code);
+  stuurKeuze({ titel:"Welkom terug", wie:`${b.naam} · ${TAAL_NL[taal] || taal}` + (TESTVERSIE ? " · testsite: deze link is niet bewaard en werkt niet" : ""), taal,
+    tekstVoor: t => welkomTerugTekst(t, b.naam, link), waNr: TESTVERSIE ? "" : waNummer(b.tel), email: TESTVERSIE ? "" : b.email, onderwerp:"Finca KaYu" });
+  if(!TESTVERSIE && !oud){ try { await haal(); } catch(e){} }
+}
 /* 04-12-2026 g (Bart: "bij mensen die we een link hebben gestuurd ... die na 24 uur nog niet hebben gereageerd moeten we een reminder te
    zien krijgen met een opvolgbericht"; akkoord "Opvolgbericht bij akkoord"): bovenaan Vandaag "Opvolgbericht sturen · <naam>" voor een
    aanvraaglink die na opvolgUren() uur (standaard 24) nog niet is ingevuld, tot 7 dagen na het maken. Twee links voor dezelfde naam en
@@ -17311,7 +17976,7 @@ const opvolgUren = () => { const t = String(instellingen.aanvraag_opvolgen_uren 
 function opvolgGroepen(nuMs){
   if(!opvolgAan()) return [];
   const nu = typeof nuMs === "number" ? nuMs : Date.now();
-  const lijst = (camperAanvragen || []).filter(a => a && a.code && isFinite(Date.parse(a.aangemaakt)))
+  const lijst = (camperAanvragen || []).filter(a => a && a.code && isFinite(Date.parse(a.aangemaakt)) && !a.terug_van /* 09-12-2026 a (review): geen opvolgbericht voor Welkom terug */)
     .slice().sort((x, y) => Date.parse(x.aangemaakt) - Date.parse(y.aangemaakt));
   const groepen = [];
   for(const a of lijst){
@@ -18340,6 +19005,7 @@ if(NIEUW){
     if(w === "radteksten"){ openRadTeksten(); return; } /* 19-11-2026 e */
     if(w === "berichtteksten"){ openTekstSet("bericht"); return; } /* 20-11-2026 f */
     if(w === "dinerteksten"){ openTekstSet("diner"); return; } /* 04-12-2026 h */
+    if(w === "menuteksten"){ openTekstSet("menu"); return; } /* 09-12-2026 b */
     if(w === "dinerprijs"){ wijzigDinerPrijs(kn.dataset.dinerprod); return; } /* 04-12-2026 h */
     if(w === "barlampaan"){ barLampAanWissel(); return; } /* 21-11-2026 g */
     if(w === "barlampfotos"){ openInfoFotos(); return; }
@@ -18362,7 +19028,13 @@ if(NIEUW){
     if(w === "voorraadaan"){ voorraadWissel(); return; } /* 30-10-2026 l */
     if(w === "aankvertrek"){ aankVertrekWissel(); return; } /* 29-10-2026 c */
     if(w === "aankeerder"){ bewaarInstelling("aank_eerder", aankEerderAan() ? "uit" : "aan"); return; } /* 04-12-2026 b */
+    if(w === "welkomterug"){ bewaarInstelling("welkom_terug", welkomTerugAan() ? "uit" : "aan"); return; } /* 09-12-2026 a */
+    if(w === "welkomterugdagen"){ wijzigWelkomTerugDagen(); return; }
     if(w === "diner"){ bewaarInstelling("diner", dinerAan() ? "uit" : "aan"); return; } /* 04-12-2026 c */
+    if(w === "menufriet"){ bewaarInstelling("menu_friet", menuFrietAan() ? "uit" : "aan"); return; } /* 09-12-2026 b */
+    if(w === "menufrietvoor"){ bewaarInstelling("menu_friet_voor", menuFrietIedereen() ? "campers" : "iedereen"); return; }
+    if(w === "menupaella"){ bewaarInstelling("menu_paella", menuPaellaAan() ? "uit" : "aan"); return; }
+    if(w === "menupaellagroep"){ wijzigMenuPaellaGroep(); return; }
     if(w === "campobtoon"){ bewaarInstelling("ontbijt_campers_tonen", camperObToonAan() ? "uit" : "aan"); return; } /* 04-12-2026 c */
     if(w === "pinaan"){ pinSchakel(); return; } /* 03-11-2026 c */
     if(w === "pinwijzig"){ if(alsPersoneel()) return; pinToon("wijzig"); return; } /* nacontrole 27-11: niet voor personeel */
@@ -18978,6 +19650,8 @@ function fdCatVan(naam, groep){
   if(n === "fooi") return "fooi";
   /* 24-11-2026 e: stroom die een camper zelf aantikt hoort bij het verblijf van de camper, net als de stroom uit de boeking */
   if(n === "stroom per nacht") return "campers";
+  /* 09-12-2026 c (review): sauzen van de menukaart bij bar en snacks (anders telt BBQ-saus als diner) */
+  if(g === "sauzen" || /saus$/.test(n) || ["mayonaise", "curry", "ketchup"].includes(n)) return "bar";
   if(/ontbijt|breakfast|desayuno|uitsmijter/.test(n)) return "ontbijt";
   if(/lunch/.test(n)) return "lunch";
   if(/paella|diner|dinner|barbecue|bbq|avond|shared dining|three-course|driegangen/.test(n)) return "diner";
@@ -22127,7 +22801,8 @@ function productNaam(naam, taal){
   /* alleen de lijst van deze taal opzoeken (tests/fins.mjs laadt alleen de Finse en Tsjechische lijst) */
   const vast = taal === "es" ? PRODUCT_ES : taal === "it" ? PRODUCT_IT : taal === "fr" ? PRODUCT_FR : taal === "pt" ? PRODUCT_PT : taal === "cs" ? PRODUCT_CS : taal === "fi" ? PRODUCT_FI : taal === "no" ? PRODUCT_NO : taal === "sv" ? PRODUCT_SV : taal === "pl" ? PRODUCT_PL : null;
   if(vast && vast[naam]) return vast[naam];
-  const p = producten.find(x => x.naam === naam) || ((gastData && gastData.winkel) || []).find(x => x.naam === naam);
+  const p = producten.find(x => x.naam === naam) || ((gastData && gastData.winkel) || []).find(x => x.naam === naam)
+    || ((gastData && gastData.menukaart && gastData.menukaart.producten) || []).find(x => x && x.naam === naam); /* 09-12-2026 b: ook de menukaart (rekening van de gast) */
   if(p && p["naam_" + taal]) return p["naam_" + taal];
   let v = null; try { const j = JSON.parse((p && p.naam_vertaald) || "{}"); v = j && typeof j === "object" && !Array.isArray(j) ? j[taal] : null; } catch(e){}
   if(typeof v === "string" && v.trim()) return v.trim();

@@ -145,6 +145,26 @@
   /* aanvraagformulier voor campers (versie h) */
   .groot{font-size:17px; font-weight:600; color:var(--pine); background:var(--card); border:2px solid var(--pine); border-radius:var(--r); padding:14px;}
   @media (prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+  /* 09-12-2026 a: Welkom terug */
+  .wtnamen{display:flex; flex-direction:column; gap:2px; margin-top:-6px;}
+  .wtnamen div{font-size:16px; color:var(--pine);}
+  .wtnamen small{font-size:13px; color:#5F6368; margin-top:2px;}
+  .wtkeuzes{display:flex; flex-direction:column; gap:8px;}
+  .wtkeus{display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:var(--r); padding:14px; background:#fff; font:inherit; font-size:16px; color:var(--pine); text-align:left; cursor:pointer;}
+  .wtkeus i{width:20px; height:20px; border-radius:50%; border:2px solid #9aa0a6; flex:none; box-sizing:border-box;}
+  .wtkeus.aan{border:2px solid var(--accent); background:var(--bone); font-weight:600;}
+  .wtkeus.aan i{border:6px solid var(--accent);}
+  .wtkeus:focus-visible{outline:2px solid var(--pine); outline-offset:2px;}
+  #wtLijst{display:flex; flex-direction:column; gap:4px;}
+  .wtklein{font-size:13px; color:#5F6368; margin:0;}
+  .wtrij{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line);}
+  .wtwie{flex:1; display:flex; align-items:center; gap:12px; min-width:0; cursor:pointer;}
+  .wtwie input{width:22px; height:22px; accent-color:var(--accent); flex:none; margin:0;}
+  .wtwie b{display:block; font-size:16px; font-weight:600; color:var(--pine);}
+  .wtwie small{display:block; font-size:13px; font-weight:400; color:#5F6368; margin-top:2px;}
+  .wtwijzig, .wtplus, .wtopnieuw{background:none; border:0; padding:6px 0; font:inherit; font-size:15px; font-weight:600; color:var(--accent); cursor:pointer; text-align:left;}
+  .wtopnieuw{font-size:13px; font-weight:400; color:#5F6368; text-decoration:underline;}
+  .wtvelden{border-left:3px solid var(--pine); padding:4px 0 8px 12px; margin:4px 0 6px; display:flex; flex-direction:column; gap:10px;}
 </style>
 </head>
 <body>
@@ -208,6 +228,16 @@
   <form id="form" novalidate>
     <h2 id="personenKop" data-t="aPersonenKop" hidden></h2>
     <p class="groot" id="allen" data-t="aAllen" hidden></p>
+    <!-- 09-12-2026 a: Welkom terug (aanvraaglink met de gegevens van vorige keer) -->
+    <section class="card" id="wtKaart" hidden>
+      <h2 id="wtVraag"></h2>
+      <div class="wtnamen" id="wtNamen"></div>
+      <div class="wtkeuzes" role="radiogroup" aria-labelledby="wtVraag">
+        <button type="button" class="wtkeus" data-wtkeus="ja" role="radio" aria-checked="false"><i aria-hidden="true"></i><span data-t="wtJa"></span></button>
+        <button type="button" class="wtkeus" data-wtkeus="nee" role="radio" aria-checked="false"><i aria-hidden="true"></i><span data-t="wtNee"></span></button>
+      </div>
+      <div id="wtLijst" hidden></div>
+    </section>
     <div id="personen"></div>
     <section class="card" id="hbKaart" hidden>
       <h2 data-t="aTekenKop"></h2>
@@ -1321,6 +1351,26 @@ var T_REGELS = {
   pl:{ regelsAkkoord:"Wysyłając ten formularz, akceptujecie {huisregels}. Znajdziecie go zaraz potem na waszej stronie gościa.", regelsLink:"nasz regulamin" }
 };
 Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).forEach(function(k){ T[l][k] = T_REGELS[l][k]; }); });
+/* 09-12-2026 a (Bart: "Welkom terug ... net zoals zelf verlengen, een soort van link stuurt ... meteen weer kunnen inchecken"; schetsen akkoord
+   "Ja, top"): teksten voor de aanvraaglink van de knop Welkom terug. Nederlands zoals in de schetsen van 09-12; vertalingen met dezelfde
+   aanspreekvorm als de rest (DE ihr, ES vosotros, IT voi, FR vous, PT vocês, CS vy, FI te, NO dere, SV ni, PL wy). */
+var T_TERUG = {
+  nl:{ wtContact:"Vul het telefoonnummer en e-mailadres van {naam} in, dan kunnen we jullie bereiken.", wtTitel:"Welkom terug, {naam}!", wtTitel0:"Welkom terug!", wtNa:"Fijn dat jullie weer komen. Jullie gegevens van vorige keer staan al klaar.", wtStap1:"Kies jullie datums.", wtStap2:"Vink aan wie er meekomt.", wtStap3:"Handtekening, en versturen.", wtPersonenKop:"2. Wie komt er mee?", wtVraag1:"Kom je weer alleen?", wtVraagW:"Komen jullie weer met z'n {w}?", wtVraagN:"Komen jullie weer met {n} personen?", wtVan:"Met de gegevens van vorige keer", wtJa:"Ja, alles klopt nog", wtNee:"Nee, er is iets veranderd", wtLijstHint:"Vink aan wie er meekomt. Nieuw paspoort of verhuisd? Tik op Wijzigen.", wtDoc:"Document eindigt op {d}", wtWijzig:"Wijzigen", wtAlleenAnders:"Vul alleen in wat anders is dan vorige keer.", wtDocNieuw:"Alleen invullen als het nieuw is", wtDocNu:"Nu: eindigt op {d}", wtPlus:"+ Iemand anders erbij", wtMin:"Laatste nieuwe persoon weghalen", wtOpnieuw:"Liever alles opnieuw invullen", wtKies:"Kies eerst of alles nog klopt.", wtNiemand:"Vink aan wie er meekomt.", wtVolw:"Er moet iemand van 18 jaar of ouder van vorige keer meekomen. Anders kun je alles opnieuw invullen.", wtDocNr:"Vul ook het nieuwe documentnummer in.", wtSop:"Vul ook het soportenummer in.", wtAdres:"Vul het hele nieuwe adres in: straat, woonplaats, postcode en land.", wtMail:"Dit e-mailadres klopt niet.", wtWeg:"Jullie gegevens van vorige keer zijn er niet meer. Vul alles opnieuw in." },
+  en:{ wtContact:"Please fill in the phone number and email address of {naam}, so we can reach you.", wtTitel:"Welcome back, {naam}!", wtTitel0:"Welcome back!", wtNa:"Great to have you back. Your details from last time are ready.", wtStap1:"Choose your dates.", wtStap2:"Tick who is coming.", wtStap3:"Sign, and send.", wtPersonenKop:"2. Who is coming?", wtVraag1:"Is the same person coming again?", wtVraagN:"Are the same {n} people coming again?", wtVan:"With the details from last time", wtJa:"Yes, everything is still correct", wtNee:"No, something has changed", wtLijstHint:"Tick who is coming. New passport or moved house? Tap Change.", wtDoc:"Document ends in {d}", wtWijzig:"Change", wtAlleenAnders:"Only fill in what is different from last time.", wtDocNieuw:"Only fill in if it is new", wtDocNu:"Now: ends in {d}", wtPlus:"+ Someone else is coming too", wtMin:"Remove the last new person", wtOpnieuw:"Rather fill everything in again", wtKies:"First choose whether everything is still correct.", wtNiemand:"Tick who is coming.", wtVolw:"Someone aged 18 or over from last time has to come along. Otherwise you can fill everything in again.", wtDocNr:"Please also fill in the new document number.", wtSop:"Please also fill in the support number.", wtAdres:"Fill in the whole new address: street, town, postcode and country.", wtMail:"This email address is not correct.", wtWeg:"Your details from last time are no longer available. Please fill everything in again." },
+  de:{ wtContact:"Tragt bitte die Telefonnummer und E-Mail-Adresse von {naam} ein, damit wir euch erreichen können.", wtTitel:"Willkommen zurück, {naam}!", wtTitel0:"Willkommen zurück!", wtNa:"Schön, dass ihr wiederkommt. Eure Angaben vom letzten Mal sind schon da.", wtStap1:"Wählt eure Reisedaten.", wtStap2:"Hakt an, wer mitkommt.", wtStap3:"Unterschreiben und absenden.", wtPersonenKop:"2. Wer kommt mit?", wtVraag1:"Kommt wieder dieselbe Person?", wtVraagN:"Kommen wieder dieselben {n} Personen?", wtVan:"Mit den Angaben vom letzten Mal", wtJa:"Ja, alles stimmt noch", wtNee:"Nein, etwas hat sich geändert", wtLijstHint:"Hakt an, wer mitkommt. Neuer Pass oder umgezogen? Tippt auf Ändern.", wtDoc:"Dokument endet auf {d}", wtWijzig:"Ändern", wtAlleenAnders:"Füllt nur aus, was anders ist als beim letzten Mal.", wtDocNieuw:"Nur ausfüllen, wenn es neu ist", wtDocNu:"Jetzt: endet auf {d}", wtPlus:"+ Noch jemand kommt mit", wtMin:"Letzte neue Person entfernen", wtOpnieuw:"Lieber alles neu ausfüllen", wtKies:"Wählt zuerst, ob alles noch stimmt.", wtNiemand:"Hakt an, wer mitkommt.", wtVolw:"Jemand ab 18 Jahren vom letzten Mal muss mitkommen. Sonst könnt ihr alles neu ausfüllen.", wtDocNr:"Tragt bitte auch die neue Dokumentnummer ein.", wtSop:"Tragt bitte auch die Support-Nummer ein.", wtAdres:"Tragt die ganze neue Adresse ein: Straße, Wohnort, Postleitzahl und Land.", wtMail:"Diese E-Mail-Adresse stimmt nicht.", wtWeg:"Eure Angaben vom letzten Mal sind nicht mehr vorhanden. Bitte füllt alles neu aus." },
+  es:{ wtContact:"Rellenad el teléfono y el correo electrónico de {naam}, así podremos contactaros.", wtTitel:"¡Hola de nuevo, {naam}!", wtTitel0:"¡Bienvenidos de nuevo!", wtNa:"Qué bien que volváis. Vuestros datos de la última vez ya están preparados.", wtStap1:"Elegid vuestras fechas.", wtStap2:"Marcad quién viene.", wtStap3:"Firmad y enviad.", wtPersonenKop:"2. ¿Quién viene?", wtVraag1:"¿Viene otra vez la misma persona?", wtVraagN:"¿Vienen otra vez las mismas {n} personas?", wtVan:"Con los datos de la última vez", wtJa:"Sí, todo sigue igual", wtNee:"No, algo ha cambiado", wtLijstHint:"Marcad quién viene. ¿Pasaporte nuevo o nueva dirección? Tocad Cambiar.", wtDoc:"Documento que termina en {d}", wtWijzig:"Cambiar", wtAlleenAnders:"Rellenad solo lo que sea distinto de la última vez.", wtDocNieuw:"Solo si es nuevo", wtDocNu:"Ahora: termina en {d}", wtPlus:"+ Viene alguien más", wtMin:"Quitar la última persona nueva", wtOpnieuw:"Prefiero rellenarlo todo de nuevo", wtKies:"Elegid primero si todo sigue igual.", wtNiemand:"Marcad quién viene.", wtVolw:"Tiene que venir alguien de 18 años o más de la última vez. Si no, podéis rellenarlo todo de nuevo.", wtDocNr:"Rellenad también el número del documento nuevo.", wtSop:"Rellenad también el número de soporte.", wtAdres:"Rellenad la dirección nueva completa: calle, localidad, código postal y país.", wtMail:"Este correo electrónico no es correcto.", wtWeg:"Vuestros datos de la última vez ya no están disponibles. Rellenadlo todo de nuevo, por favor." },
+  it:{ wtContact:"Inserite il numero di telefono e l'indirizzo email di {naam}, così possiamo contattarvi.", wtTitel:"Ciao di nuovo, {naam}!", wtTitel0:"Bentornati!", wtNa:"Che bello che torniate. I vostri dati dell'ultima volta sono già pronti.", wtStap1:"Scegliete le date.", wtStap2:"Spuntate chi viene.", wtStap3:"Firmate e inviate.", wtPersonenKop:"2. Chi viene?", wtVraag1:"Viene di nuovo la stessa persona?", wtVraagN:"Vengono di nuovo le stesse {n} persone?", wtVan:"Con i dati dell'ultima volta", wtJa:"Sì, è tutto ancora giusto", wtNee:"No, qualcosa è cambiato", wtLijstHint:"Spuntate chi viene. Passaporto nuovo o trasloco? Toccate Modifica.", wtDoc:"Documento che termina con {d}", wtWijzig:"Modifica", wtAlleenAnders:"Compilate solo ciò che è diverso dall'ultima volta.", wtDocNieuw:"Solo se è nuovo", wtDocNu:"Ora: termina con {d}", wtPlus:"+ Viene anche qualcun altro", wtMin:"Togli l'ultima persona nuova", wtOpnieuw:"Preferisco compilare tutto di nuovo", wtKies:"Scegliete prima se è tutto ancora giusto.", wtNiemand:"Spuntate chi viene.", wtVolw:"Deve venire qualcuno di almeno 18 anni dell'ultima volta. Altrimenti potete compilare tutto di nuovo.", wtDocNr:"Inserite anche il numero del nuovo documento.", wtSop:"Inserite anche il numero di supporto.", wtAdres:"Inserite tutto il nuovo indirizzo: via, città, CAP e paese.", wtMail:"Questo indirizzo email non è corretto.", wtWeg:"I vostri dati dell'ultima volta non sono più disponibili. Compilate tutto di nuovo, per favore." },
+  fr:{ wtContact:"Indiquez le numéro de téléphone et l'adresse e-mail de {naam}, pour que nous puissions vous joindre.", wtTitel:"Bon retour, {naam} !", wtTitel0:"Bon retour !", wtNa:"Ravis de vous revoir. Vos informations de la dernière fois sont déjà prêtes.", wtStap1:"Choisissez vos dates.", wtStap2:"Cochez qui vient.", wtStap3:"Signez, puis envoyez.", wtPersonenKop:"2. Qui vient ?", wtVraag1:"La même personne vient-elle à nouveau ?", wtVraagN:"Les mêmes {n} personnes viennent-elles à nouveau ?", wtVan:"Avec les informations de la dernière fois", wtJa:"Oui, tout est encore correct", wtNee:"Non, quelque chose a changé", wtLijstHint:"Cochez qui vient. Nouveau passeport ou déménagement ? Touchez Modifier.", wtDoc:"Document se terminant par {d}", wtWijzig:"Modifier", wtAlleenAnders:"Ne remplissez que ce qui a changé depuis la dernière fois.", wtDocNieuw:"Seulement s'il est nouveau", wtDocNu:"Actuel : se termine par {d}", wtPlus:"+ Quelqu'un d'autre vient aussi", wtMin:"Retirer la dernière nouvelle personne", wtOpnieuw:"Je préfère tout remplir à nouveau", wtKies:"Choisissez d'abord si tout est encore correct.", wtNiemand:"Cochez qui vient.", wtVolw:"Une personne de 18 ans ou plus de la dernière fois doit venir. Sinon, vous pouvez tout remplir à nouveau.", wtDocNr:"Indiquez aussi le numéro du nouveau document.", wtSop:"Indiquez aussi le numéro de support.", wtAdres:"Indiquez toute la nouvelle adresse : rue, ville, code postal et pays.", wtMail:"Cette adresse e-mail n'est pas correcte.", wtWeg:"Vos informations de la dernière fois ne sont plus disponibles. Veuillez tout remplir à nouveau." },
+  pt:{ wtContact:"Preencham o telefone e o e-mail de {naam}, para podermos contactar-vos.", wtTitel:"Olá de novo, {naam}!", wtTitel0:"Bem-vindos de volta!", wtNa:"Que bom que voltam. Os vossos dados da última vez já estão prontos.", wtStap1:"Escolham as vossas datas.", wtStap2:"Assinalem quem vem.", wtStap3:"Assinem e enviem.", wtPersonenKop:"2. Quem vem?", wtVraag1:"Vem outra vez a mesma pessoa?", wtVraagN:"Vêm outra vez as mesmas {n} pessoas?", wtVan:"Com os dados da última vez", wtJa:"Sim, está tudo igual", wtNee:"Não, algo mudou", wtLijstHint:"Assinalem quem vem. Passaporte novo ou mudaram de casa? Toquem em Alterar.", wtDoc:"Documento terminado em {d}", wtWijzig:"Alterar", wtAlleenAnders:"Preencham só o que for diferente da última vez.", wtDocNieuw:"Só se for novo", wtDocNu:"Agora: termina em {d}", wtPlus:"+ Vem mais alguém", wtMin:"Retirar a última pessoa nova", wtOpnieuw:"Prefiro preencher tudo de novo", wtKies:"Escolham primeiro se está tudo igual.", wtNiemand:"Assinalem quem vem.", wtVolw:"Tem de vir alguém com 18 anos ou mais da última vez. Caso contrário, podem preencher tudo de novo.", wtDocNr:"Preencham também o número do novo documento.", wtSop:"Preencham também o número de suporte.", wtAdres:"Preencham a nova morada completa: rua, localidade, código postal e país.", wtMail:"Este e-mail não está correto.", wtWeg:"Os vossos dados da última vez já não estão disponíveis. Preencham tudo de novo, por favor." },
+  cs:{ wtContact:"Vyplňte telefon a e-mail osoby {naam}, ať se vám můžeme ozvat.", wtTitel:"Vítejte zpět, {naam}!", wtTitel0:"Vítejte zpět!", wtNa:"Jsme rádi, že se vracíte. Vaše údaje z minula jsou připravené.", wtStap1:"Vyberte termín.", wtStap2:"Zaškrtněte, kdo pojede.", wtStap3:"Podepište a odešlete.", wtPersonenKop:"2. Kdo pojede?", wtVraag1:"Přijede znovu stejná osoba?", wtVraagN:"Přijedou znovu stejné osoby ({n})?", wtVan:"S údaji z minula", wtJa:"Ano, všechno stále platí", wtNee:"Ne, něco se změnilo", wtLijstHint:"Zaškrtněte, kdo pojede. Nový pas nebo jiná adresa? Klepněte na Změnit.", wtDoc:"Doklad končí na {d}", wtWijzig:"Změnit", wtAlleenAnders:"Vyplňte jen to, co se od minula změnilo.", wtDocNieuw:"Jen pokud je nový", wtDocNu:"Teď: končí na {d}", wtPlus:"+ Pojede ještě někdo", wtMin:"Odebrat poslední novou osobu", wtOpnieuw:"Raději vyplnit vše znovu", wtKies:"Nejdřív vyberte, zda vše stále platí.", wtNiemand:"Zaškrtněte, kdo pojede.", wtVolw:"Musí přijet někdo z minula, komu je 18 let nebo víc. Jinak můžete vše vyplnit znovu.", wtDocNr:"Vyplňte také číslo nového dokladu.", wtSop:"Vyplňte také číslo soporte.", wtAdres:"Vyplňte celou novou adresu: ulici, obec, PSČ a zemi.", wtMail:"Tato e-mailová adresa není správná.", wtWeg:"Vaše údaje z minula už nejsou k dispozici. Vyplňte prosím vše znovu." },
+  fi:{ wtContact:"Täyttäkää henkilön {naam} puhelinnumero ja sähköpostiosoite, jotta tavoitamme teidät.", wtTitel:"Tervetuloa takaisin, {naam}!", wtTitel0:"Tervetuloa takaisin!", wtNa:"Kiva, että tulette taas. Tietonne viime kerralta ovat jo valmiina.", wtStap1:"Valitkaa päivämäärät.", wtStap2:"Rastikaa, ketkä tulevat.", wtStap3:"Allekirjoitus ja lähetys.", wtPersonenKop:"2. Ketkä tulevat?", wtVraag1:"Tuleeko sama henkilö taas?", wtVraagN:"Tulevatko samat henkilöt ({n}) taas?", wtVan:"Viime kerran tiedoilla", wtJa:"Kyllä, kaikki pitää yhä paikkansa", wtNee:"Ei, jokin on muuttunut", wtLijstHint:"Rastikaa, ketkä tulevat. Uusi passi tai uusi osoite? Napauttakaa Muuta.", wtDoc:"Asiakirja päättyy {d}", wtWijzig:"Muuta", wtAlleenAnders:"Täyttäkää vain se, mikä on muuttunut viime kerrasta.", wtDocNieuw:"Vain jos se on uusi", wtDocNu:"Nyt: päättyy {d}", wtPlus:"+ Joku muukin tulee", wtMin:"Poista viimeisin uusi henkilö", wtOpnieuw:"Täytän mieluummin kaiken uudelleen", wtKies:"Valitkaa ensin, pitääkö kaikki yhä paikkansa.", wtNiemand:"Rastikaa, ketkä tulevat.", wtVolw:"Mukaan on tultava joku viime kerran 18 vuotta täyttänyt. Muuten voitte täyttää kaiken uudelleen.", wtDocNr:"Täyttäkää myös uuden asiakirjan numero.", wtSop:"Täyttäkää myös soporte-numero.", wtAdres:"Täyttäkää koko uusi osoite: katu, paikkakunta, postinumero ja maa.", wtMail:"Tämä sähköpostiosoite ei ole oikein.", wtWeg:"Viime kerran tietonne eivät ole enää saatavilla. Täyttäkää kaikki uudelleen." },
+  no:{ wtContact:"Fyll inn telefonnummeret og e-postadressen til {naam}, så vi kan nå dere.", wtTitel:"Velkommen tilbake, {naam}!", wtTitel0:"Velkommen tilbake!", wtNa:"Så hyggelig at dere kommer igjen. Opplysningene deres fra sist er allerede klare.", wtStap1:"Velg datoene deres.", wtStap2:"Kryss av hvem som kommer.", wtStap3:"Signer, og send.", wtPersonenKop:"2. Hvem kommer?", wtVraag1:"Kommer den samme personen igjen?", wtVraagN:"Kommer de samme {n} personene igjen?", wtVan:"Med opplysningene fra sist", wtJa:"Ja, alt stemmer fortsatt", wtNee:"Nei, noe har endret seg", wtLijstHint:"Kryss av hvem som kommer. Nytt pass eller ny adresse? Trykk på Endre.", wtDoc:"Dokumentet slutter på {d}", wtWijzig:"Endre", wtAlleenAnders:"Fyll bare inn det som er annerledes enn sist.", wtDocNieuw:"Bare hvis det er nytt", wtDocNu:"Nå: slutter på {d}", wtPlus:"+ Noen andre kommer også", wtMin:"Fjern den siste nye personen", wtOpnieuw:"Fyll heller ut alt på nytt", wtKies:"Velg først om alt fortsatt stemmer.", wtNiemand:"Kryss av hvem som kommer.", wtVolw:"Noen på 18 år eller eldre fra sist må komme. Ellers kan dere fylle ut alt på nytt.", wtDocNr:"Fyll også inn nummeret på det nye dokumentet.", wtSop:"Fyll også inn soporte-nummeret.", wtAdres:"Fyll inn hele den nye adressen: gate, sted, postnummer og land.", wtMail:"Denne e-postadressen er ikke riktig.", wtWeg:"Opplysningene deres fra sist er ikke lenger tilgjengelige. Fyll ut alt på nytt." },
+  sv:{ wtContact:"Fyll i telefonnummer och e-postadress till {naam}, så att vi kan nå er.", wtTitel:"Välkommen tillbaka, {naam}!", wtTitel0:"Välkommen tillbaka!", wtNa:"Kul att ni kommer igen. Era uppgifter från förra gången är redan klara.", wtStap1:"Välj era datum.", wtStap2:"Bocka för vilka som kommer.", wtStap3:"Skriv under och skicka.", wtPersonenKop:"2. Vilka kommer?", wtVraag1:"Kommer samma person igen?", wtVraagN:"Kommer samma {n} personer igen?", wtVan:"Med uppgifterna från förra gången", wtJa:"Ja, allt stämmer fortfarande", wtNee:"Nej, något har ändrats", wtLijstHint:"Bocka för vilka som kommer. Nytt pass eller ny adress? Tryck på Ändra.", wtDoc:"Dokumentet slutar på {d}", wtWijzig:"Ändra", wtAlleenAnders:"Fyll bara i det som skiljer sig från förra gången.", wtDocNieuw:"Bara om det är nytt", wtDocNu:"Nu: slutar på {d}", wtPlus:"+ Någon mer kommer", wtMin:"Ta bort den senaste nya personen", wtOpnieuw:"Fyll hellre i allt på nytt", wtKies:"Välj först om allt fortfarande stämmer.", wtNiemand:"Bocka för vilka som kommer.", wtVolw:"Någon som är 18 år eller äldre från förra gången måste komma. Annars kan ni fylla i allt på nytt.", wtDocNr:"Fyll också i numret på det nya dokumentet.", wtSop:"Fyll också i soporte-numret.", wtAdres:"Fyll i hela den nya adressen: gata, ort, postnummer och land.", wtMail:"Den här e-postadressen stämmer inte.", wtWeg:"Era uppgifter från förra gången finns inte längre. Fyll i allt på nytt." },
+  pl:{ wtContact:"Wpiszcie numer telefonu i adres e-mail osoby {naam}, żebyśmy mogli się z wami skontaktować.", wtTitel:"Witamy ponownie, {naam}!", wtTitel0:"Witamy ponownie!", wtNa:"Miło, że wracacie. Wasze dane z ostatniego pobytu są już gotowe.", wtStap1:"Wybierzcie daty.", wtStap2:"Zaznaczcie, kto przyjeżdża.", wtStap3:"Podpis i wysłanie.", wtPersonenKop:"2. Kto przyjeżdża?", wtVraag1:"Czy przyjeżdża znowu ta sama osoba?", wtVraagN:"Czy przyjeżdżają znowu te same osoby ({n})?", wtVan:"Z danymi z ostatniego pobytu", wtJa:"Tak, wszystko się zgadza", wtNee:"Nie, coś się zmieniło", wtLijstHint:"Zaznaczcie, kto przyjeżdża. Nowy paszport albo nowy adres? Dotknijcie Zmień.", wtDoc:"Dokument kończy się na {d}", wtWijzig:"Zmień", wtAlleenAnders:"Wpiszcie tylko to, co zmieniło się od ostatniego razu.", wtDocNieuw:"Tylko jeśli jest nowy", wtDocNu:"Teraz: kończy się na {d}", wtPlus:"+ Przyjeżdża ktoś jeszcze", wtMin:"Usuń ostatnią nową osobę", wtOpnieuw:"Wolę wpisać wszystko od nowa", wtKies:"Najpierw wybierzcie, czy wszystko się zgadza.", wtNiemand:"Zaznaczcie, kto przyjeżdża.", wtVolw:"Musi przyjechać ktoś z ostatniego pobytu, kto ma co najmniej 18 lat. W przeciwnym razie możecie wpisać wszystko od nowa.", wtDocNr:"Wpiszcie też numer nowego dokumentu.", wtSop:"Wpiszcie też numer soporte.", wtAdres:"Wpiszcie cały nowy adres: ulicę, miejscowość, kod pocztowy i kraj.", wtMail:"Ten adres e-mail jest nieprawidłowy.", wtWeg:"Wasze dane z ostatniego pobytu nie są już dostępne. Wpiszcie wszystko od nowa." }
+};
+Object.keys(T_TERUG).forEach(function(l){ if (T[l]) Object.keys(T_TERUG[l]).forEach(function(k){ T[l][k] = T_TERUG[l][k]; }); });
+/* nl: "met z'n tweeën" enzovoort (andere talen: wtVraagN met het getal) */
+var WT_GETAL = { nl:{ 2:"tweeën", 3:"drieën", 4:"vieren", 5:"vijven", 6:"zessen", 7:"zevenen", 8:"achten" } };
 
 (function(){
   "use strict";
@@ -1346,17 +1396,21 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
   var viaQr = aanvraag && new URLSearchParams(location.search).get('qr') === '1';
   var AANVRAAG_ALT = { titel:'aTitel', na:'aNa', gevraagd:'aGevraagd', stap1:'aStap1', stap2:'aStap2', stap3:'aStap3', aantalHint:'aAantalHint', versturen:'aVersturen', klaar:'aKlaar', openen:'cOpenen' };
   var CAMPER_ALT = { na:'cNa', klaar:'cKlaar', openen:'cOpenen', pb:'cPb', pd:'cPd' };
+  /* 09-12-2026 a: Welkom terug (aanvraaglink met terug, zie wtTeken) */
+  var terug = null, wtKeus = null, wtMee = {}, wtOpen = {}, wtExtra = 0, wtZelfdeGezet = {};
+  var TERUG_ALT = { na:'wtNa', stap1:'wtStap1', stap2:'wtStap2', stap3:'wtStap3', aPersonenKop:'wtPersonenKop' };
   /* 30-09-2026 a (Bart): alleen de hoofdboeker tekent, ook bij kamers. Bij 'erbij' (later iemand toevoegen) tekent niemand meer. */
   function tekentZelf(p){ return !aanvraag && modus !== 'erbij' && p === 'p1_'; }
   var GEMELD = ['verzenden','gemeld','bevestigd','onzeker','handmatig'];
   function isHoofd(n){ return modus !== 'erbij' && n === 1; }
   function nummer(n){ return modus === 'erbij' ? offset + n : n; }
-  function eersteNaam(){ return (boeking && boeking.namen && boeking.namen[0]) || (boeking && boeking.gast) || ''; }
+  function eersteNaam(){ if (terug){ var g = wtGekozen(); return g.length ? wtNaam(g[0]) : ''; } return (boeking && boeking.namen && boeking.namen[0]) || (boeking && boeking.gast) || ''; }
   var $ = function(id){ return document.getElementById(id); };
   var aantalSel = $('aantal'), houder = $('personen'), form = $('form'), verdictBox = $('verdict'), boekingBox = $('boeking');
 
   function t(k, vars){
-    if (aanvraag && AANVRAAG_ALT[k]) k = AANVRAAG_ALT[k]; else if (camper && CAMPER_ALT[k] && T[taal] && T[taal][CAMPER_ALT[k]]) k = CAMPER_ALT[k];
+    if (terug && TERUG_ALT[k]) k = TERUG_ALT[k]; /* 09-12-2026 a: Welkom terug */
+    else if (aanvraag && AANVRAAG_ALT[k]) k = AANVRAAG_ALT[k]; else if (camper && CAMPER_ALT[k] && T[taal] && T[taal][CAMPER_ALT[k]]) k = CAMPER_ALT[k];
     var s = (T[taal] && T[taal][k]) || T.en[k] || T.nl[k] || k;
     if (vars) Object.keys(vars).forEach(function(v){ s = s.split('{' + v + '}').join(vars[v]); });
     return s;
@@ -1440,6 +1494,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     toonBoeking();
     toonLengteMelding();
     tekenRuimteMelding(); /* 04-12-2026 e */
+    wtTeken(); /* 09-12-2026 a */
   }
   $('taalKeuze').addEventListener('change', function(){
     taal = this.value;
@@ -1775,7 +1830,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     try {
       var p1 = [waarde('p1_', 'nombre'), waarde('p1_', 'apellido1')].filter(Boolean).join(' ');
       /* aanvraag: de naam die de gast invult; gewone check-in: de naam van de boeking (die kent Bart) */
-      naam = aanvraag ? (p1 || eersteNaam()) : ((boeking && boeking.gast) || eersteNaam() || p1);
+      naam = aanvraag ? (terug ? eersteNaam() : (p1 || eersteNaam())) : ((boeking && boeking.gast) || eersteNaam() || p1); /* 09-12-2026 a: bij Welkom terug de hoofdboeker */
       href += '?text=' + encodeURIComponent(t('fAppTekst') + (naam ? ' ' + naam : ''));
     } catch(e){}
     verdictBox.insertAdjacentHTML('beforeend', '<a class="appknop" id="foutAppKnop" href="' + href + '" target="_blank" rel="noopener">' + esc(t('fAppKnop')) + '</a>');
@@ -1840,11 +1895,12 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
      Alleen op de telefoon van de gast (localStorage), per link, hooguit 3 dagen, en gewist na het versturen.
      Handtekeningen worden niet bewaard. Gaat er iets mis met opslaan of teruglezen, dan werkt het formulier gewoon zoals voorheen. */
   var CONCEPT = CODE ? 'kayu_concept_' + CODE + (aanvraag ? '_a' : '') : '', conceptKlaar = false, conceptTimer = null;
-  function conceptVelden(){ return [].slice.call(document.querySelectorAll('#personen input, #personen select, #verblijfKaart input, #verblijfKaart select')).filter(function(el){ return el.id && el.type !== 'hidden' && !el.classList.contains('dkveld'); }); } /* 01-12-2026 a: het zichtbare datumvakje niet in de kladversie */
+  function conceptVelden(){ return [].slice.call(document.querySelectorAll('#personen input, #personen select, #verblijfKaart input, #verblijfKaart select, #wtLijst input:not([type=checkbox]), #wtLijst select')).filter(function(el){ return el.id && el.type !== 'hidden' && !el.classList.contains('dkveld'); }); } /* 01-12-2026 a: het zichtbare datumvakje niet in de kladversie */
   function conceptBewaar(){
     if (!CONCEPT || conceptKlaar || modus === 'dicht') return;
     var t0 = Date.now(); try { var oud = JSON.parse(localStorage.getItem(CONCEPT) || 'null'); if (oud && oud.modus === modus && oud.t) t0 = oud.t; } catch(e){}
     var d = { t: t0, modus: modus, ingevuld: boeking ? (boeking.aantal_ingevuld || 0) : 0, aantal: aantalSel.value, v: {}, c: {} }, iets = false;
+    if (terug){ d.wt = { keus: wtKeus, mee: wtMee, open: wtOpen, extra: wtExtra, z: wtZelfdeGezet }; if (wtKeus) iets = true; } /* 09-12-2026 a */
     conceptVelden().forEach(function(el){
       if (el.type === 'checkbox') d.c[el.id] = el.checked;
       else if (el.getAttribute('data-auto')) return; /* 21-10-2026 e: vanzelf gekozen gemeente niet bewaren, die wordt opnieuw bepaald */
@@ -1859,6 +1915,12 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     if (modus === 'dicht'){ conceptWis(); return; } /* al gemeld: niets meer bewaren */
     var d = null; try { d = JSON.parse(localStorage.getItem(CONCEPT) || 'null'); } catch(e){ d = null; }
     if (!d) return;
+    /* 09-12-2026 a (review): Welkom terug: eerst de keuze, vinkjes, Wijzigen en het aantal nieuwe personen terug (dan klopt ook de modus) */
+    if (terug && d.wt && Date.now() - d.t < 3 * 864e5){
+      wtKeus = d.wt.keus === 'ja' || d.wt.keus === 'nee' ? d.wt.keus : null; wtMee = d.wt.mee || wtMee; wtOpen = d.wt.open || {};
+      wtExtra = Math.max(0, Math.min(19, parseInt(d.wt.extra, 10) || 0)); wtZelfdeGezet = d.wt.z || {};
+      modus = wtExtra ? 'erbij' : 'alles'; offset = wtGekozen().length; vulAantal(); wtTeken();
+    } else if (terug && d.modus === 'erbij'){ try { localStorage.removeItem(CONCEPT); } catch(e){} return; }
     /* verlopen, andere stand of intussen iemand bijgekomen: niet terugzetten en meteen wissen */
     if (!d.v || d.modus !== modus || !(Date.now() - d.t < 3 * 864e5) || (d.ingevuld || 0) !== (boeking ? (boeking.aantal_ingevuld || 0) : 0)){ try { localStorage.removeItem(CONCEPT); } catch(e){} return; }
     if (d.aantal && [].some.call(aantalSel.options, function(o){ return o.value === d.aantal; })){ aantalSel.value = d.aantal; bouw(); }
@@ -1870,8 +1932,8 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
   }
   /* bij het openen: bewaarde formulieren van andere links die ouder zijn dan 3 dagen opruimen */
   try { for (var ci = localStorage.length - 1; ci >= 0; ci--){ var ck = localStorage.key(ci); if (ck && ck.indexOf('kayu_concept_') === 0){ var cd = null; try { cd = JSON.parse(localStorage.getItem(ck)); } catch(x){} if (!cd || !(Date.now() - cd.t < 3 * 864e5)) localStorage.removeItem(ck); } } } catch(e){}
-  document.addEventListener('input', function(e){ if (e.target && e.target.closest && e.target.closest('#personen, #verblijfKaart')) conceptStraks(); });
-  document.addEventListener('change', function(e){ if (e.target && (e.target === aantalSel || (e.target.closest && e.target.closest('#personen, #verblijfKaart')))) conceptStraks(); });
+  document.addEventListener('input', function(e){ if (e.target && e.target.closest && e.target.closest('#personen, #verblijfKaart, #wtLijst')) conceptStraks(); });
+  document.addEventListener('change', function(e){ if (e.target && (e.target === aantalSel || (e.target.closest && e.target.closest('#personen, #verblijfKaart, #wtLijst')))) conceptStraks(); });
 
   /* ---------- versturen ---------- */
   function waarde(p, f){ var el = $(p + f); return el ? el.value.trim() : ''; }
@@ -1990,6 +2052,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     if (!CODE){ toonFout(t('fCode')); return; }
     var n = parseInt(aantalSel.value, 10) || 1;
     if (aanvraag){ var fv = verblijfFout(); if (fv){ if (fv.teLang) toonTeLang(); else if (fv.vol) toonVol(); else toonFout(fv.tekst, fv.veld); return; } }
+    if (aanvraag && terug) return wtVerstuur(); /* 09-12-2026 a: Welkom terug */
     if (aanvraag && !aantalSel.value){ toonFout(t('fAantal'), aantalSel); return; }
     for (var i = 1; i <= n; i++){
       var f = persoonFout(i);
@@ -2002,22 +2065,7 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
        niet, dan toch versturen zonder gemeente (de gast mag nooit vastlopen; SES-melding wordt dan "handmatig melden", zoals vroeger). */
     for (var g = 1; g <= n; g++){ var gq = 'p' + g + '_'; if (!(modus === 'erbij' && isZelfde(gq)) && !(modus !== 'erbij' && g > 1 && isZelfde1(gq)) && gemeenteNodig(gq) && !GEMEENTEN && (gemeentenBezig || gemeentenPogingen < 2)){ laadGemeenten(); toonOpslaanFout(); return; } }
     var personen = [];
-    for (var j = 1; j <= n; j++){
-      var q = 'p' + j + '_', tp = waarde(q,'tipoDocumento'), jr = leeftijd(waarde(q,'fechaNacimiento')), zf = modus === 'erbij' && isZelfde(q);
-      var aq = modus !== 'erbij' && j > 1 && isZelfde1(q) ? 'p1_' : q; /* bron van adres en contact */
-      personen.push({
-        nombre: waarde(q,'nombre'), apellido1: waarde(q,'apellido1'), apellido2: (tp === 'NIF' || tp === 'NIE') ? (waarde(q,'apellido2') || null) : null, /* 10-10-2026 b: vakje bestaat alleen bij een Spaans document */
-        tipo_documento: tp === 'GEEN' ? null : tp,
-        numero_documento: tp === 'GEEN' ? null : waarde(q,'numeroDocumento').toUpperCase().replace(/\s+/g,''),
-        soporte_documento: (tp === 'NIF' || tp === 'NIE') ? waarde(q,'soporteDocumento').toUpperCase().replace(/\s+/g,'') : null,
-        fecha_nacimiento: waarde(q,'fechaNacimiento'), nacionalidad: waarde(q,'nacionalidad'), sexo: waarde(q,'sexo'),
-        direccion: zf ? null : waarde(aq,'direccion'), municipio: zf ? null : waarde(aq,'municipio'), codigo_postal: zf ? null : waarde(aq,'codigoPostal'), pais: zf ? null : waarde(aq,'pais'),
-        telefono: zf ? null : (telNorm(waarde(aq,'telefono'), telLandcode(aq)) || null), /* 04-12-2026 b: met landnummer */ correo: zf ? null : (mailWaarde(aq) || null), adres_van_1: zf,
-        codigo_municipio: zf || !gemeenteNodig(aq) ? null : (waarde(aq,'codigoMunicipio') || null), /* 21-10-2026 e */
-        parentesco: jr < 18 ? waarde(q,'parentesco') : null,
-        handtekening: aanvraag ? (j === 1 ? hbPad.afbeelding() : null) : (tekentZelf(q) ? pads[q].afbeelding() : null)
-      });
-    }
+    for (var j = 1; j <= n; j++) personen.push(persoonData(j)); /* 09-12-2026 a: zelfde opbouw, nu ook voor Welkom terug */
     if (aanvraag) return verstuurAanvraag(n, personen);
     var knop = form.querySelector('.submit');
     knop.disabled = true; knop.textContent = t('bezig');
@@ -2041,6 +2089,23 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
     });
   });
 
+  /* de gegevens van persoon j zoals ze naar de database gaan (09-12-2026 a: uit de verstuurlus gehaald, ongewijzigd) */
+  function persoonData(j){
+    var q = 'p' + j + '_', tp = waarde(q,'tipoDocumento'), jr = leeftijd(waarde(q,'fechaNacimiento')), zf = modus === 'erbij' && isZelfde(q);
+    var aq = modus !== 'erbij' && j > 1 && isZelfde1(q) ? 'p1_' : q; /* bron van adres en contact */
+    return {
+      nombre: waarde(q,'nombre'), apellido1: waarde(q,'apellido1'), apellido2: (tp === 'NIF' || tp === 'NIE') ? (waarde(q,'apellido2') || null) : null, /* 10-10-2026 b: vakje bestaat alleen bij een Spaans document */
+      tipo_documento: tp === 'GEEN' ? null : tp,
+      numero_documento: tp === 'GEEN' ? null : waarde(q,'numeroDocumento').toUpperCase().replace(/\s+/g,''),
+      soporte_documento: (tp === 'NIF' || tp === 'NIE') ? waarde(q,'soporteDocumento').toUpperCase().replace(/\s+/g,'') : null,
+      fecha_nacimiento: waarde(q,'fechaNacimiento'), nacionalidad: waarde(q,'nacionalidad'), sexo: waarde(q,'sexo'),
+      direccion: zf ? null : waarde(aq,'direccion'), municipio: zf ? null : waarde(aq,'municipio'), codigo_postal: zf ? null : waarde(aq,'codigoPostal'), pais: zf ? null : waarde(aq,'pais'),
+      telefono: zf ? null : (telNorm(waarde(aq,'telefono'), telLandcode(aq)) || null), /* 04-12-2026 b: met landnummer */ correo: zf ? null : (mailWaarde(aq) || null), adres_van_1: zf,
+      codigo_municipio: zf || !gemeenteNodig(aq) ? null : (waarde(aq,'codigoMunicipio') || null), /* 21-10-2026 e */
+      parentesco: jr < 18 ? waarde(q,'parentesco') : null,
+      handtekening: aanvraag ? (j === 1 ? hbPad.afbeelding() : null) : (tekentZelf(q) ? pads[q].afbeelding() : null)
+    };
+  }
   /* 13-11-2026 e: het akkoord op de huisregels vastleggen bij het versturen. Eerst op deze telefoon (dezelfde sleutel als de gastenpagina
      gebruikte; lukt de database niet binnen 3 seconden, dan geeft de gastenpagina het bij een volgend bezoek nog één keer door), dan in de
      database met gast_akkoord. */
@@ -2248,6 +2313,10 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
         }
         /* 03-11-2026 e (Bart): tijdens een groep op de hele finca (evenement) eerst contact; de aanvraag blijft open en alles blijft ingevuld */
         if (j && j.fout === 'evenement'){ toonFoutMetApp(t('fAEvenement'), $('aAankomst')); return; }
+        /* 09-12-2026 a: Welkom terug (de gegevens van vorige keer zijn weg, of de hoofdboeker is jonger dan 18) */
+        if (j && j.fout === 'terug'){ wtUit(); toonFoutMetApp(t('wtWeg')); return; }
+        if (j && j.fout === 'hoofd18'){ toonFout(t('wtVolw'), $('wtKaart')); return; }
+        if (j && j.fout === 'contact'){ var hc = wtGekozen()[0]; if (hc){ wtOpen[hc.volgnr] = true; hc.tel = false; hc.mail = hc.mail === true; wtTeken(); } toonFout(t('wtContact', { naam: hc ? wtNaam(hc) : '' }), hc ? $('wt' + hc.volgnr + '_tel') : $('wtKaart')); return; }
         if (j && j.fout === 'onbekend') toonFoutMetApp(t('fLink')); else if (j && j.fout === 'datums') toonFoutMetApp(t('fADatums'), $('aAankomst')); else if (j && j.fout === 'tekens') toonFoutMetApp(t('fATekens')); else toonOpslaanFout();
         return;
       }
@@ -2262,9 +2331,180 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
   }
   function zetCamperVelden(){
     $('verblijfKaart').hidden = !aanvraag; $('hbKaart').hidden = !aanvraag;
-    $('personenKop').hidden = !aanvraag; $('allen').hidden = !aanvraag;
+    $('personenKop').hidden = !aanvraag; $('allen').hidden = !aanvraag || !!terug;
+    $('aantalKaart').hidden = modus === 'dicht' || !!terug; $('wtKaart').hidden = !terug; /* 09-12-2026 a (dicht: zoals zetModus) */
     document.querySelectorAll('[data-t="na2"], [data-t="daarna"]').forEach(function(el){ el.hidden = camper; });
     if (aanvraag && hbPad) hbPad.size();
+  }
+  /* 09-12-2026 a (Bart: "Welkom terug ... net zoals zelf verlengen, een soort van link stuurt ... meteen weer kunnen inchecken"; schetsen
+     akkoord "Ja, top"): de aanvraaglink van de knop Welkom terug in het profiel van een camper. camper_aanvraag_lees geeft dan 'terug': per
+     persoon van vorige keer de naam, de laatste 3 tekens van het document en of hij 18+ is, plus de camper (nooit geboortedatum, adres,
+     telefoon of e-mail). De gast kiest datums en zegt Ja (alles klopt nog) of Nee: dan vinkjes, Wijzigen (alleen document, adres en
+     contact; leeg = zoals vorige keer) en "+ Iemand anders erbij" (gewone kaart, met "zelfde adres als ..."). Personen van vorige keer gaan
+     als { terug: volgnr } naar camper_aanvraag_zet; de database vult de rest aan en kijkt alles nog eens na. Liever alles opnieuw: wtUit. */
+  function wtPersonen(){ return terug && terug.personen ? terug.personen : []; }
+  function wtNaam(x){ return [x.nombre, x.apellido1, x.apellido2].filter(Boolean).join(' '); }
+  /* wie er meekomt; de eerste volwassene van vorige keer vooraan (die is de hoofdboeker en tekent) */
+  function wtGekozen(){
+    var l = wtPersonen().filter(function(x){ return wtKeus === 'ja' || wtMee[x.volgnr]; });
+    for (var k = 0; k < l.length; k++) if (l[k].volwassen){ if (k > 0) l.unshift(l.splice(k, 1)[0]); break; }
+    return l;
+  }
+  function wtVraagTekst(n){
+    if (n === 1) return t('wtVraag1');
+    var w = WT_GETAL[taal] && WT_GETAL[taal][n];
+    return w ? t('wtVraagW', { w: w }) : t('wtVraagN', { n: n });
+  }
+  function wtTeken(){
+    if (!terug) return;
+    var titel = aanvraagNaam ? t('wtTitel', { naam: aanvraagNaam }) : t('wtTitel0'), h1 = document.querySelector('header h1');
+    if (h1) h1.textContent = titel;
+    $('wtVraag').textContent = wtVraagTekst(wtPersonen().length);
+    $('wtNamen').innerHTML = wtPersonen().map(function(x){ return '<div>' + esc(wtNaam(x)) + '</div>'; }).join('') + '<small>' + esc(t('wtVan')) + '</small>';
+    document.querySelectorAll('[data-wtkeus]').forEach(function(b){ var aan = b.getAttribute('data-wtkeus') === wtKeus; b.classList.toggle('aan', aan); b.setAttribute('aria-checked', aan ? 'true' : 'false'); });
+    /* review: bij Ja blijven gewijzigde gegevens en nieuwe personen staan (dan ook de lijst, met iedereen aangevinkt) */
+    var lijstNodig = wtKeus === 'nee' || (wtKeus === 'ja' && (wtExtra > 0 || Object.keys(wtOpen).length > 0));
+    $('wtLijst').hidden = !lijstNodig;
+    if (lijstNodig) wtLijstTeken(); else $('wtLijst').innerHTML = '';
+  }
+  var WT_VELDEN = ['tipo', 'nr', 'sop', 'dir', 'mun', 'cp', 'pais', 'tel', 'mail'];
+  function wtVeldenHtml(p, x){
+    var lab = function(id, key){ return '<label for="' + p + id + '">' + esc(t(key)) + '</label>'; };
+    return '<div class="wtvelden" id="' + p + 'velden"><p class="wtklein">' + esc(t('wtAlleenAnders')) + '</p><div class="grid">' +
+      '<div class="field wide">' + lab('tipo', 'docSoort') + kiesSelect(p + 'tipo', [['PAS','docPAS'],['OTRO','docOTRO'],['NIF','docNIF'],['NIE','docNIE']]) + '</div>' +
+      '<div class="field wide">' + lab('nr', 'docNummer') + '<input id="' + p + 'nr" class="mono" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="15" placeholder="' + esc(t('wtDocNieuw')) + '">' +
+        (x.doc ? '<span class="wtklein">' + esc(t('wtDocNu', { d: x.doc })) + '</span>' : '') + '</div>' +
+      '<div class="field wide" id="' + p + 'sop_veld" hidden>' + lab('sop', 'soporte') + '<input id="' + p + 'sop" class="mono" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>' +
+      '<div class="field wide">' + lab('dir', 'adres') + '<input id="' + p + 'dir" autocomplete="off" maxlength="150"></div>' +
+      '<div class="field">' + lab('mun', 'woonplaats') + '<input id="' + p + 'mun" autocomplete="off" maxlength="100"></div>' +
+      '<div class="field">' + lab('cp', 'postcode') + '<input id="' + p + 'cp" autocomplete="off" maxlength="20"></div>' +
+      '<div class="field wide">' + lab('pais', 'land') + '<select id="' + p + 'pais" data-land></select></div>' +
+      '<div class="field">' + lab('tel', 'telefoon') + '<input id="' + p + 'tel" type="tel" inputmode="tel" autocomplete="off" maxlength="30"></div>' +
+      '<div class="field">' + lab('mail', 'email') + '<input id="' + p + 'mail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" maxlength="250"></div>' +
+    '</div></div>';
+  }
+  function wtLijstTeken(){
+    var lijst = $('wtLijst'), bewaard = {};
+    lijst.querySelectorAll('input:not([type=checkbox]),select').forEach(function(el){ bewaard[el.id] = el.value; });
+    var h = '<p class="wtklein">' + esc(t('wtLijstHint')) + '</p>';
+    wtPersonen().forEach(function(x){
+      var v = x.volgnr, p = 'wt' + v + '_';
+      h += '<div class="wtrij"><label class="wtwie"><input type="checkbox" id="' + p + 'mee" data-wtmee="' + v + '"' + (wtMee[v] ? ' checked' : '') + '><span><b>' + esc(wtNaam(x)) + '</b>' +
+        (x.doc ? '<small>' + esc(t('wtDoc', { d: x.doc })) + '</small>' : '') + '</span></label>' +
+        (wtOpen[v] ? '' : '<button type="button" class="wtwijzig" data-wtopen="' + v + '">' + esc(t('wtWijzig')) + '</button>') + '</div>';
+      if (wtOpen[v]) h += wtVeldenHtml(p, x);
+    });
+    h += '<button type="button" class="wtplus" id="wtPlus">' + esc(t('wtPlus')) + '</button>' +
+      (wtExtra ? '<button type="button" class="wtplus" id="wtMin" style="font-weight:400">' + esc(t('wtMin')) + '</button>' : '') +
+      '<button type="button" class="wtopnieuw" id="wtOpnieuw">' + esc(t('wtOpnieuw')) + '</button>';
+    lijst.innerHTML = h;
+    vertaalIn(lijst);
+    Object.keys(bewaard).forEach(function(id){ var el = $(id); if (el) el.value = bewaard[id]; });
+    wtPersonen().forEach(function(x){ wtSop('wt' + x.volgnr + '_'); });
+  }
+  function vertaalIn(el){
+    el.querySelectorAll('[data-t]').forEach(function(x){ x.textContent = t(x.getAttribute('data-t')); });
+    el.querySelectorAll('select[data-land]').forEach(vulLandSelect);
+    el.querySelectorAll('select[data-kies]').forEach(function(sel){ if (sel.options[0]) sel.options[0].textContent = t('kies'); });
+  }
+  function wtSop(p){ var s = $(p + 'tipo'), v = $(p + 'sop_veld'); if (s && v) v.hidden = !(s.value === 'NIF' || s.value === 'NIE'); }
+  /* nieuwe personen: de gewone kaarten, genummerd na wie er van vorige keer meekomt, met "zelfde adres als <hoofdboeker>" */
+  function wtExtraZet(){
+    modus = wtExtra ? 'erbij' : 'alles'; offset = wtGekozen().length;
+    vulAantal(); aantalSel.value = wtExtra ? String(wtExtra) : '';
+    bouw();
+    /* een nieuwe kaart begint met "zelfde adres en contactgegevens als <hoofdboeker>" aangevinkt (de meeste reizen samen); daarna wat de gast kiest */
+    for (var i = 1; i <= wtExtra; i++){ var c = $('p' + i + '_zelfde'); if (c && !wtZelfdeGezet[i]){ c.checked = true; c.dispatchEvent(new Event('change', { bubbles:true })); wtZelfdeGezet[i] = true; } }
+  }
+  /* liever alles opnieuw: het gewone aanvraagformulier (Welkom terug uit voor deze pagina) */
+  function wtUit(){
+    terug = null; wtKeus = null; wtMee = {}; wtOpen = {}; wtExtra = 0; wtZelfdeGezet = {}; modus = 'alles'; offset = 0;
+    vulAantal(); aantalSel.value = ''; bouw(); vertaal();
+  }
+  $('wtKaart').addEventListener('click', function(e){
+    var k = e.target.closest ? e.target.closest('[data-wtkeus],[data-wtopen],#wtPlus,#wtMin,#wtOpnieuw') : null;
+    if (!k) return;
+    if (k.hasAttribute('data-wtkeus')){
+      wtKeus = k.getAttribute('data-wtkeus');
+      if (wtKeus === 'ja'){ wtPersonen().forEach(function(x){ wtMee[x.volgnr] = true; }); if (wtExtra) wtExtraZet(); }
+      else if (!Object.keys(wtMee).some(function(v){ return wtMee[v]; })) wtPersonen().forEach(function(x){ wtMee[x.volgnr] = true; });
+      wtTeken(); vinkjesStraks(); conceptStraks(); return;
+    }
+    if (k.hasAttribute('data-wtopen')){ wtOpen[k.getAttribute('data-wtopen')] = true; wtLijstTeken(); conceptStraks(); var eerst = $('wt' + k.getAttribute('data-wtopen') + '_tipo'); if (eerst) eerst.focus(); return; }
+    if (k.id === 'wtPlus'){ wtExtra = Math.min(20 - wtGekozen().length, wtExtra + 1); wtExtraZet(); wtLijstTeken(); conceptStraks(); var c = $('p' + wtExtra + '_card'); if (c) c.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+    if (k.id === 'wtMin'){ delete wtZelfdeGezet[wtExtra]; wtExtra = Math.max(0, wtExtra - 1); wtExtraZet(); wtLijstTeken(); conceptStraks(); return; }
+    if (k.id === 'wtOpnieuw'){ wtUit(); conceptStraks(); $('personenKop').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+  });
+  $('wtKaart').addEventListener('change', function(e){
+    var el = e.target;
+    if (el.hasAttribute && el.hasAttribute('data-wtmee')){
+      wtMee[el.getAttribute('data-wtmee')] = el.checked;
+      if (!el.checked && wtKeus === 'ja'){ wtKeus = 'nee'; wtTeken(); } /* niet iedereen komt: dan is het Nee */
+      if (wtExtra) wtExtraZet(); conceptStraks(); return;
+    }
+    if (el.id && /^wt\d+_tipo$/.test(el.id)) wtSop(el.id.replace('tipo', ''));
+    if (el.id && /^wt\d+_mail$/.test(el.id) && /\s/.test(el.value)) el.value = el.value.replace(/\s+/g, '');
+  });
+  /* camper van vorige keer in stap 1 (alleen lege vakjes; een bewaard concept gaat voor) */
+  function wtVoorinvullen(){
+    if (!terug) return;
+    wtExtraZet(); /* een bewaard concept van het gewone formulier (aantal personen) telt hier niet */
+    var zet = function(id, v){ var el = $(id); if (el && !el.value && v !== null && v !== undefined && v !== ''){ el.value = String(v); el.classList.add('filled'); } };
+    zet('aKenteken', terug.kenteken); zet('aMerk', terug.merk);
+    if (terug.lengte !== null && terug.lengte !== undefined && terug.lengte !== '') zet('aLengte', meter(Number(terug.lengte)));
+    if (typeof terug.stroom === 'boolean') zet('aStroom', terug.stroom ? 'ja' : 'nee');
+    if (terug.dier && !$('aDier').value && [].some.call($('aDier').options, function(o){ return o.value === terug.dier; })){
+      $('aDier').value = terug.dier; $('aDierAantal_veld').hidden = false; $('aDierAantal').value = String(Math.min(9, Math.max(1, terug.dier_aantal || 1)));
+    }
+  }
+  function wtFout(){
+    if (!wtKeus) return { tekst: t('wtKies'), veld: $('wtKaart') };
+    var l = wtGekozen();
+    if (!l.length && !wtExtra) return { tekst: t('wtNiemand'), veld: $('wtLijst') };
+    if (!l.length || !l[0].volwassen) return { tekst: t('wtVolw'), veld: $('wtKaart') };
+    /* review: de hoofdboeker moet bereikbaar zijn; ontbreken telefoon of e-mail van vorige keer, dan Wijzigen openen en erom vragen */
+    var h = l[0], hp = 'wt' + h.volgnr + '_';
+    if ((h.tel === false && !(wtOpen[h.volgnr] && waarde(hp, 'tel'))) || (h.mail === false && !(wtOpen[h.volgnr] && waarde(hp, 'mail')))){
+      if (!wtOpen[h.volgnr]){ wtOpen[h.volgnr] = true; wtTeken(); }
+      return { tekst: t('wtContact', { naam: wtNaam(h) }), veld: $(hp + (h.tel === false && !waarde(hp, 'tel') ? 'tel' : 'mail')) };
+    }
+    for (var i = 0; i < l.length; i++){
+      var v = l[i].volgnr, p = 'wt' + v + '_';
+      if (!wtOpen[v]) continue;
+      var tipo = waarde(p, 'tipo'), nr = waarde(p, 'nr');
+      if (tipo && !nr) return { tekst: t('wtDocNr'), veld: $(p + 'nr') };
+      if ((tipo === 'NIF' || tipo === 'NIE') && !waarde(p, 'sop')) return { tekst: t('wtSop'), veld: $(p + 'sop') };
+      var adres = ['dir', 'mun', 'cp', 'pais'], gevuldA = adres.filter(function(f){ return waarde(p, f); });
+      if (gevuldA.length && gevuldA.length < adres.length){ var leeg = adres.filter(function(f){ return !waarde(p, f); })[0]; return { tekst: t('wtAdres'), veld: $(p + leeg) }; }
+      var mail = waarde(p, 'mail').replace(/\s+/g, '');
+      if (mail && !MAIL_RE.test(mail)) return { tekst: t('wtMail'), veld: $(p + 'mail') };
+    }
+    return null;
+  }
+  function wtVerstuur(){
+    var f = wtFout(); if (f){ toonFout(f.tekst, f.veld); return; }
+    for (var i = 1; i <= wtExtra; i++){
+      var pf = persoonFout(i);
+      if (pf){ if (pf.pad) pf.veld.classList.add('fout-veld'); toonFout(pf.tekst, pf.veld); return; }
+    }
+    var tv = [].slice.call(document.querySelectorAll('input')).filter(function(el){ return el.offsetParent !== null && /[<>]/.test(el.value); })[0];
+    if (tv){ toonFout(t('fATekens'), tv); return; }
+    if (!(hbPad && hbPad.heeftInkt())){ $('hb_pad').classList.add('fout-veld'); toonFout(t('fAHb'), $('hb_pad')); return; }
+    var personen = wtGekozen().map(function(x, k){
+      var o = { terug: x.volgnr, nombre: x.nombre || '', apellido1: x.apellido1 || '', handtekening: k === 0 ? hbPad.afbeelding() : null };
+      if (wtOpen[x.volgnr]){
+        var p = 'wt' + x.volgnr + '_', tipo = waarde(p, 'tipo'), nr = waarde(p, 'nr').toUpperCase().replace(/\s+/g, ''), sop = waarde(p, 'sop').toUpperCase().replace(/\s+/g, '');
+        if (tipo) o.tipo_documento = tipo;
+        if (nr) o.numero_documento = nr;
+        if (sop && (tipo === 'NIF' || tipo === 'NIE')) o.soporte_documento = sop;
+        if (waarde(p, 'dir')){ o.direccion = waarde(p, 'dir'); o.municipio = waarde(p, 'mun'); o.codigo_postal = waarde(p, 'cp'); o.pais = waarde(p, 'pais'); }
+        var tel = telNorm(waarde(p, 'tel'), LANDNUMMER[waarde(p, 'pais')] || ''); if (tel) o.telefono = tel;
+        var mail = waarde(p, 'mail').replace(/\s+/g, ''); if (mail) o.correo = mail;
+      }
+      return o;
+    });
+    for (var j = 1; j <= wtExtra; j++){ var nieuw = persoonData(j); nieuw.handtekening = null; personen.push(nieuw); }
+    return verstuurAanvraag(personen.length, personen);
   }
   if (aanvraag){
     $('aAankomst').min = vandaagIso(); $('aVertrek').min = vandaagIso(); $('aAankomst').max = plusDagen(vandaagIso(), 365);
@@ -2300,10 +2540,13 @@ Object.keys(T_REGELS).forEach(function(l){ if (T[l]) Object.keys(T_REGELS[l]).fo
       boekingStatus = 'aanvraag';
       zetMaxLengte(j);
       aanvraagNaam = typeof j.naam === 'string' ? j.naam : '';
+      /* 09-12-2026 a: Welkom terug */
+      if (j.terug && Array.isArray(j.terug.personen) && j.terug.personen.length){ terug = j.terug; wtMee = {}; terug.personen.forEach(function(x){ wtMee[x.volgnr] = true; }); }
       var eigenKeuze = false; try { eigenKeuze = !!localStorage.getItem('ontbijtTaal'); } catch(e){}
       if (!eigenKeuze && j.taal && TALEN.indexOf(j.taal) >= 0 && !(j.taal === 'en' && (taal === 'fi' || taal === 'no' || taal === 'sv' || taal === 'pl'))) taal = j.taal; /* 30-09-2026 b: Finse gasten krijgen via Bart een Engelse link (Fins bestaat niet in de berichten); staat hun telefoon op Fins, dan de pagina in het Fins */
       vertaal();
       conceptHerstel();
+      wtVoorinvullen(); /* 09-12-2026 a */
     }).catch(function(){ boekingStatus = 'fout'; toonBoeking(); });
   } else if (CODE){
     rpc('gast_checkin_lees', { p_code: CODE }).then(function(j){
