@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="10-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="23-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -3380,6 +3380,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
 <dialog id="aankondiging"><div class="dlg">
   <h3>Aankondiging</h3>
   <p class="leeg" style="margin:0 0 10px">Gasten die er die dag zijn, zien dit op hun eigen pagina en kunnen zich opgeven tot de dag en tijd die je hieronder kiest (gewoonlijk 12:00 uur op de dag zelf). Aanmeldingen komen automatisch op hun bon. Op het startscherm staat daarna per gast een WhatsApp-knop met een uitnodiging in hun eigen taal.</p>
+  <p class="leeg" style="margin:0 0 10px">Gasten zien alleen de feiten: wat, wanneer, de prijzen en tot wanneer ze zich kunnen opgeven. Wat er op het menu staat en waar, zet je bij Extra uitleg.</p>
   <div class="row"><label for="akSoort">Wat</label><select id="akSoort"><option value="paella">Paella-avond (paella met kip, door de paellakok)</option><option value="anders">Iets anders</option></select></div>
   <div class="row" id="akTitelRij" hidden><label for="akTitel">Naam van de avond</label><input id="akTitel" placeholder="bijvoorbeeld Tapasavond" autocomplete="off"></div>
   <div class="two">
@@ -3395,11 +3396,14 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <div><label for="akPrijs">Per persoon (€)</label><input id="akPrijs" type="number" step="0.50" min="0" value="17.50"></div>
     <div><label for="akPrijsKind">Kind tot 12 (€)</label><input id="akPrijsKind" type="number" step="0.50" min="0" value="8.00"></div>
   </div>
-  <div class="two">
-    <div><label for="akSangria">Kan sangria (€)</label><input id="akSangria" type="number" step="0.50" min="0" value="16.50"></div>
-    <div><label for="akMin">Minimum personen</label><input id="akMin" type="number" step="1" min="0" value="10"></div>
-  </div>
-  <div class="row" style="margin-top:7px"><label for="akToel">Extra uitleg voor gasten (mag leeg)</label><textarea id="akToel" rows="3" maxlength="400" placeholder="Bijvoorbeeld: Gaat door bij genoeg aanmeldingen."></textarea></div>
+  <!-- 23-12-2026 a (Bart: "als ik de optie Sangria aan of uitzet, dat hij dan een extra tekst toevoegt"): sangria aan/uit, minimum mag leeg -->
+  <div class="bkblok" style="margin-top:10px"><label class="bkaan"><input type="checkbox" id="akSangriaAan"> Sangria aanbieden</label>
+    <div id="akSangriaVak"><label for="akSangria">Prijs per kan (€)</label><input id="akSangria" type="number" step="0.50" min="0" value="16.50"></div>
+    <p class="leeg" style="margin:4px 0 0;font-size:12px">Staat het aan, dan zien gasten de zin over de kan sangria en kunnen ze die bestellen.</p></div>
+  <div class="row"><label for="akMin">Minimum personen (mag leeg)</label><input id="akMin" type="number" step="1" min="0" placeholder="Geen minimum"></div>
+  <div class="row" style="margin-top:7px"><label for="akToel">Extra uitleg voor gasten (mag leeg)</label><textarea id="akToel" rows="4" maxlength="400" placeholder="Bijvoorbeeld: wat er op het menu staat en waar (op het terras of binnen)."></textarea></div>
+  <p class="leeg" id="akBronTekst" style="margin:2px 0 0;font-size:12px" hidden></p>
+  <div class="row" id="akVorigeRij" hidden style="margin-top:4px"><button type="button" class="klein" id="akVorige"></button></div>
   <p class="leeg" style="margin:0;font-size:12px">Typ in het Nederlands, de app vertaalt het. Gasten zien het op hun pagina en in het WhatsApp-bericht.</p>
   <p class="err" id="akErr"></p>
   <div class="row" style="margin-top:12px">
@@ -3774,7 +3778,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   </div>
 </div></dialog>
 
-<script src="teksten.js?v=09122026a"></script>
+<script src="teksten.js?v=23122026a"></script>
 <script src="datumkiezer.js?v=01122026a"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -6554,7 +6558,7 @@ const GT = {
         campersDicht:"Op dit moment is het ontbijt alleen voor onze B&B-gasten. Voor koffie, thee of een drankje uit de honesty bar zijn jullie uiteraard van harte welkom.",
         uitlegCamper:"Ook als campergast kun je bij ons ontbijten.",
         aangevraagd:"Aangevraagd. We laten je snel weten of het lukt.", beschikbaar:"Beschikbaar ✓ Tot morgen!", nietBeschikbaar:"Helaas niet beschikbaar voor deze ochtend. Voor koffie, thee of een drankje uit de honesty bar zijn jullie uiteraard van harte welkom.",
-        paella:"Paella met kip, gekookt door een paellakok", aankUitleg:(a, d, s) => `${d} om ${a.tijd}: ${a.titel}, op het terras. € ${pr(a.prijs)} per persoon, kinderen tot 12 jaar € ${pr(a.prijs_kind)}. Er is ook een kan sangria (wit of rood, huisgemaakt door Loes) te bestellen voor € ${pr(a.prijs_sangria)}. Doe je mee? Geef hieronder door met hoeveel personen, tot ${(s || d).toLowerCase()} ${a.sluit_tijd || "12:00"} uur.`,
+        paella:"Paella met kip, gekookt door een paellakok", aankUitleg:(a, d, s) => `${d} om ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per persoon, kinderen tot 12 jaar € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Er is ook een kan sangria (wit of rood, huisgemaakt door Loes) te bestellen voor € ${pr(a.prijs_sangria)}. ` : ""}Doe je mee? Geef hieronder door met hoeveel personen, tot ${(s || d).toLowerCase()} ${a.sluit_tijd || "12:00"} uur.`,
         mededelingKop:"Belangrijk bericht van Finca KaYu", br:{ berichtKop:"Bericht van Finca KaYu", afgehaald:"Afgehaald ✓", kop:"Broodjes voor de ochtend", uitleg:"Bij elke dag zie je tot hoe laat je kunt bestellen en hoe laat je de broodjes ophaalt bij de bar. Het bedrag komt op jullie rekening bij de honesty bar.", ophalen:"Ophalen bij de bar, {van} tot {tot}", zondag:"Zondag: winkel dicht", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Ophalen bij de bar om {van}", bestelTotTijd:"Bestellen tot {bt} uur", dagDicht:d => `${d}: winkel dicht`, datumDicht:"Deze dag: winkel dicht", dicht:"De winkel is op dit moment dicht, bestellen kan even niet.", gesloten:"Bestellen voor deze ochtend is gesloten (tot {bt} uur).", geweest:"Geweest", bevestig:"Bestelling bevestigen", wijzig:"Wijziging bevestigen", besteld:"Besteld ✓", niets:"Niets besteld", nietBevestigd:"Nog niet bevestigd, tik op de knop", opm:"Opmerking (niet verplicht)", start:"Broodjes morgen", leeg:"Er staat nog niets in de winkel.", ontbijtKop:"Liever een compleet ontbijt?", ontbijt:"Ontbijt kan op aanvraag, afhankelijk van beschikbaarheid. Stuur ons even een WhatsApp.", wa:"WhatsApp" }, aankKop:"Deze week op de finca", volw:"Volwassenen", kind12:"Kinderen tot 12 jaar", wit:"Kan sangria wit", rood:"Kan sangria rood", aangemeld:"Aangemeld ✓", nietAangemeld:"Nog niet aangemeld", aankGesloten:"Opgeven is gesloten. Toch nog mee? App ons even: +34 722 162 962",
         tabs:{ start:"Start", bar:"Honesty bar", ontbijt:"Ontbijt", broodjes:"Broodjes", meer:"Meer", rekening:"Rekening", extras:"Extra's", tips:"Tips", info:"Handleiding", contact:"Contact", omgeving:"Omgeving" },
         gerechtInfo:{"Avocado Smash": "Geroosterd bruin of wit brood met verse avocado, 2 eieren en cherrytomaatjes.", "Yoghurt Bowl": "Romige yoghurt met vers fruit, granola, chiazaad en noten.", "Overnight Apple Oat": "Havermout met amandelmelk, appel, kaneel, noten en chiazaad.", "Uitsmijter ham": "3 gebakken eieren met ham en kaas, op geroosterd bruin of wit brood.", "Uitsmijter kip": "3 gebakken eieren met kip en kaas, op geroosterd bruin of wit brood.", "Pannenkoekenwafels": "Pannenkoeken in de vorm van wafels, met seizoensfruit, chocolade en slagroom."},
@@ -6597,7 +6601,7 @@ const GT = {
         campersDicht:"At the moment breakfast is for our B&B guests only. You are of course very welcome for coffee, tea or a drink from the honesty bar.",
         uitlegCamper:"As a camper guest you can join us for breakfast too.",
         aangevraagd:"Requested. We will let you know shortly if it is possible.", beschikbaar:"Available ✓ See you tomorrow!", nietBeschikbaar:"Unfortunately not available this morning. You are of course very welcome for coffee, tea or a drink from the honesty bar.",
-        paella:"Chicken paella, cooked by a paella chef", aankUitleg:(a, d, s) => `${d} at ${a.tijd}: ${a.titel}, on the terrace. € ${pr(a.prijs)} per person, children up to 12 € ${pr(a.prijs_kind)}. You can also order a jug of sangria (white or red, homemade by Loes) for € ${pr(a.prijs_sangria)}. Joining us? Let us know below with how many people, until ${s || d} ${a.sluit_tijd || "12:00"}.`,
+        paella:"Chicken paella, cooked by a paella chef", aankUitleg:(a, d, s) => `${d} at ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per person, children up to 12 € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `You can also order a jug of sangria (white or red, homemade by Loes) for € ${pr(a.prijs_sangria)}. ` : ""}Joining us? Let us know below with how many people, until ${s || d} ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Important message from Finca KaYu", br:{ berichtKop:"Message from Finca KaYu", afgehaald:"Collected ✓", kop:"Fresh bread for the morning", uitleg:"For each day you can see until when you can order and when to collect your bread at the bar. The amount goes on your honesty bar bill.", ophalen:"Collect at the bar, {van} to {tot}", zondag:"Sunday: shop closed", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Collect at the bar at {van}", bestelTotTijd:"Order until {bt}", dagDicht:d => `${d}: shop closed`, datumDicht:"On this day: shop closed", dicht:"The shop is closed at the moment, ordering is not possible right now.", gesloten:"Ordering for this morning is closed (until {bt}).", geweest:"Past", bevestig:"Confirm order", wijzig:"Confirm change", besteld:"Ordered ✓", niets:"Nothing ordered", nietBevestigd:"Not confirmed yet, tap the button", opm:"Note (optional)", start:"Bread tomorrow", leeg:"The shop is empty for now.", ontbijtKop:"Prefer a full breakfast?", ontbijt:"Breakfast is available on request, depending on availability. Send us a WhatsApp.", wa:"WhatsApp" }, aankKop:"This week at the finca", volw:"Adults", kind12:"Children up to 12", wit:"Jug of white sangria", rood:"Jug of red sangria", aangemeld:"Signed up ✓", nietAangemeld:"Not signed up yet", aankGesloten:"Sign-up is closed. Still want to join? Send us a WhatsApp: +34 722 162 962",
         tabs:{ start:"Home", bar:"Honesty bar", ontbijt:"Breakfast", broodjes:"Bread", meer:"More", rekening:"Bill", extras:"Extras", tips:"Tips", info:"Guest guide", contact:"Contact", omgeving:"Around us" },
         gerechtInfo:{"Avocado Smash": "Toasted brown or white bread with fresh avocado, 2 eggs and cherry tomatoes.", "Yoghurt Bowl": "Creamy yoghurt with fresh fruit, granola, chia seeds and nuts.", "Overnight Apple Oat": "Oats with almond milk, apple, cinnamon, nuts and chia seeds.", "Uitsmijter ham": "3 fried eggs with ham and cheese, on toasted brown or white bread.", "Uitsmijter kip": "3 fried eggs with chicken and cheese, on toasted brown or white bread.", "Pannenkoekenwafels": "Pancake-style waffles with seasonal fruit, chocolate and whipped cream."},
@@ -6640,7 +6644,7 @@ const GT = {
         campersDicht:"Im Moment ist das Frühstück nur für unsere B&B-Gäste. Für Kaffee, Tee oder ein Getränk aus der Honesty Bar seid ihr natürlich herzlich willkommen.",
         uitlegCamper:"Auch als Campinggast könnt ihr bei uns frühstücken.",
         aangevraagd:"Angefragt. Wir geben euch bald Bescheid, ob es klappt.", beschikbaar:"Verfügbar ✓ Bis morgen!", nietBeschikbaar:"Leider an diesem Morgen nicht verfügbar. Für Kaffee, Tee oder ein Getränk aus der Honesty Bar seid ihr natürlich herzlich willkommen.",
-        paella:"Hähnchen-Paella, gekocht von einem Paella-Koch", aankUitleg:(a, d, s) => `${d} um ${a.tijd}: ${a.titel}, auf der Terrasse. € ${pr(a.prijs)} pro Person, Kinder bis 12 Jahre € ${pr(a.prijs_kind)}. Dazu gibt es einen Krug Sangria (weiß oder rot, hausgemacht von Loes) für € ${pr(a.prijs_sangria)}. Seid ihr dabei? Gebt unten an, mit wie vielen Personen, bis ${s || d} ${a.sluit_tijd || "12:00"} Uhr.`,
+        paella:"Hähnchen-Paella, gekocht von einem Paella-Koch", aankUitleg:(a, d, s) => `${d} um ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} pro Person, Kinder bis 12 Jahre € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Dazu gibt es einen Krug Sangria (weiß oder rot, hausgemacht von Loes) für € ${pr(a.prijs_sangria)}. ` : ""}Seid ihr dabei? Gebt unten an, mit wie vielen Personen, bis ${s || d} ${a.sluit_tijd || "12:00"} Uhr.`,
         mededelingKop:"Wichtige Nachricht von Finca KaYu", br:{ berichtKop:"Nachricht von Finca KaYu", afgehaald:"Abgeholt ✓", kop:"Frisches Brot für den Morgen", uitleg:"Bei jedem Tag seht ihr, bis wann ihr bestellen könnt und wann ihr das Brot an der Bar abholt. Der Betrag kommt auf eure Honesty-Bar-Rechnung.", ophalen:"Abholung an der Bar, {van} bis {tot}", zondag:"Sonntag: Laden geschlossen", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Abholung an der Bar um {van}", bestelTotTijd:"Bestellen bis {bt} Uhr", dagDicht:d => `${d}: Laden geschlossen`, datumDicht:"An diesem Tag: Laden geschlossen", dicht:"Der Laden ist im Moment geschlossen, bestellen geht gerade nicht.", gesloten:"Bestellen für diesen Morgen ist geschlossen (bis {bt} Uhr).", geweest:"Vorbei", bevestig:"Bestellung bestätigen", wijzig:"Änderung bestätigen", besteld:"Bestellt ✓", niets:"Nichts bestellt", nietBevestigd:"Noch nicht bestätigt, tippt auf den Knopf", opm:"Anmerkung (optional)", start:"Brötchen morgen", leeg:"Im Laden ist noch nichts.", ontbijtKop:"Lieber ein komplettes Frühstück?", ontbijt:"Frühstück gibt es auf Anfrage, je nach Verfügbarkeit. Schickt uns kurz eine WhatsApp.", wa:"WhatsApp" }, aankKop:"Diese Woche auf der Finca", volw:"Erwachsene", kind12:"Kinder bis 12 Jahre", wit:"Krug Sangria weiß", rood:"Krug Sangria rot", aangemeld:"Angemeldet ✓", nietAangemeld:"Noch nicht angemeldet", aankGesloten:"Die Anmeldung ist geschlossen. Trotzdem dabei? Schreibt uns per WhatsApp: +34 722 162 962",
         tabs:{ start:"Start", bar:"Honesty Bar", ontbijt:"Frühstück", broodjes:"Brötchen", meer:"Mehr", rekening:"Rechnung", extras:"Extras", tips:"Tipps", info:"Gästehandbuch", contact:"Kontakt", omgeving:"Umgebung" },
         gerechtInfo:{"Avocado Smash": "Getoastetes helles oder dunkles Brot mit frischer Avocado, 2 Eiern und Kirschtomaten.", "Yoghurt Bowl": "Cremiger Joghurt mit frischem Obst, Granola, Chiasamen und Nüssen.", "Overnight Apple Oat": "Haferflocken mit Mandelmilch, Apfel, Zimt, Nüssen und Chiasamen.", "Uitsmijter ham": "3 Spiegeleier mit Schinken und Käse, auf getoastetem hellem oder dunklem Brot.", "Uitsmijter kip": "3 Spiegeleier mit Hähnchen und Käse, auf getoastetem hellem oder dunklem Brot.", "Pannenkoekenwafels": "Pfannkuchen in Waffelform, mit Obst der Saison, Schokolade und Sahne."},
@@ -6683,7 +6687,7 @@ const GT = {
         campersDicht:"En este momento el desayuno es solo para nuestros huéspedes del B&B. Para un café, un té o una bebida del honesty bar sois, por supuesto, bienvenidos.",
         uitlegCamper:"Como huéspedes de autocaravana también podéis desayunar con nosotros.",
         aangevraagd:"Solicitado. Os diremos pronto si es posible.", beschikbaar:"Disponible ✓ ¡Hasta mañana!", nietBeschikbaar:"Lamentablemente no está disponible esta mañana. Para un café, un té o una bebida del honesty bar sois, por supuesto, bienvenidos.",
-        paella:"Paella de pollo, cocinada por un paellero", aankUitleg:(a, d, s) => `${d} a las ${a.tijd}: ${a.titel}, en la terraza. ${pr(a.prijs)} € por persona, niños hasta 12 años ${pr(a.prijs_kind)} €. También se puede pedir una jarra de sangría (blanca o tinta, casera de Loes) por ${pr(a.prijs_sangria)} €. ¿Os apuntáis? Indicad abajo cuántas personas, hasta el ${(s || d).toLowerCase()} a las ${a.sluit_tijd || "12:00"}.`,
+        paella:"Paella de pollo, cocinada por un paellero", aankUitleg:(a, d, s) => `${d} a las ${a.tijd}: ${a.titel}. ${pr(a.prijs)} € por persona, niños hasta 12 años ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `También se puede pedir una jarra de sangría (blanca o tinta, casera de Loes) por ${pr(a.prijs_sangria)} €. ` : ""}¿Os apuntáis? Indicad abajo cuántas personas, hasta el ${(s || d).toLowerCase()} a las ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Mensaje importante de Finca KaYu", br:{ berichtKop:"Mensaje de Finca KaYu", afgehaald:"Recogido ✓", kop:"Pan fresco para la mañana", uitleg:"En cada día veis hasta qué hora podéis pedir y a qué hora recogéis el pan en el bar. El importe va a vuestra cuenta del honesty bar.", ophalen:"Recoger en el bar, de {van} a {tot}", zondag:"Domingo: tienda cerrada", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Recoger en el bar a las {van}", bestelTotTijd:"Pedidos hasta las {bt}", dagDicht:d => `${d}: tienda cerrada`, datumDicht:"Este día: tienda cerrada", dicht:"La tienda está cerrada en este momento, ahora no se puede pedir.", gesloten:"Los pedidos para esta mañana están cerrados (hasta las {bt}).", geweest:"Pasado", bevestig:"Confirmar pedido", wijzig:"Confirmar cambio", besteld:"Pedido ✓", niets:"Nada pedido", nietBevestigd:"Todavía sin confirmar, pulsad el botón", opm:"Comentario (opcional)", start:"Pan mañana", leeg:"Todavía no hay nada en la tienda.", ontbijtKop:"¿Preferís un desayuno completo?", ontbijt:"El desayuno es posible bajo petición, según disponibilidad. Enviadnos un WhatsApp.", wa:"WhatsApp" }, aankKop:"Esta semana en la finca", volw:"Adultos", kind12:"Niños hasta 12 años", wit:"Jarra de sangría blanca", rood:"Jarra de sangría tinta", aangemeld:"Apuntados ✓", nietAangemeld:"Todavía no apuntados", aankGesloten:"La inscripción está cerrada. ¿Queréis venir igualmente? Escribidnos por WhatsApp: +34 722 162 962",
         tabs:{ start:"Inicio", bar:"Honesty bar", ontbijt:"Desayuno", broodjes:"Pan", meer:"Más", rekening:"Cuenta", extras:"Extras", tips:"Ideas", info:"Guía del huésped", contact:"Contacto", omgeving:"Alrededores" },
         gerechtInfo:{"Avocado Smash": "Pan tostado blanco o integral con aguacate fresco, 2 huevos y tomates cherry.", "Yoghurt Bowl": "Yogur cremoso con fruta fresca, granola, semillas de chía y frutos secos.", "Overnight Apple Oat": "Avena con leche de almendras, manzana, canela, frutos secos y semillas de chía.", "Uitsmijter ham": "3 huevos fritos con jamón y queso, sobre pan tostado blanco o integral.", "Uitsmijter kip": "3 huevos fritos con pollo y queso, sobre pan tostado blanco o integral.", "Pannenkoekenwafels": "Tortitas en forma de gofre, con fruta de temporada, chocolate y nata montada."},
@@ -6726,7 +6730,7 @@ const GT = {
         campersDicht:"Al momento la colazione è solo per i nostri ospiti del B&B. Per un caffè, un tè o una bevanda dall'honesty bar siete naturalmente i benvenuti.",
         uitlegCamper:"Anche come ospiti camper potete fare colazione da noi.",
         aangevraagd:"Richiesto. Vi diremo presto se è possibile.", beschikbaar:"Disponibile ✓ A domani!", nietBeschikbaar:"Purtroppo non disponibile per questa mattina. Per un caffè, un tè o una bevanda dall'honesty bar siete naturalmente i benvenuti.",
-        paella:"Paella di pollo, cucinata da un cuoco di paella", aankUitleg:(a, d, s) => `${d} alle ${a.tijd}: ${a.titel}, sulla terrazza. € ${pr(a.prijs)} a persona, bambini fino a 12 anni € ${pr(a.prijs_kind)}. Si può ordinare anche una caraffa di sangria (bianca o rossa, fatta in casa da Loes) a € ${pr(a.prijs_sangria)}. Venite? Indicate qui sotto in quanti, entro ${(s || d).toLowerCase()} alle ${a.sluit_tijd || "12:00"}.`,
+        paella:"Paella di pollo, cucinata da un cuoco di paella", aankUitleg:(a, d, s) => `${d} alle ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} a persona, bambini fino a 12 anni € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Si può ordinare anche una caraffa di sangria (bianca o rossa, fatta in casa da Loes) a € ${pr(a.prijs_sangria)}. ` : ""}Venite? Indicate qui sotto in quanti, entro ${(s || d).toLowerCase()} alle ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Messaggio importante da Finca KaYu", br:{ berichtKop:"Messaggio da Finca KaYu", afgehaald:"Ritirato ✓", kop:"Pane fresco per la mattina", uitleg:"Per ogni giorno vedete fino a che ora potete ordinare e a che ora ritirare il pane al bar. L'importo va sul vostro conto dell'honesty bar.", ophalen:"Ritiro al bar, dalle {van} alle {tot}", zondag:"Domenica: negozio chiuso", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Ritiro al bar alle {van}", bestelTotTijd:"Ordini entro le {bt}", dagDicht:d => `${d}: negozio chiuso`, datumDicht:"In questo giorno: negozio chiuso", dicht:"Il negozio è chiuso al momento, ora non si può ordinare.", gesloten:"Gli ordini per questa mattina sono chiusi (fino alle {bt}).", geweest:"Passato", bevestig:"Conferma ordine", wijzig:"Conferma modifica", besteld:"Ordinato ✓", niets:"Niente ordinato", nietBevestigd:"Non ancora confermato, toccate il pulsante", opm:"Nota (facoltativa)", start:"Pane domani", leeg:"Nel negozio non c'è ancora niente.", ontbijtKop:"Preferite una colazione completa?", ontbijt:"La colazione è possibile su richiesta, in base alla disponibilità. Mandateci un WhatsApp.", wa:"WhatsApp" }, aankKop:"Questa settimana alla finca", volw:"Adulti", kind12:"Bambini fino a 12 anni", wit:"Caraffa di sangria bianca", rood:"Caraffa di sangria rossa", aangemeld:"Iscritti ✓", nietAangemeld:"Non ancora iscritti", aankGesloten:"Le iscrizioni sono chiuse. Volete venire lo stesso? Scriveteci su WhatsApp: +34 722 162 962",
         tabs:{ start:"Inizio", bar:"Honesty bar", ontbijt:"Colazione", broodjes:"Pane", meer:"Altro", rekening:"Conto", extras:"Extra", tips:"Consigli", info:"Guida per gli ospiti", contact:"Contatti", omgeving:"Dintorni" },
         gerechtInfo:{"Avocado Smash": "Pane tostato bianco o integrale con avocado fresco, 2 uova e pomodorini.", "Yoghurt Bowl": "Yogurt cremoso con frutta fresca, granola, semi di chia e frutta secca.", "Overnight Apple Oat": "Fiocchi d'avena con latte di mandorla, mela, cannella, frutta secca e semi di chia.", "Uitsmijter ham": "3 uova fritte con prosciutto e formaggio, su pane tostato bianco o integrale.", "Uitsmijter kip": "3 uova fritte con pollo e formaggio, su pane tostato bianco o integrale.", "Pannenkoekenwafels": "Pancake a forma di waffle, con frutta di stagione, cioccolato e panna montata."},
@@ -6769,7 +6773,7 @@ const GT = {
         campersDicht:"Pour le moment, le petit-déjeuner est réservé à nos hôtes du B&B. Pour un café, un thé ou une boisson de l'honesty bar, vous êtes bien sûr les bienvenus.",
         uitlegCamper:"En tant que camping-cariste, vous pouvez aussi prendre le petit-déjeuner chez nous.",
         aangevraagd:"Demandé. Nous vous dirons vite si c'est possible.", beschikbaar:"Disponible ✓ À demain !", nietBeschikbaar:"Malheureusement pas disponible ce matin. Pour un café, un thé ou une boisson de l'honesty bar, vous êtes bien sûr les bienvenus.",
-        paella:"Paella au poulet, préparée par un cuisinier de paella", aankUitleg:(a, d, s) => `${d} à ${a.tijd.replace(":", "h")} : ${a.titel}, sur la terrasse. ${pr(a.prijs)} € par personne, enfants jusqu'à 12 ans ${pr(a.prijs_kind)} €. Vous pouvez aussi commander un pichet de sangria (blanche ou rouge, faite maison par Loes) pour ${pr(a.prijs_sangria)} €. Vous êtes de la partie ? Indiquez ci-dessous combien de personnes, jusqu'à ${(s || d).toLowerCase()} ${String(a.sluit_tijd || "12:00").replace(":", "h")}.`,
+        paella:"Paella au poulet, préparée par un cuisinier de paella", aankUitleg:(a, d, s) => `${d} à ${a.tijd.replace(":", "h")} : ${a.titel}. ${pr(a.prijs)} € par personne, enfants jusqu'à 12 ans ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `Vous pouvez aussi commander un pichet de sangria (blanche ou rouge, faite maison par Loes) pour ${pr(a.prijs_sangria)} €. ` : ""}Vous êtes de la partie ? Indiquez ci-dessous combien de personnes, jusqu'à ${(s || d).toLowerCase()} ${String(a.sluit_tijd || "12:00").replace(":", "h")}.`,
         mededelingKop:"Message important de Finca KaYu", br:{ berichtKop:"Message de Finca KaYu", afgehaald:"Retiré ✓", kop:"Pain frais pour le matin", uitleg:"Pour chaque jour, vous voyez jusqu'à quelle heure commander et à quelle heure venir chercher le pain au bar. Le montant est ajouté à votre note du honesty bar.", ophalen:"À retirer au bar, de {van} à {tot}", zondag:"Dimanche : boutique fermée", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"À retirer au bar à {van}", bestelTotTijd:"Commande jusqu'à {bt}", dagDicht:d => `${d} : boutique fermée`, datumDicht:"Ce jour-là : boutique fermée", dicht:"La boutique est fermée pour le moment, il n'est pas possible de commander.", gesloten:"Les commandes pour ce matin sont closes (jusqu'à {bt}).", geweest:"Passé", bevestig:"Confirmer la commande", wijzig:"Confirmer la modification", besteld:"Commandé ✓", niets:"Rien de commandé", nietBevestigd:"Pas encore confirmé, appuyez sur le bouton", opm:"Remarque (facultatif)", start:"Pain demain", leeg:"La boutique est encore vide.", ontbijtKop:"Vous préférez un petit-déjeuner complet ?", ontbijt:"Le petit-déjeuner est possible sur demande, selon les disponibilités. Envoyez-nous un WhatsApp.", wa:"WhatsApp" }, aankKop:"Cette semaine à la finca", volw:"Adultes", kind12:"Enfants jusqu'à 12 ans", wit:"Pichet de sangria blanche", rood:"Pichet de sangria rouge", aangemeld:"Inscrits ✓", nietAangemeld:"Pas encore inscrits", aankGesloten:"Les inscriptions sont closes. Vous voulez quand même venir ? Écrivez-nous sur WhatsApp : +34 722 162 962",
         tabs:{ start:"Accueil", bar:"Honesty bar", ontbijt:"Petit-déjeuner", broodjes:"Pain", meer:"Plus", rekening:"Note", extras:"Extras", tips:"Idées", info:"Guide du séjour", contact:"Contact", omgeving:"Aux alentours" },
         gerechtInfo:{"Avocado Smash": "Pain grillé blanc ou complet avec avocat frais, 2 œufs et tomates cerises.", "Yoghurt Bowl": "Yaourt crémeux avec fruits frais, granola, graines de chia et fruits secs.", "Overnight Apple Oat": "Flocons d'avoine au lait d'amande, pomme, cannelle, fruits secs et graines de chia.", "Uitsmijter ham": "3 œufs au plat avec jambon et fromage, sur pain grillé blanc ou complet.", "Uitsmijter kip": "3 œufs au plat avec poulet et fromage, sur pain grillé blanc ou complet.", "Pannenkoekenwafels": "Pancakes en forme de gaufres, avec fruits de saison, chocolat et chantilly."},
@@ -6812,7 +6816,7 @@ const GT = {
         campersDicht:"De momento o pequeno-almoço é só para os nossos hóspedes do B&B. Para um café, um chá ou uma bebida do honesty bar são, claro, bem-vindos.",
         uitlegCamper:"Também como hóspedes de autocaravana podem tomar o pequeno-almoço connosco.",
         aangevraagd:"Pedido. Dizemos-vos em breve se é possível.", beschikbaar:"Disponível ✓ Até amanhã!", nietBeschikbaar:"Infelizmente não é possível nesta manhã. Para um café, um chá ou uma bebida do honesty bar são, claro, bem-vindos.",
-        paella:"Paella de frango, preparada por um cozinheiro de paella", aankUitleg:(a, d, s) => `${d} às ${a.tijd}: ${a.titel}, no terraço. ${pr(a.prijs)} € por pessoa, crianças até aos 12 anos ${pr(a.prijs_kind)} €. Também podem pedir um jarro de sangria (branca ou tinta, feita em casa pela Loes) por ${pr(a.prijs_sangria)} €. Vêm também? Indiquem aqui em baixo quantas pessoas, até ${(s || d).toLowerCase()} às ${a.sluit_tijd || "12:00"}.`,
+        paella:"Paella de frango, preparada por um cozinheiro de paella", aankUitleg:(a, d, s) => `${d} às ${a.tijd}: ${a.titel}. ${pr(a.prijs)} € por pessoa, crianças até aos 12 anos ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `Também podem pedir um jarro de sangria (branca ou tinta, feita em casa pela Loes) por ${pr(a.prijs_sangria)} €. ` : ""}Vêm também? Indiquem aqui em baixo quantas pessoas, até ${(s || d).toLowerCase()} às ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Mensagem importante da Finca KaYu", br:{ berichtKop:"Mensagem da Finca KaYu", afgehaald:"Levantado ✓", kop:"Pão fresco para a manhã", uitleg:"Em cada dia veem até que horas podem encomendar e a que horas levantam o pão no bar. O valor vai para a vossa conta do honesty bar.", ophalen:"Levantar no bar, das {van} às {tot}", zondag:"Domingo: loja fechada", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Levantar no bar às {van}", bestelTotTijd:"Encomendas até às {bt}", dagDicht:d => `${d}: loja fechada`, datumDicht:"Neste dia: loja fechada", dicht:"A loja está fechada neste momento, agora não é possível encomendar.", gesloten:"As encomendas para esta manhã estão fechadas (até às {bt}).", geweest:"Passado", bevestig:"Confirmar encomenda", wijzig:"Confirmar alteração", besteld:"Encomendado ✓", niets:"Nada encomendado", nietBevestigd:"Ainda não confirmado, toquem no botão", opm:"Observação (opcional)", start:"Pão amanhã", leeg:"A loja ainda está vazia.", ontbijtKop:"Preferem um pequeno-almoço completo?", ontbijt:"O pequeno-almoço é possível a pedido, conforme a disponibilidade. Enviem-nos um WhatsApp.", wa:"WhatsApp" }, aankKop:"Esta semana na finca", volw:"Adultos", kind12:"Crianças até aos 12 anos", wit:"Jarro de sangria branca", rood:"Jarro de sangria tinta", aangemeld:"Inscritos ✓", nietAangemeld:"Ainda não inscritos", aankGesloten:"As inscrições já estão fechadas. Querem vir na mesma? Escrevam-nos pelo WhatsApp: +34 722 162 962",
         tabs:{ start:"Início", bar:"Honesty bar", ontbijt:"Pequeno-almoço", broodjes:"Pão", meer:"Mais", rekening:"Conta", extras:"Extras", tips:"Ideias", info:"Guia do hóspede", contact:"Contacto", omgeving:"Arredores" },
         gerechtInfo:{"Avocado Smash": "Pão torrado branco ou escuro com abacate fresco, 2 ovos e tomate cereja.", "Yoghurt Bowl": "Iogurte cremoso com fruta fresca, granola, sementes de chia e frutos secos.", "Overnight Apple Oat": "Flocos de aveia com leite de amêndoa, maçã, canela, frutos secos e sementes de chia.", "Uitsmijter ham": "3 ovos estrelados com fiambre e queijo, sobre pão torrado branco ou escuro.", "Uitsmijter kip": "3 ovos estrelados com frango e queijo, sobre pão torrado branco ou escuro.", "Pannenkoekenwafels": "Panquecas em forma de waffle, com fruta da época, chocolate e chantilly."},
@@ -6855,7 +6859,7 @@ const GT = {
         campersDicht:"Snídaně je momentálně jen pro naše hosty B&B. Na kávu, čaj nebo drink z honesty baru jste samozřejmě srdečně vítáni.",
         uitlegCamper:"Jako hosté v karavanu se můžete k snídani připojit také.",
         aangevraagd:"Vyžádáno. Brzy vám dáme vědět, jestli to jde.", beschikbaar:"K dispozici ✓ Zítra se uvidíme!", nietBeschikbaar:"Bohužel dnes ráno není k dispozici. Na kávu, čaj nebo drink z honesty baru jste samozřejmě srdečně vítáni.",
-        paella:"Kuřecí paella od kuchaře na paellu", aankUitleg:(a, d, s) => `${d} v ${a.tijd}: ${a.titel}, na terase. ${pr(a.prijs)} € za osobu, děti do 12 let ${pr(a.prijs_kind)} €. Můžete si objednat i džbán sangrie (bílé nebo červené, domácí od Loes) za ${pr(a.prijs_sangria)} €. Přidáte se? Dejte nám níže vědět, kolik vás bude, do ${s || d} ${a.sluit_tijd || "12:00"}.`,
+        paella:"Kuřecí paella od kuchaře na paellu", aankUitleg:(a, d, s) => `${d} v ${a.tijd}: ${a.titel}. ${pr(a.prijs)} € za osobu, děti do 12 let ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `Můžete si objednat i džbán sangrie (bílé nebo červené, domácí od Loes) za ${pr(a.prijs_sangria)} €. ` : ""}Přidáte se? Dejte nám níže vědět, kolik vás bude, do ${s || d} ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Důležitá zpráva od Finca KaYu", br:{ berichtKop:"Zpráva od Finca KaYu", afgehaald:"Vyzvednuto ✓", kop:"Čerstvé pečivo na ráno", uitleg:"U každého dne vidíte, do kdy můžete objednávat a kdy si pečivo vyzvednete v baru. Částka se připíše na váš účet v honesty baru.", ophalen:"Vyzvednutí v baru, {van} až {tot}", zondag:"Neděle: obchod zavřený", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Vyzvednutí v baru v {van}", bestelTotTijd:"Objednávky do {bt}", dagDicht:d => `${d}: obchod zavřený`, datumDicht:"V tento den: obchod zavřený", dicht:"Obchod je momentálně zavřený, objednávat teď nelze.", gesloten:"Objednávky na dnešní ráno jsou uzavřené (do {bt}).", geweest:"Proběhlo", bevestig:"Potvrdit objednávku", wijzig:"Potvrdit změnu", besteld:"Objednáno ✓", niets:"Nic neobjednáno", nietBevestigd:"Zatím nepotvrzeno, klepněte na tlačítko", opm:"Poznámka (nepovinné)", start:"Pečivo na zítra", leeg:"Obchod je zatím prázdný.", ontbijtKop:"Raději celou snídani?", ontbijt:"Snídaně je možná na požádání, podle dostupnosti. Napište nám na WhatsApp.", wa:"WhatsApp" }, aankKop:"Tento týden na fince", volw:"Dospělí", kind12:"Děti do 12 let", wit:"Džbán bílé sangrie", rood:"Džbán červené sangrie", aangemeld:"Přihlášeno ✓", nietAangemeld:"Zatím nepřihlášeno", aankGesloten:"Přihlašování je uzavřené. Chcete se ještě přidat? Napište nám na WhatsApp: +34 722 162 962",
         tabs:{ start:"Domů", bar:"Honesty bar", ontbijt:"Snídaně", broodjes:"Pečivo", meer:"Více", rekening:"Účet", extras:"Extra", tips:"Tipy", info:"Průvodce", contact:"Kontakt", omgeving:"Okolí" },
         gerechtInfo:{"Avocado Smash": "Opečený tmavý nebo světlý chléb s čerstvým avokádem, 2 vejci a cherry rajčátky.", "Yoghurt Bowl": "Krémový jogurt s čerstvým ovocem, granolou, chia semínky a ořechy.", "Overnight Apple Oat": "Ovesné vločky s mandlovým mlékem, jablkem, skořicí, ořechy a chia semínky.", "Uitsmijter ham": "3 volská oka se šunkou a sýrem na opečeném tmavém nebo světlém chlebu.", "Uitsmijter kip": "3 volská oka s kuřecím masem a sýrem na opečeném tmavém nebo světlém chlebu.", "Pannenkoekenwafels": "Palačinkové vafle se sezónním ovocem, čokoládou a šlehačkou."},
@@ -6897,7 +6901,7 @@ const GT = {
         campersDicht:"Tällä hetkellä aamiainen on vain B&B-vieraillemme. Olette tietysti erittäin tervetulleita kahville, teelle tai honesty barin juomalle.",
         uitlegCamper:"Matkailuautovieraina voitte myös tulla meille aamiaiselle.",
         aangevraagd:"Pyydetty. Kerromme pian, onnistuuko se.", beschikbaar:"Saatavilla ✓ Nähdään huomenna!", nietBeschikbaar:"Valitettavasti ei saatavilla tänä aamuna. Olette tietysti erittäin tervetulleita kahville, teelle tai honesty barin juomalle.",
-        paella:"kanapaella, paellakokin valmistama", aankUitleg:(a, d, s) => `${String(d).replace(/^(\S+)/, "$1na")} klo ${a.tijd}: ${a.titel}, terassilla. € ${pr(a.prijs)} henkilöltä, enintään 12-vuotiaat lapset € ${pr(a.prijs_kind)}. Voitte myös tilata kannullisen sangriaa (valkoista tai punaista, Loesin itse tekemää) hintaan € ${pr(a.prijs_sangria)}. Tuletteko mukaan? Kertokaa alla, kuinka monta henkilöä tulee, viimeistään ${String(s || d).replace(/^(\S+)/, w => w.toLowerCase() + "na")} klo ${a.sluit_tijd || "12:00"}.`,
+        paella:"kanapaella, paellakokin valmistama", aankUitleg:(a, d, s) => `${String(d).replace(/^(\S+)/, "$1na")} klo ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} henkilöltä, enintään 12-vuotiaat lapset € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Voitte myös tilata kannullisen sangriaa (valkoista tai punaista, Loesin itse tekemää) hintaan € ${pr(a.prijs_sangria)}. ` : ""}Tuletteko mukaan? Kertokaa alla, kuinka monta henkilöä tulee, viimeistään ${String(s || d).replace(/^(\S+)/, w => w.toLowerCase() + "na")} klo ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Tärkeä viesti Finca KaYulta", br:{ berichtKop:"Viesti Finca KaYulta", afgehaald:"Noudettu ✓", kop:"Tuoretta leipää aamuksi", uitleg:"Jokaisen päivän kohdalla näette, mihin asti voitte tilata ja milloin leipä noudetaan baarista. Summa lisätään honesty bar -laskuunne.", ophalen:"Nouto baarista, klo {van}–{tot}", zondag:"Sunnuntai: kauppa suljettu", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Nouto baarista klo {van}", bestelTotTijd:"Tilaukset klo {bt} mennessä", dagDicht:d => `${d}: kauppa suljettu`, datumDicht:"Kyseisenä päivänä: kauppa suljettu", dicht:"Kauppa on tällä hetkellä suljettu, tilaaminen ei ole juuri nyt mahdollista.", gesloten:"Tämän aamun tilausaika on päättynyt (klo {bt} asti).", geweest:"Mennyt", bevestig:"Vahvista tilaus", wijzig:"Vahvista muutos", besteld:"Tilattu ✓", niets:"Ei mitään tilattu", nietBevestigd:"Ei vielä vahvistettu, napauttakaa painiketta", opm:"Huomautus (valinnainen)", start:"Leipää huomiseksi", leeg:"Kauppa on toistaiseksi tyhjä.", ontbijtKop:"Haluaisitteko mieluummin täyden aamiaisen?", ontbijt:"Aamiaista on saatavilla pyynnöstä, tilanteen mukaan. Lähettäkää meille WhatsApp-viesti.", wa:"WhatsApp" }, aankKop:"Tällä viikolla fincalla", volw:"Aikuiset", kind12:"Lapset 12 ikävuoteen asti", wit:"Kannu valkoista sangriaa", rood:"Kannu punaista sangriaa", aangemeld:"Ilmoittauduttu ✓", nietAangemeld:"Ei vielä ilmoittauduttu", aankGesloten:"Ilmoittautuminen on päättynyt. Haluatteko silti mukaan? Lähettäkää meille WhatsApp-viesti: +34 722 162 962",
         tabs:{ start:"Etusivu", bar:"Honesty bar", ontbijt:"Aamiainen", broodjes:"Leipä", meer:"Lisää", rekening:"Lasku", extras:"Lisäpalvelut", tips:"Vinkit", info:"Vierasopas", contact:"Yhteystiedot", omgeving:"Lähiseutu" },
         gerechtInfo:{"Avocado Smash": "Paahdettua tummaa tai vaaleaa leipää tuoreen avokadon, 2 kananmunan ja kirsikkatomaattien kera.", "Yoghurt Bowl": "Kermaista jogurttia tuoreiden hedelmien, granolan, chiansiementen ja pähkinöiden kera.", "Overnight Apple Oat": "Kaurahiutaleita mantelimaidon, omenan, kanelin, pähkinöiden ja chiansiementen kera.", "Uitsmijter ham": "3 paistettua kananmunaa, kinkkua ja juustoa paahdetun tumman tai vaalean leivän päällä.", "Uitsmijter kip": "3 paistettua kananmunaa, kanaa ja juustoa paahdetun tumman tai vaalean leivän päällä.", "Pannenkoekenwafels": "Pannukakkutyylisiä vohveleita sesongin hedelmien, suklaan ja kermavaahdon kera."},
@@ -6940,7 +6944,7 @@ const GT = {
         campersDicht:"For øyeblikket er frokosten bare for B&B-gjestene våre. Dere er selvfølgelig hjertelig velkomne til kaffe, te eller noe å drikke fra honesty bar.",
         uitlegCamper:"Også som bobilgjester kan dere spise frokost hos oss.",
         aangevraagd:"Forespørsel sendt. Vi gir dere snart beskjed om det går.", beschikbaar:"Tilgjengelig ✓ Vi ses i morgen!", nietBeschikbaar:"Dessverre ikke tilgjengelig denne morgenen. Dere er selvfølgelig hjertelig velkomne til kaffe, te eller noe å drikke fra honesty bar.",
-        paella:"Paella med kylling, laget av en paellakokk", aankUitleg:(a, d, s) => `${d} kl. ${a.tijd}: ${a.titel}, på terrassen. € ${pr(a.prijs)} per person, barn opptil 12 år € ${pr(a.prijs_kind)}. Dere kan også bestille en mugge sangria (hvit eller rød, hjemmelaget av Loes) for € ${pr(a.prijs_sangria)}. Blir dere med? Gi beskjed nedenfor hvor mange dere blir, innen ${String(s || d).toLowerCase()} kl. ${a.sluit_tijd || "12:00"}.`,
+        paella:"Paella med kylling, laget av en paellakokk", aankUitleg:(a, d, s) => `${d} kl. ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per person, barn opptil 12 år € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Dere kan også bestille en mugge sangria (hvit eller rød, hjemmelaget av Loes) for € ${pr(a.prijs_sangria)}. ` : ""}Blir dere med? Gi beskjed nedenfor hvor mange dere blir, innen ${String(s || d).toLowerCase()} kl. ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Viktig melding fra Finca KaYu", br:{ berichtKop:"Melding fra Finca KaYu", afgehaald:"Hentet ✓", kop:"Ferske rundstykker til morgenen", uitleg:"Ved hver dag ser dere hvor sent dere kan bestille og når dere henter rundstykkene i baren. Beløpet føres på honesty bar-regningen deres.", ophalen:"Hentes i baren, {van} til {tot}", zondag:"Søndag: butikken er stengt", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Hentes i baren kl. {van}", bestelTotTijd:"Bestill innen kl. {bt}", dagDicht:d => `${d}: butikken er stengt`, datumDicht:"Denne dagen: butikken er stengt", dicht:"Butikken er stengt for øyeblikket, det går ikke å bestille akkurat nå.", gesloten:"Bestilling for denne morgenen er stengt (til kl. {bt}).", geweest:"Passert", bevestig:"Bekreft bestillingen", wijzig:"Bekreft endringen", besteld:"Bestilt ✓", niets:"Ingenting bestilt", nietBevestigd:"Ikke bekreftet ennå, trykk på knappen", opm:"Kommentar (valgfritt)", start:"Brød i morgen", leeg:"Det er ingenting i butikken ennå.", ontbijtKop:"Heller en full frokost?", ontbijt:"Frokost kan ordnes på forespørsel, avhengig av tilgjengelighet. Send oss en WhatsApp.", wa:"WhatsApp" }, aankKop:"Denne uken på fincaen", volw:"Voksne", kind12:"Barn opptil 12 år", wit:"Mugge hvit sangria", rood:"Mugge rød sangria", aangemeld:"Påmeldt ✓", nietAangemeld:"Ikke påmeldt ennå", aankGesloten:"Påmeldingen er stengt. Vil dere likevel være med? Send oss en WhatsApp: +34 722 162 962",
         tabs:{ start:"Start", bar:"Honesty bar", ontbijt:"Frokost", broodjes:"Brød", meer:"Mer", rekening:"Regning", extras:"Ekstra", tips:"Tips", info:"Gjesteguide", contact:"Kontakt", omgeving:"Området" },
         gerechtInfo:{"Avocado Smash": "Ristet grovt eller hvitt brød med fersk avokado, 2 egg og cherrytomater.", "Yoghurt Bowl": "Kremet yoghurt med fersk frukt, granola, chiafrø og nøtter.", "Overnight Apple Oat": "Havregryn med mandelmelk, eple, kanel, nøtter og chiafrø.", "Uitsmijter ham": "3 stekte egg med skinke og ost, på ristet grovt eller hvitt brød.", "Uitsmijter kip": "3 stekte egg med kylling og ost, på ristet grovt eller hvitt brød.", "Pannenkoekenwafels": "Pannekaker i vaffelform, med sesongens frukt, sjokolade og pisket krem."},
@@ -6983,7 +6987,7 @@ const GT = {
         campersDicht:"Just nu är frukosten bara för våra B&B-gäster. Ni är förstås hjärtligt välkomna på kaffe, te eller något att dricka från honesty bar.",
         uitlegCamper:"Även som husbilsgäster kan ni äta frukost hos oss.",
         aangevraagd:"Förfrågan skickad. Vi meddelar er snart om det går.", beschikbaar:"Tillgängligt ✓ Vi ses i morgon!", nietBeschikbaar:"Tyvärr inte tillgängligt den här morgonen. Ni är förstås hjärtligt välkomna på kaffe, te eller något att dricka från honesty bar.",
-        paella:"Paella med kyckling, lagad av en paellakock", aankUitleg:(a, d, s) => `${d} kl. ${a.tijd}: ${a.titel}, på terrassen. € ${pr(a.prijs)} per person, barn upp till 12 år € ${pr(a.prijs_kind)}. Ni kan också beställa en kanna sangria (vit eller röd, hemgjord av Loes) för € ${pr(a.prijs_sangria)}. Är ni med? Meddela nedan hur många ni blir, senast ${String(s || d).toLowerCase()} kl. ${a.sluit_tijd || "12:00"}.`,
+        paella:"Paella med kyckling, lagad av en paellakock", aankUitleg:(a, d, s) => `${d} kl. ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per person, barn upp till 12 år € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Ni kan också beställa en kanna sangria (vit eller röd, hemgjord av Loes) för € ${pr(a.prijs_sangria)}. ` : ""}Är ni med? Meddela nedan hur många ni blir, senast ${String(s || d).toLowerCase()} kl. ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Viktigt meddelande från Finca KaYu", br:{ berichtKop:"Meddelande från Finca KaYu", afgehaald:"Hämtat ✓", kop:"Färska frallor till morgonen", uitleg:"Vid varje dag ser ni hur sent ni kan beställa och när ni hämtar frallorna i baren. Beloppet läggs på er honesty bar-nota.", ophalen:"Hämtas i baren, {van} till {tot}", zondag:"Söndag: butiken stängd", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Hämtas i baren kl. {van}", bestelTotTijd:"Beställ senast kl. {bt}", dagDicht:d => `${d}: butiken stängd`, datumDicht:"Den här dagen: butiken stängd", dicht:"Butiken är stängd just nu, det går inte att beställa för tillfället.", gesloten:"Beställningen för den här morgonen är stängd (till kl. {bt}).", geweest:"Passerat", bevestig:"Bekräfta beställningen", wijzig:"Bekräfta ändringen", besteld:"Beställt ✓", niets:"Inget beställt", nietBevestigd:"Inte bekräftat än, tryck på knappen", opm:"Kommentar (frivilligt)", start:"Bröd i morgon", leeg:"Det finns inget i butiken än.", ontbijtKop:"Hellre en hel frukost?", ontbijt:"Frukost går att få på förfrågan, beroende på tillgänglighet. Skriv till oss på WhatsApp.", wa:"WhatsApp" }, aankKop:"Den här veckan på fincan", volw:"Vuxna", kind12:"Barn upp till 12 år", wit:"Kanna vit sangria", rood:"Kanna röd sangria", aangemeld:"Anmälda ✓", nietAangemeld:"Inte anmälda än", aankGesloten:"Anmälan är stängd. Vill ni ändå vara med? Skriv till oss på WhatsApp: +34 722 162 962",
         tabs:{ start:"Start", bar:"Honesty bar", ontbijt:"Frukost", broodjes:"Bröd", meer:"Mer", rekening:"Nota", extras:"Extra", tips:"Tips", info:"Gästguide", contact:"Kontakt", omgeving:"Området" },
         gerechtInfo:{"Avocado Smash": "Rostat mörkt eller ljust bröd med färsk avokado, 2 ägg och körsbärstomater.", "Yoghurt Bowl": "Krämig yoghurt med färsk frukt, granola, chiafrön och nötter.", "Overnight Apple Oat": "Havregryn med mandelmjölk, äpple, kanel, nötter och chiafrön.", "Uitsmijter ham": "3 stekta ägg med skinka och ost, på rostat mörkt eller ljust bröd.", "Uitsmijter kip": "3 stekta ägg med kyckling och ost, på rostat mörkt eller ljust bröd.", "Pannenkoekenwafels": "Pannkakor i våffelform, med säsongens frukt, choklad och vispgrädde."},
@@ -7025,7 +7029,7 @@ const GT = {
         campersDicht:"Obecnie śniadanie jest tylko dla gości naszego B&B. Oczywiście serdecznie zapraszamy na kawę, herbatę albo coś do picia z baru samoobsługowego.",
         uitlegCamper:"Jako goście z kamperem też możecie zjeść z nami śniadanie.",
         aangevraagd:"Wysłano prośbę. Wkrótce damy znać, czy to możliwe.", beschikbaar:"Dostępne ✓ Do zobaczenia jutro!", nietBeschikbaar:"Niestety tego ranka nie jest dostępne. Oczywiście serdecznie zapraszamy na kawę, herbatę albo coś do picia z baru samoobsługowego.",
-        paella:"Paella z kurczakiem przygotowana przez kucharza od paelli", aankUitleg:(a, d, s) => `${d}, godz. ${a.tijd}: ${a.titel}, na tarasie. € ${pr(a.prijs)} od osoby, dzieci do 12 lat € ${pr(a.prijs_kind)}. Możecie też zamówić dzbanek sangrii (białej albo czerwonej, domowej roboty od Loes) za € ${pr(a.prijs_sangria)}. Dołączacie? Dajcie znać poniżej, ile osób, najpóźniej do: ${s || d}, godz. ${a.sluit_tijd || "12:00"}.`,
+        paella:"Paella z kurczakiem przygotowana przez kucharza od paelli", aankUitleg:(a, d, s) => `${d}, godz. ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} od osoby, dzieci do 12 lat € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Możecie też zamówić dzbanek sangrii (białej albo czerwonej, domowej roboty od Loes) za € ${pr(a.prijs_sangria)}. ` : ""}Dołączacie? Dajcie znać poniżej, ile osób, najpóźniej do: ${s || d}, godz. ${a.sluit_tijd || "12:00"}.`,
         mededelingKop:"Ważna wiadomość od Finca KaYu", br:{ berichtKop:"Wiadomość od Finca KaYu", afgehaald:"Odebrano ✓", kop:"Świeże pieczywo na rano", uitleg:"Przy każdym dniu widzicie, do której możecie zamawiać i o której odbieracie pieczywo w barze. Kwota trafia na rachunek baru samoobsługowego.", ophalen:"Odbiór w barze, od {van} do {tot}", zondag:"Niedziela: sklep zamknięty", /* 10-11-2026 b (Bart): broodjes volgen een afwijkende ontbijttijd */ ophalenOm:"Odbiór w barze o {van}", bestelTotTijd:"Zamówienia do {bt}", dagDicht:d => `${d}: sklep zamknięty`, datumDicht:"Tego dnia sklep jest zamknięty", dicht:"Sklep jest obecnie zamknięty, teraz nie można zamawiać.", gesloten:"Zamówienia na ten poranek są zamknięte (do {bt}).", geweest:"Minęło", bevestig:"Potwierdź zamówienie", wijzig:"Potwierdź zmianę", besteld:"Zamówiono ✓", niets:"Nic nie zamówiono", nietBevestigd:"Jeszcze niepotwierdzone, dotknijcie przycisku", opm:"Uwagi (opcjonalnie)", start:"Pieczywo na jutro", leeg:"Sklep jest na razie pusty.", ontbijtKop:"Wolicie pełne śniadanie?", ontbijt:"Śniadanie jest dostępne na życzenie, w miarę dostępności. Napiszcie do nas na WhatsAppie.", wa:"WhatsApp" }, aankKop:"W tym tygodniu na fince", volw:"Dorośli", kind12:"Dzieci do 12 lat", wit:"Dzbanek białej sangrii", rood:"Dzbanek czerwonej sangrii", aangemeld:"Zapisani ✓", nietAangemeld:"Jeszcze niezapisani", aankGesloten:"Zapisy są zamknięte. Chcecie jeszcze dołączyć? Napiszcie do nas na WhatsAppie: +34 722 162 962",
         tabs:{ start:"Start", bar:"Bar", ontbijt:"Śniadanie", broodjes:"Pieczywo", meer:"Więcej", rekening:"Rachunek", extras:"Dodatki", tips:"Wskazówki", info:"Przewodnik", contact:"Kontakt", omgeving:"Okolica" },
         gerechtInfo:{"Avocado Smash": "Tost z ciemnego albo jasnego pieczywa ze świeżym awokado, 2 jajkami i pomidorkami koktajlowymi.", "Yoghurt Bowl": "Kremowy jogurt ze świeżymi owocami, granolą, nasionami chia i orzechami.", "Overnight Apple Oat": "Płatki owsiane z mlekiem migdałowym, jabłkiem, cynamonem, orzechami i nasionami chia.", "Uitsmijter ham": "3 jajka sadzone z szynką i serem na tostowanym ciemnym albo jasnym pieczywie.", "Uitsmijter kip": "3 jajka sadzone z kurczakiem i serem na tostowanym ciemnym albo jasnym pieczywie.", "Pannenkoekenwafels": "Gofry naleśnikowe z owocami sezonowymi, czekoladą i bitą śmietaną."},
@@ -7457,7 +7461,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "10-12-2026 a";
+const VERSIE = "23-12-2026 a";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -8537,7 +8541,7 @@ function tekenGast(){
     if(!a) return "";
     const m = a.aanmelding || { volw:0, kind:0, sangria_wit:0, sangria_rood:0 };
     const dl = gastDatumLang(a.datum);
-    const titel = a.soort === "paella" ? t.paella : a.titel;
+    const titel = a.soort === "paella" ? gastNaam("Paella-avond") : a.titel; /* 23-12-2026 a (Bart): alleen de naam, het verhaal staat in de extra uitleg */
     const teller = (veld, label) => `<div class="ontbg"><span>${label}</span><button data-ga="${veld}" data-stap="-1">−</button><b>${m[veld] || 0}</b><button data-ga="${veld}" data-stap="1">+</button></div>`;
     const totaal = (m.volw||0) + (m.kind||0);
     /* 09-10-2026 a: extra uitleg van Bart, in de taal van de gast (anders het Nederlands) */
@@ -8549,7 +8553,7 @@ function tekenGast(){
     if(a.gesloten){
       x += `<div class="info">${totaal ? t.aangemeld + ": " + [m.volw ? m.volw + " " + t.volw.toLowerCase() : "", m.kind ? m.kind + " " + t.kind12.toLowerCase() : "", m.sangria_wit ? m.sangria_wit + "× " + t.wit.toLowerCase() : "", m.sangria_rood ? m.sangria_rood + "× " + t.rood.toLowerCase() : ""].filter(Boolean).join(", ") : t.nietAangemeld}</div><div class="melding">${t.aankGesloten}</div>`;
     } else {
-      x += `<div class="ontbl">` + teller("volw", t.volw) + teller("kind", t.kind12) + teller("sangria_wit", t.wit) + teller("sangria_rood", t.rood) +
+      x += `<div class="ontbl">` + teller("volw", t.volw) + teller("kind", t.kind12) + (Number(a.prijs_sangria) > 0 ? teller("sangria_wit", t.wit) + teller("sangria_rood", t.rood) : "") + /* 23-12-2026 a: sangria alleen als die aan staat */
         `<div class="status ${gastStatus.aank === "fout" ? "fout" : ""}">${gastStatus.aank === "fout" ? t.fout : gastStatus.aank === "ok" ? t.opgeslagen : totaal ? t.aangemeld : t.nietAangemeld}</div></div>`;
     }
     return x + `</div>`;
@@ -13460,12 +13464,14 @@ function aanmeldStand(a){
     personen: l.reduce((t,m) => t + (m.volw||0) + (m.kind||0), 0), sangria: l.reduce((t,m) => t + (m.sangria_wit||0) + (m.sangria_rood||0), 0),
     wit: l.reduce((t,m) => t + (m.sangria_wit||0), 0), rood: l.reduce((t,m) => t + (m.sangria_rood||0), 0) };
 }
+/* 23-12-2026 a: alleen de feiten; de paella-avond heet in elke taal gewoon "Paella-avond" (zoals op de bon) */
+const aankTitelTaal = (a, taal) => a.soort === "paella" ? ((GT[taal] && GT[taal].bonNamen && GT[taal].bonNamen["Paella-avond"]) || "Paella-avond") : a.titel;
 /* tekst voor WhatsApp en het welkomstbericht */
 function aankTekst(a, link, taal){
   const t = TK(taal || "nl");
   const sl = aankSluit(a); /* 30-10-2026 c: de dag en tijd waarop opgeven sluit */
   const dag = hoofdletter(`${taalDag(a.datum, taal || "nl")} ${taalDatum(a.datum, taal || "nl")}`), kd = taalDag(sl.datum, taal || "nl");
-  return t.aankondiging(Object.assign({}, a, { sluit_tijd: sl.tijd }), dag, (taal === "en" || taal === "de") ? hoofdletter(kd) : kd, link, a.titel);
+  return t.aankondiging(Object.assign({}, a, { sluit_tijd: sl.tijd }), dag, (taal === "en" || taal === "de") ? hoofdletter(kd) : kd, link, aankTitelTaal(a, taal || "nl"));
 }
 /* 09-10-2026 a: uitnodiging per WhatsApp, in de taal van de gast, zonder sluittijd (wens Bart), met de extra uitleg */
 function aankUitnodiging(a, naam, link, taal, vertrekt, eerder){
@@ -13475,7 +13481,7 @@ function aankUitnodiging(a, naam, link, taal, vertrekt, eerder){
      04-12-2026 b: vertrekt hij eerder, dan de vraag om langer te blijven, zonder link en zonder "geef het door op je pagina" (geenLink) */
   const toelichting = [eerder ? aankEerderZin(taal || "nl") : vertrekt ? aankVertrektZin(taal || "nl") : "", String((taal !== "nl" && v[taal]) || a.toelichting || "").trim()].filter(Boolean).join("\n\n");
   return t.aankUitnodiging({ naam: naam && naam !== "Naam onbekend" ? aanhef(naam) : "", dagnaam: t.dagen[x.getDay()], datum: t.datum(x.getDate(), t.maanden[x.getMonth()]),
-    dag: x.getDate(), maand: t.maanden[x.getMonth()], tijd: a.tijd, soort: a.soort, titel: a.titel, prijs: a.prijs, prijs_kind: a.prijs_kind, toelichting, link, geenLink: !!eerder });
+    dag: x.getDate(), maand: t.maanden[x.getMonth()], tijd: a.tijd, soort: a.soort, titel: aankTitelTaal(a, taal || "nl"), prijs: a.prijs, prijs_kind: a.prijs_kind, toelichting, link, geenLink: !!eerder });
 }
 /* wie er op de dag van de aankondiging is (blijft slapen of komt aan) */
 const aankBlijvers = a => [
@@ -13532,7 +13538,7 @@ function aankTotaalHtml(a, st, gasten){
   }).sort((x, y) => x.plek.localeCompare(y.plek, "nl", { numeric:true }));
   return `<div class="aanktotaal"><div class="aankgroot">${mv(st.personen, "persoon", "personen")}</div>` +
     `<div class="aankdeel">${mv(st.volw, "volwassene", "volwassenen")} · ${mv(st.kind, "kind", "kinderen")} tot 12</div>` +
-    `<div class="aankdeel">Sangria: ${st.sangria ? `${mv(st.sangria, "kan", "kannen")} (${st.wit} wit, ${st.rood} rood)` : "geen"}</div>` +
+    (Number(a.prijs_sangria) > 0 || st.sangria ? `<div class="aankdeel">Sangria: ${st.sangria ? `${mv(st.sangria, "kan", "kannen")} (${st.wit} wit, ${st.rood} rood)` : "geen"}</div>` : "") + /* 23-12-2026 a */
     (sang.length ? `<ul class="aanksangria">${sang.map(x => `<li><b>${vrij(x.naam)}</b>${x.plek ? ` (${vrij(x.plek)})` : ""}: ${x.wat}</li>`).join("")}</ul>` : "") + `</div>`;
 }
 function tekenAankBlok(bak, vandaag){
@@ -13574,7 +13580,7 @@ function tekenAankBlok(bak, vandaag){
     const tekst = g.eerder ? aankUitnodiging(a, g.naam, "", taalVan(g.nr), false, true) : g.link ? aankUitnodiging(a, g.naam, g.link, taalVan(g.nr), g.vertrekt) : "";
     const href = tekst ? `https://wa.me/${wa ? wa : ""}?text=${encodeURIComponent(tekst)}` : "#";
     r.innerHTML = `<div class="kop"><b>${vrij(g.naam)}${tot ? `<span class="tag gastzelf">doet mee</span>` : ""}${g.vertrekt ? `<span class="tag vertrekt">vertrekt die dag</span>` : ""}${eerderTag}${g.vertrekt && g.betaald ? `<span class="tag vertrekt">al afgerekend</span>` : ""}</b><em>${vrij(g.plek)}</em></div><div class="info">${info}${zelfde ? ` · zelfde telefoonnummer als ${vrij(zelfde)}` : ""}</div>` +
-      (open && magAanmelden ? `<div class="ontbl">` + teller("volw", "Volwassenen") + teller("kind", "Kinderen tot 12") + teller("sangria_wit", "Kan sangria wit") + teller("sangria_rood", "Kan sangria rood") + `<div class="vink"><button data-amsluit="1">Klaar</button></div></div>`
+      (open && magAanmelden ? `<div class="ontbl">` + teller("volw", "Volwassenen") + teller("kind", "Kinderen tot 12") + (Number(a.prijs_sangria) > 0 || (m && (m.sangria_wit || m.sangria_rood)) ? teller("sangria_wit", "Kan sangria wit") + teller("sangria_rood", "Kan sangria rood") : "") + /* 23-12-2026 a */ `<div class="vink"><button data-amsluit="1">Klaar</button></div></div>`
             : `<div class="vink"><a class="b1wa${m && m.bericht ? " gestuurd" : ""}" data-amwa="1" href="${href}" target="_blank" rel="noopener">${m && m.bericht ? "✓ WhatsApp gestuurd" : wa ? "WhatsApp" : "WhatsApp, kies contact"}</a>${taalKnop(g.nr)}${magAanmelden ? `<button data-amopen="1">${tot ? "Wijzigen" : "Aanmelden"}</button>` : ""}</div>`);
     el.appendChild(r);
   });
@@ -14017,9 +14023,17 @@ function openAank(){
   akDatumVorig = a ? a.datum : "";
   document.getElementById("akPrijs").value = a ? Number(a.prijs).toFixed(2) : "17.50";
   document.getElementById("akPrijsKind").value = a ? Number(a.prijs_kind).toFixed(2) : "8.00";
-  document.getElementById("akSangria").value = a ? Number(a.prijs_sangria).toFixed(2) : "16.50";
-  document.getElementById("akMin").value = a ? a.minimum : "10";
+  /* 23-12-2026 a: sangria aan/uit (uit = prijs 0); standaard aan bij de paella-avond, uit bij iets anders. Minimum 0 = geen minimum */
+  const sangAan = a ? Number(a.prijs_sangria) > 0 : true;
+  document.getElementById("akSangriaAan").checked = sangAan;
+  document.getElementById("akSangria").value = a && Number(a.prijs_sangria) > 0 ? Number(a.prijs_sangria).toFixed(2) : "16.50";
+  document.getElementById("akSangriaVak").hidden = !sangAan;
+  akSangriaGeraakt = false;
+  document.getElementById("akMin").value = a && Number(a.minimum) > 0 ? a.minimum : "";
   document.getElementById("akToel").value = a ? (a.toelichting || "") : "";
+  akBron = null; akAuto = ""; akBronToon();
+  document.getElementById("akVorigeRij").hidden = true; /* review 23-12: de knop van een vorige keer niet laten staan */
+  if(!a) akVorigeHaal();
   document.getElementById("akOpslaan").disabled = false;
   document.getElementById("akStop").hidden = !a;
   document.getElementById("akErr").textContent = "";
@@ -15646,13 +15660,66 @@ async function camperOntbijtWissel(b){
     nuMelding(ok ? `Ontbijt op nee gezet. Berichtje voor ${aanhef(b.naam)} gekopieerd, plak het in WhatsApp.` : `Ontbijt op nee gezet. Kopieer het berichtje zelf:<textarea readonly style="margin-top:6px;width:100%;min-height:90px">${tekst}</textarea>`, ok ? "gelukt" : "waarschuw");
   }
 }
-document.getElementById("akSoort").onchange = () => { document.getElementById("akTitelRij").hidden = document.getElementById("akSoort").value === "paella"; };
+document.getElementById("akSoort").onchange = () => {
+  const soort = document.getElementById("akSoort").value;
+  document.getElementById("akTitelRij").hidden = soort === "paella";
+  if(aankActief()) return; /* een bestaande aankondiging: niets vanzelf veranderen */
+  if(!akSangriaGeraakt){ document.getElementById("akSangriaAan").checked = soort === "paella"; document.getElementById("akSangriaVak").hidden = soort !== "paella"; }
+  akVorigeToepassen();
+};
+/* 23-12-2026 a: sangria aan/uit */
+let akSangriaGeraakt = false;
+document.getElementById("akSangriaAan").onchange = () => { akSangriaGeraakt = true; document.getElementById("akSangriaVak").hidden = !document.getElementById("akSangriaAan").checked; };
+/* 23-12-2026 a (Bart: alleen de feiten in de vaste tekst; het verhaal staat in de extra uitleg): bij een nieuwe aankondiging
+   - paella-avond: de extra uitleg van de laatste paella-avond met uitleg staat er vanzelf (aanpassen mag)
+   - iets anders: een knop om de uitleg van de laatste andere avond over te nemen (die kan over iets heel anders gaan)
+   Bij overnemen van ongewijzigde tekst worden ook de vertalingen hergebruikt (geen nieuwe vertaling nodig). */
+let akVorige = [], akBron = null, akAuto = "";
+async function akVorigeHaal(){
+  let lijst = [];
+  try {
+    const { data, error } = await db.from("aankondigingen").select("id,soort,titel,datum,toelichting,toelichting_vertaald").not("toelichting", "is", null).order("datum", { ascending:false }).limit(30);
+    if(!error && Array.isArray(data)) lijst = data;
+  } catch(e){}
+  if(!lijst.length) lijst = aankondigingen.filter(a => a.toelichting).slice().sort((a, b) => b.datum.localeCompare(a.datum));
+  akVorige = lijst.filter(a => String(a.toelichting || "").trim());
+  if(document.getElementById("aankondiging").open && !aankActief()) akVorigeToepassen();
+}
+const akVorigeVan = soort => akVorige.find(a => a.soort === soort) || null;
+function akBronToon(){
+  const t = document.getElementById("akBronTekst");
+  t.hidden = !akBron; t.textContent = akBron ? `Overgenomen van ${aankNaam(akBron)} van ${kort(akBron.datum)}. Pas gerust aan.` : "";
+}
+function akVorigeToepassen(){
+  const soort = document.getElementById("akSoort").value, toel = document.getElementById("akToel"), rij = document.getElementById("akVorigeRij"), kn = document.getElementById("akVorige");
+  /* een vanzelf ingevulde tekst die nog niet is aangepast, gaat weg bij een andere soort */
+  if(akAuto && toel.value === akAuto){ toel.value = ""; akBron = null; akAuto = ""; }
+  const v = akVorigeVan(soort);
+  rij.hidden = true;
+  if(v && soort === "paella" && !toel.value.trim()){ toel.value = v.toelichting; akBron = v; akAuto = v.toelichting; }
+  else if(v && soort !== "paella" && !toel.value.trim()){
+    rij.hidden = false; kn.textContent = `Uitleg van ${v.titel} (${kort(v.datum)}) overnemen`;
+    kn.onclick = () => { toel.value = v.toelichting; akBron = v; akAuto = ""; rij.hidden = true; akBronToon();
+      const ti = document.getElementById("akTitel"); if(!ti.value.trim()) ti.value = v.titel; };
+  }
+  akBronToon();
+}
+document.getElementById("akToel").oninput = () => {
+  const tv = document.getElementById("akToel").value;
+  if(akBron && tv !== akBron.toelichting){ akBron = null; akAuto = ""; akBronToon(); }
+  /* review 23-12: eigen tekst = geen knop meer die hem zou overschrijven; weer leeg (iets anders, nieuw) = knop terug */
+  if(tv.trim()) document.getElementById("akVorigeRij").hidden = true;
+  else if(!aankActief() && document.getElementById("akSoort").value !== "paella") akVorigeToepassen();
+};
 document.getElementById("akSluit").onclick = () => document.getElementById("aankondiging").close();
 document.getElementById("akOpslaan").onclick = async () => {
-  const err = document.getElementById("akErr");
+  const err = document.getElementById("akErr"); err.textContent = "";
   const soort = document.getElementById("akSoort").value, titel = soort === "paella" ? "Paella-avond" : document.getElementById("akTitel").value.trim();
   const datum = document.getElementById("akDatum").value, tijd = document.getElementById("akTijd").value.trim();
-  const prijs = parseFloat(document.getElementById("akPrijs").value), prijs_kind = parseFloat(document.getElementById("akPrijsKind").value), prijs_sangria = parseFloat(document.getElementById("akSangria").value), minimum = parseInt(document.getElementById("akMin").value, 10);
+  /* 23-12-2026 a: sangria uit = prijs 0 (gasten zien dan niets van sangria); minimum leeg = 0 (geen minimum) */
+  const sangAan = document.getElementById("akSangriaAan").checked;
+  const prijs = parseFloat(document.getElementById("akPrijs").value), prijs_kind = parseFloat(document.getElementById("akPrijsKind").value), prijs_sangria = sangAan ? parseFloat(document.getElementById("akSangria").value) : 0;
+  const minRuw = document.getElementById("akMin").value.trim(), minimum = minRuw === "" ? 0 : /^\d{1,3}$/.test(minRuw) ? Number(minRuw) : NaN;
   if(!titel){ err.textContent = "Vul de naam van de avond in."; return; }
   if(!datum || datum < iso(new Date())){ err.textContent = "Kies een datum vanaf vandaag."; return; }
   if(!/^\d{1,2}:\d{2}$/.test(tijd)){ err.textContent = "Tijd als 19:30."; return; }
@@ -15664,11 +15731,25 @@ document.getElementById("akOpslaan").onclick = async () => {
   /* 30-10-2026 n (review): gasten lezen alleen de weekdag ("tot donderdag 20:00"); daarom hooguit 6 dagen voor de avond */
   if(Math.round((parse(datum) - parse(sluitDatum)) / 864e5) > 6){ err.textContent = "Opgeven kan tot: kies een dag in de week van de avond (hooguit 6 dagen ervoor)."; return; }
   const opgeven_tot = sluitDatum === datum && sluitTijd === "12:00" ? null : `${sluitDatum}T${sluitTijd}:00`;
-  if([prijs, prijs_kind, prijs_sangria].some(isNaN) || isNaN(minimum)){ err.textContent = "Vul de prijzen en het minimum in."; return; }
+  if([prijs, prijs_kind].some(isNaN) || prijs < 0 || prijs_kind < 0){ err.textContent = "Vul de prijs per persoon en voor kinderen in."; return; }
+  if(sangAan && (isNaN(prijs_sangria) || prijs_sangria <= 0)){ err.textContent = "Vul de prijs van een kan sangria in, of zet sangria uit."; return; }
+  if(isNaN(minimum) || minimum < 0){ err.textContent = "Minimum personen: een getal, of laat het leeg."; return; }
   const a = aankActief();
+  /* 23-12-2026 a: sangria uitzetten terwijl er al kannen besteld zijn, zou die gratis maken; eerst die bestellingen weghalen */
+  /* review 23-12: alleen bij uitzetten (prijs was boven 0), en met de bestellingen zoals ze nu in de database staan */
+  if(a && !sangAan && Number(a.prijs_sangria) > 0){
+    let kannen = aanmeldStand(a).sangria;
+    try {
+      const { data, error } = await db.from("aanmeldingen").select("nr,sangria_wit,sangria_rood").eq("aankondiging_id", a.id);
+      if(!error && Array.isArray(data)) kannen = data.filter(m => !DEMO(m.nr)).reduce((t, m) => t + (Number(m.sangria_wit) || 0) + (Number(m.sangria_rood) || 0), 0);
+    } catch(e){}
+    if(kannen > 0){ err.textContent = `Er ${kannen === 1 ? "is al 1 kan" : "zijn al " + kannen + " kannen"} sangria besteld. Zet sangria pas uit als die bestellingen weg zijn (op Vandaag, bij de gast).`; return; }
+  }
   /* 09-10-2026 a: extra uitleg. Alleen (opnieuw) vertalen als de tekst veranderd is of er talen ontbreken; mislukt een taal, dan ziet die gast het Nederlands */
   const toelichting = document.getElementById("akToel").value.trim() || null, mislukt = [];
   let vertaald = a && (a.toelichting || null) === toelichting ? (a.toelichting_vertaald || null) : null;
+  /* 23-12-2026 a: overgenomen uitleg van een vorige avond, ongewijzigd: de vertalingen van toen hergebruiken */
+  if(!vertaald && akBron && toelichting && (akBron.toelichting || "").trim() === toelichting && akBron.toelichting_vertaald) vertaald = Object.assign({}, akBron.toelichting_vertaald);
   if(toelichting){
     const nodig = TALEN.filter(l => l !== "nl" && !(vertaald && vertaald[l]));
     if(nodig.length){

@@ -1938,13 +1938,11 @@ nl: {
   ontbijtNee: (naam, wanneer) => `Hoi ${naam}, helaas lukt ontbijt ${wanneer} niet, alle plekken zijn bezet. Voor koffie, thee of een drankje uit de honesty bar zijn jullie uiteraard van harte welkom.`,
   ontbijtNeeToch: naam => `Hoi ${naam}, helaas lukt het ontbijt toch niet, alle plekken zijn bezet. Voor koffie, thee of een drankje uit de honesty bar zijn jullie uiteraard van harte welkom.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag} komt er een paellakok koken op de finca: paella met kip, om ${a.tijd} op het terras.` : `${dag} om ${a.tijd}: ${titel}, op het terras.`;
-    return `${kern} € ${pr(a.prijs)} per persoon, kinderen tot 12 jaar € ${pr(a.prijs_kind)}. Er is ook een kan sangria (wit of rood, huisgemaakt door Loes) te bestellen voor € ${pr(a.prijs_sangria)}. Doe je mee? Geef het door via je gastenpagina, tot ${kd} ${a.sluit_tijd || "12:00"} uur${link ? ": " + link : "."}`;
+    const kern = `${dag} om ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} per persoon, kinderen tot 12 jaar € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Er is ook een kan sangria (wit of rood, huisgemaakt door Loes) te bestellen voor € ${pr(a.prijs_sangria)}. ` : ""}Doe je mee? Geef het door via je gastenpagina, tot ${kd} ${a.sluit_tijd || "12:00"} uur${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hoi ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Hoi", (u.soort === "paella"
-    ? `${HL(u.dagnaam)} ${u.datum} om ${u.tijd} is er een paella-avond op de finca: paella met kip, gekookt door een paellakok, op het terras.`
-    : `${HL(u.dagnaam)} ${u.datum} om ${u.tijd} is er op de finca: ${u.titel}, op het terras.`) + ` € ${pr(u.prijs)} per persoon, kinderen tot 12 jaar € ${pr(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Hoi", (`${HL(u.dagnaam)} ${u.datum} om ${u.tijd} is er op de finca: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} per persoon, kinderen tot 12 jaar € ${pr(u.prijs_kind)}.`,
     u, "Doe je mee? Tik op je eigen pagina en geef door met hoeveel personen:", "Groetjes,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hoi${c.naam ? " " + c.naam : ""} 😊`, "", `Leuk dat jullie komen! Van ${c.van} tot ${c.tot} staat er een plek voor jullie klaar 🚐☀️`, "", "📝 *Eerst even online inchecken*", "Vul via deze link de gegevens van iedereen in. Houd de paspoorten of ID-kaarten bij de hand, het duurt een paar minuten:", `👉 ${c.link}`, "", `⏰ *Aankomst* vanaf 13:00 uur`, `⏰ *Vertrek* vóór 12:00 uur`, "", "📖 *Onze huisregels: lees ze echt even goed*", "Na het inchecken lezen jullie meteen onze huisregels. Een dag voor aankomst, vanaf 13:00 uur, opent op dezelfde link jullie gastenpagina met de poortcode, de wifi, de extra's en onze tips.", "", `📍 *Route:* rijd via deze link, die neemt de goede weg: ${c.route}\n${ROUTE_STOP.nl}`, "", "Tot snel!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -2285,13 +2283,11 @@ en: {
   ontbijtNee: (naam, wanneer) => `Hi ${naam}, unfortunately breakfast is not available ${wanneer}, all places are taken. You are of course very welcome for coffee, tea or a drink from the honesty bar.`,
   ontbijtNeeToch: naam => `Hi ${naam}, unfortunately breakfast is not available after all, all places are taken. You are of course very welcome for coffee, tea or a drink from the honesty bar.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `On ${dag} a paella chef is coming to cook at the finca: chicken paella, at ${a.tijd} on the terrace.` : `${dag} at ${a.tijd}: ${titel}, on the terrace.`;
-    return `${kern} € ${prEn(a.prijs)} per person, children up to 12 € ${prEn(a.prijs_kind)}. You can also order a jug of sangria (white or red, homemade by Loes) for € ${prEn(a.prijs_sangria)}. Joining us? Let us know via your guest page, until ${kd} ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} at ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${prEn(a.prijs)} per person, children up to 12 € ${prEn(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `You can also order a jug of sangria (white or red, homemade by Loes) for € ${prEn(a.prijs_sangria)}. ` : ""}Joining us? Let us know via your guest page, until ${kd} ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hi ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Hi", (u.soort === "paella"
-    ? `On ${u.dagnaam} ${u.datum} at ${u.tijd} there's a paella evening at the finca: chicken paella, cooked by a paella chef, on the terrace.`
-    : `On ${u.dagnaam} ${u.datum} at ${u.tijd} there's an evening at the finca: ${u.titel}, on the terrace.`) + ` € ${prEn(u.prijs)} per person, children up to 12 € ${prEn(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Hi", (`Coming up at the finca on ${u.dagnaam} ${u.datum} at ${u.tijd}: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${prEn(u.prijs)} per person, children up to 12 € ${prEn(u.prijs_kind)}.`,
     u, "Joining us? Tap on your own page and let us know how many of you are coming:", "Kind regards,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hi${c.naam ? " " + c.naam : ""} 😊`, "", `Great that you are coming! From ${c.van} to ${c.tot} there is a pitch ready for you 🚐☀️`, "", "📝 *Check in online first*", "Fill in everyone's details via this link. Please have the passports or ID cards at hand, it only takes a few minutes:", `👉 ${c.link}`, "", `⏰ *Arrival* from 13:00`, `⏰ *Departure* before 12:00`, "", "📖 *Our house rules: please read them carefully*", "Right after checking in, you'll read our house rules. The day before arrival, from 13:00, the same link opens your guest page with the gate code, the wifi, the extras and our tips.", "", `📍 *Directions:* drive via this link, it takes the right road: ${c.route}\n${ROUTE_STOP.en}`, "", "See you soon!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -2631,13 +2627,11 @@ de: {
   ontbijtNee: (naam, wanneer) => `Hallo ${naam}, leider klappt das Frühstück ${wanneer} nicht, alle Plätze sind belegt. Für Kaffee, Tee oder ein Getränk aus der Honesty Bar seid ihr natürlich herzlich willkommen.`,
   ontbijtNeeToch: naam => `Hallo ${naam}, leider klappt das Frühstück doch nicht, alle Plätze sind belegt. Für Kaffee, Tee oder ein Getränk aus der Honesty Bar seid ihr natürlich herzlich willkommen.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `Am ${dag} kommt ein Paella-Koch auf die Finca: Hähnchen-Paella, um ${a.tijd} Uhr auf der Terrasse.` : `${dag} um ${a.tijd} Uhr: ${titel}, auf der Terrasse.`;
-    return `${kern} € ${pr(a.prijs)} pro Person, Kinder bis 12 Jahre € ${pr(a.prijs_kind)}. Dazu gibt es einen Krug Sangria (weiß oder rot, hausgemacht von Loes) für € ${pr(a.prijs_sangria)}. Seid ihr dabei? Gebt es über eure Gästeseite durch, bis ${kd} ${a.sluit_tijd || "12:00"} Uhr${link ? ": " + link : "."}`;
+    const kern = `${dag} um ${a.tijd} Uhr: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} pro Person, Kinder bis 12 Jahre € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Dazu gibt es einen Krug Sangria (weiß oder rot, hausgemacht von Loes) für € ${pr(a.prijs_sangria)}. ` : ""}Seid ihr dabei? Gebt es über eure Gästeseite durch, bis ${kd} ${a.sluit_tijd || "12:00"} Uhr${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hallo ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Hallo", (u.soort === "paella"
-    ? `Am ${u.dagnaam}, ${u.datum}, um ${u.tijd} Uhr gibt es einen Paella-Abend auf der Finca: Hähnchen-Paella, gekocht von einem Paella-Koch, auf der Terrasse.`
-    : `Am ${u.dagnaam}, ${u.datum}, um ${u.tijd} Uhr gibt es auf der Finca: ${u.titel}, auf der Terrasse.`) + ` € ${pr(u.prijs)} pro Person, Kinder bis 12 Jahre € ${pr(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Hallo", (`Am ${u.dagnaam}, ${u.datum}, um ${u.tijd} Uhr gibt es auf der Finca: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} pro Person, Kinder bis 12 Jahre € ${pr(u.prijs_kind)}.`,
     u, "Seid ihr dabei? Meldet euch auf eurer eigenen Seite an und gebt durch, mit wie vielen Personen ihr kommt:", "Viele Grüße,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hallo${c.naam ? " " + c.naam : ""} 😊`, "", `Schön, dass ihr kommt! Vom ${c.van} bis ${c.tot} steht ein Platz für euch bereit 🚐☀️`, "", "📝 *Erst kurz online einchecken*", "Tragt über diesen Link die Angaben von allen ein. Haltet die Pässe oder Ausweise bereit, es dauert nur ein paar Minuten:", `👉 ${c.link}`, "", `⏰ *Ankunft* ab 13:00 Uhr`, `⏰ *Abreise* vor 12:00 Uhr`, "", "📖 *Unsere Hausregeln: bitte wirklich gründlich lesen*", "Direkt nach dem Einchecken lest ihr unsere Hausregeln. Am Tag vor der Ankunft, ab 13:00 Uhr, öffnet sich über denselben Link eure Gästeseite mit dem Torcode, dem WLAN, den Extras und unseren Tipps.", "", `📍 *Anfahrt:* fahrt über diesen Link, er nimmt den richtigen Weg: ${c.route}\n${ROUTE_STOP.de}`, "", "Bis bald!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -2977,13 +2971,11 @@ es: {
   ontbijtNee: (naam, wanneer) => `Hola ${naam}, lamentablemente el desayuno de ${wanneer} no es posible, todas las plazas están ocupadas. Para un café, un té o una bebida del honesty bar sois, por supuesto, bienvenidos.`,
   ontbijtNeeToch: naam => `Hola ${naam}, lamentablemente el desayuno al final no es posible, todas las plazas están ocupadas. Para un café, un té o una bebida del honesty bar sois, por supuesto, bienvenidos.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `El ${dag} viene un paellero a cocinar a la finca: paella de pollo, a las ${a.tijd} en la terraza.` : `${dag} a las ${a.tijd}: ${titel}, en la terraza.`;
-    return `${kern} ${pr(a.prijs)} € por persona, niños hasta 12 años ${pr(a.prijs_kind)} €. También se puede pedir una jarra de sangría (blanca o tinta, casera de Loes) por ${pr(a.prijs_sangria)} €. ¿Os apuntáis? Decídnoslo desde vuestra página de huéspedes, hasta el ${kd} a las ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} a las ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} ${pr(a.prijs)} € por persona, niños hasta 12 años ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `También se puede pedir una jarra de sangría (blanca o tinta, casera de Loes) por ${pr(a.prijs_sangria)} €. ` : ""}¿Os apuntáis? Decídnoslo desde vuestra página de huéspedes, hasta el ${kd} a las ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hola ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Hola", (u.soort === "paella"
-    ? `El ${u.dagnaam} ${u.datum} a las ${u.tijd} hacemos paella en la finca: paella de pollo, cocinada por un paellero, en la terraza.`
-    : `El ${u.dagnaam} ${u.datum} a las ${u.tijd} hay en la finca: ${u.titel}, en la terraza.`) + ` ${pr(u.prijs)} € por persona, niños hasta 12 años ${pr(u.prijs_kind)} €.`,
+  aankUitnodiging: u => UITN("Hola", (`El ${u.dagnaam} ${u.datum} a las ${u.tijd} hay en la finca: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` ${pr(u.prijs)} € por persona, niños hasta 12 años ${pr(u.prijs_kind)} €.`,
     u, "¿Os apuntáis? Marcadlo en vuestra propia página y decidnos cuántas personas seréis:", "Un saludo,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hola${c.naam ? " " + c.naam : ""} 😊`, "", `¡Qué bien que vengáis! Del ${c.van} al ${c.tot} tenéis una parcela reservada 🚐☀️`, "", "📝 *Primero haced el check-in online*", "Rellenad en este enlace los datos de todos. Tened a mano los pasaportes o documentos de identidad, solo se tarda unos minutos:", `👉 ${c.link}`, "", `⏰ *Llegada* a partir de las 13:00`, `⏰ *Salida* antes de las 12:00`, "", "📖 *Nuestras normas de la casa: leedlas con atención*", "Justo después del check-in leéis nuestras normas de la casa. El día antes de la llegada, a partir de las 13:00, el mismo enlace abre vuestra página de huéspedes con el código de la puerta, el wifi, los extras y nuestros consejos.", "", `📍 *Cómo llegar:* venid por este enlace, que toma el camino correcto: ${c.route}\n${ROUTE_STOP.es}`, "", "¡Hasta pronto!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -3322,13 +3314,11 @@ it: {
   ontbijtNee: (naam, wanneer) => `Ciao ${naam}, purtroppo la colazione di ${wanneer} non è possibile, tutti i posti sono occupati. Per un caffè, un tè o una bevanda dall'honesty bar siete naturalmente i benvenuti.`,
   ontbijtNeeToch: naam => `Ciao ${naam}, purtroppo la colazione alla fine non è possibile, tutti i posti sono occupati. Per un caffè, un tè o una bevanda dall'honesty bar siete naturalmente i benvenuti.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag} viene un cuoco di paella a cucinare alla finca: paella di pollo, alle ${a.tijd} sulla terrazza.` : `${dag} alle ${a.tijd}: ${titel}, sulla terrazza.`;
-    return `${kern} € ${pr(a.prijs)} a persona, bambini fino a 12 anni € ${pr(a.prijs_kind)}. Si può ordinare anche una caraffa di sangria (bianca o rossa, fatta in casa da Loes) a € ${pr(a.prijs_sangria)}. Venite? Fatecelo sapere dalla vostra pagina ospiti, entro ${kd} alle ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} alle ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} a persona, bambini fino a 12 anni € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Si può ordinare anche una caraffa di sangria (bianca o rossa, fatta in casa da Loes) a € ${pr(a.prijs_sangria)}. ` : ""}Venite? Fatecelo sapere dalla vostra pagina ospiti, entro ${kd} alle ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Ciao ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Ciao", (u.soort === "paella"
-    ? `${HL(u.dagnaam)} ${u.datum} alle ${u.tijd} c'è una serata paella alla finca: paella di pollo, cucinata da un cuoco di paella, sulla terrazza.`
-    : `${HL(u.dagnaam)} ${u.datum} alle ${u.tijd} c'è alla finca: ${u.titel}, sulla terrazza.`) + ` € ${pr(u.prijs)} a persona, bambini fino a 12 anni € ${pr(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Ciao", (`${HL(u.dagnaam)} ${u.datum} alle ${u.tijd} c'è alla finca: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} a persona, bambini fino a 12 anni € ${pr(u.prijs_kind)}.`,
     u, "Venite anche voi? Segnatelo sulla vostra pagina e diteci in quanti sarete:", "Un saluto,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Ciao${c.naam ? " " + c.naam : ""} 😊`, "", `Che bello che veniate! Dal ${c.van} al ${c.tot} c'è una piazzola pronta per voi 🚐☀️`, "", "📝 *Prima il check-in online*", "Inserite tramite questo link i dati di tutti. Tenete a portata di mano passaporti o carte d'identità, ci vogliono pochi minuti:", `👉 ${c.link}`, "", `⏰ *Arrivo* dalle 13:00`, `⏰ *Partenza* entro le 12:00`, "", "📖 *Le nostre regole della casa: leggetele con attenzione*", "Subito dopo il check-in leggete le nostre regole della casa. Il giorno prima dell'arrivo, dalle 13:00, lo stesso link apre la vostra pagina ospiti con il codice del cancello, il wifi, gli extra e i nostri consigli.", "", `📍 *Percorso:* seguite questo link, vi porta sulla strada giusta: ${c.route}\n${ROUTE_STOP.it}`, "", "A presto!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -3667,13 +3657,11 @@ fr: {
   ontbijtNee: (naam, wanneer) => `Bonjour ${naam}, malheureusement le petit-déjeuner de ${wanneer} n'est pas possible, toutes les places sont prises. Pour un café, un thé ou une boisson de l'honesty bar, vous êtes bien sûr les bienvenus.`,
   ontbijtNeeToch: naam => `Bonjour ${naam}, malheureusement le petit-déjeuner n'est finalement pas possible, toutes les places sont prises. Pour un café, un thé ou une boisson de l'honesty bar, vous êtes bien sûr les bienvenus.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag}, un cuisinier de paella vient cuisiner à la finca : paella au poulet, à ${a.tijd.replace(":", "h")} sur la terrasse.` : `${dag} à ${a.tijd.replace(":", "h")} : ${titel}, sur la terrasse.`;
-    return `${kern} ${pr(a.prijs)} € par personne, enfants jusqu'à 12 ans ${pr(a.prijs_kind)} €. Vous pouvez aussi commander un pichet de sangria (blanche ou rouge, faite maison par Loes) pour ${pr(a.prijs_sangria)} €. Vous êtes de la partie ? Dites-le-nous depuis votre page d'accueil, jusqu'à ${kd} ${String(a.sluit_tijd || "12:00").replace(":", "h")}${link ? " : " + link : "."}`;
+    const kern = `${dag} à ${a.tijd.replace(":", "h")} : ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} ${pr(a.prijs)} € par personne, enfants jusqu'à 12 ans ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `Vous pouvez aussi commander un pichet de sangria (blanche ou rouge, faite maison par Loes) pour ${pr(a.prijs_sangria)} €. ` : ""}Vous êtes de la partie ? Dites-le-nous depuis votre page d'accueil, jusqu'à ${kd} ${String(a.sluit_tijd || "12:00").replace(":", "h")}${link ? " : " + link : "."}`;
   },
   aankBericht: naam => `Bonjour ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Bonjour", (u.soort === "paella"
-    ? `${HL(u.dagnaam)} ${u.datum} à ${String(u.tijd).replace(":", "h")}, soirée paella à la finca : paella au poulet, préparée par un cuisinier de paella, sur la terrasse.`
-    : `${HL(u.dagnaam)} ${u.datum} à ${String(u.tijd).replace(":", "h")}, il y a à la finca : ${u.titel}, sur la terrasse.`) + ` ${pr(u.prijs)} € par personne, enfants jusqu'à 12 ans ${pr(u.prijs_kind)} €.`,
+  aankUitnodiging: u => UITN("Bonjour", (`${HL(u.dagnaam)} ${u.datum} à ${String(u.tijd).replace(":", "h")}, il y a à la finca : ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` ${pr(u.prijs)} € par personne, enfants jusqu'à 12 ans ${pr(u.prijs_kind)} €.`,
     u, "Vous êtes de la partie ? Indiquez-le sur votre propre page, avec le nombre de personnes :", "Bien à vous,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Bonjour${c.naam ? " " + c.naam : ""} 😊`, "", `Quel plaisir que vous veniez ! Du ${c.van} au ${c.tot}, un emplacement vous attend 🚐☀️`, "", "📝 *D'abord l'enregistrement en ligne*", "Indiquez via ce lien les informations de chaque personne. Gardez les passeports ou cartes d'identité à portée de main, cela ne prend que quelques minutes :", `👉 ${c.link}`, "", `⏰ *Arrivée* à partir de 13h00`, `⏰ *Départ* avant 12h00`, "", "📖 *Nos règles de la maison : lisez-les bien*", "Juste après l'enregistrement, vous lisez nos règles de la maison. La veille de votre arrivée, à partir de 13h00, le même lien ouvre votre page invités avec le code du portail, le wifi, les extras et nos conseils.", "", `📍 *Itinéraire :* suivez ce lien, il vous fait prendre la bonne route : ${c.route}\n${ROUTE_STOP.fr}`, "", "À bientôt !", "Bart & Loes", "Finca KaYu ☀️"],
@@ -4012,13 +4000,11 @@ pt: {
   ontbijtNee: (naam, wanneer) => `Olá ${naam}, infelizmente o pequeno-almoço de ${wanneer} não é possível, todos os lugares estão ocupados. Para um café, um chá ou uma bebida do honesty bar são, claro, muito bem-vindos.`,
   ontbijtNeeToch: naam => `Olá ${naam}, infelizmente o pequeno-almoço acabou por não ser possível, todos os lugares estão ocupados. Para um café, um chá ou uma bebida do honesty bar são, claro, muito bem-vindos.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag} vem um cozinheiro de paella cozinhar à finca: paella de frango, às ${a.tijd} no terraço.` : `${dag} às ${a.tijd}: ${titel}, no terraço.`;
-    return `${kern} ${pr(a.prijs)} € por pessoa, crianças até aos 12 anos ${pr(a.prijs_kind)} €. Também podem encomendar um jarro de sangria (branca ou tinta, feita em casa pela Loes) por ${pr(a.prijs_sangria)} €. Vêm connosco? Digam-nos através da vossa página de hóspedes, até ${kd} às ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} às ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} ${pr(a.prijs)} € por pessoa, crianças até aos 12 anos ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `Também podem encomendar um jarro de sangria (branca ou tinta, feita em casa pela Loes) por ${pr(a.prijs_sangria)} €. ` : ""}Vêm connosco? Digam-nos através da vossa página de hóspedes, até ${kd} às ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Olá ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Olá", (u.soort === "paella"
-    ? `${HL(u.dagnaam)}, ${u.dag} de ${u.maand}, às ${u.tijd}, há paella na finca: paella de frango, preparada por um cozinheiro de paella, no terraço.`
-    : `${HL(u.dagnaam)}, ${u.dag} de ${u.maand}, às ${u.tijd}, há na finca: ${u.titel}, no terraço.`) + ` ${pr(u.prijs)} € por pessoa, crianças até aos 12 anos ${pr(u.prijs_kind)} €.`,
+  aankUitnodiging: u => UITN("Olá", (`${HL(u.dagnaam)}, ${u.dag} de ${u.maand}, às ${u.tijd}, há na finca: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` ${pr(u.prijs)} € por pessoa, crianças até aos 12 anos ${pr(u.prijs_kind)} €.`,
     u, "Vêm também? Marquem na vossa própria página e digam-nos quantas pessoas vêm:", "Um abraço,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Olá${c.naam ? " " + c.naam : ""} 😊`, "", `Que bom que vêm! De ${c.van} a ${c.tot} há um lugar pronto para vocês 🚐☀️`, "", "📝 *Primeiro façam o check-in online*", "Preencham neste link os dados de todos. Tenham os passaportes ou cartões de identificação à mão, demora só alguns minutos:", `👉 ${c.link}`, "", `⏰ *Chegada* a partir das 13:00`, `⏰ *Partida* antes das 12:00`, "", "📖 *As nossas regras da casa: leiam-nas com atenção*", "Logo após o check-in leem as nossas regras da casa. No dia anterior à chegada, a partir das 13:00, o mesmo link abre a vossa página de hóspedes com o código do portão, o wifi, os extras e as nossas dicas.", "", `📍 *Rota:* sigam este link, que vos leva pelo caminho certo: ${c.route}\n${ROUTE_STOP.pt}`, "", "Até breve!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -4356,14 +4342,12 @@ cs: {
   ontbijtNee: (naam, wanneer) => `Dobrý den ${naam}, snídaně ${wanneer} bohužel není možná, všechna místa jsou obsazená. Na kávu, čaj nebo drink z honesty baru jste samozřejmě srdečně vítáni.`,
   ontbijtNeeToch: naam => `Dobrý den ${naam}, snídaně nakonec bohužel není možná, všechna místa jsou obsazená. Na kávu, čaj nebo drink z honesty baru jste samozřejmě srdečně vítáni.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag} k nám na fincu přijede kuchař na paellu: kuřecí paella, v ${a.tijd} na terase.` : `${dag} v ${a.tijd}: ${titel}, na terase.`;
-    return `${kern} ${pr(a.prijs)} € za osobu, děti do 12 let ${pr(a.prijs_kind)} €. Můžete si objednat i džbán sangrie (bílé nebo červené, domácí od Loes) za ${pr(a.prijs_sangria)} €. Přidáte se? Dejte nám vědět přes stránku pro hosty, do ${({ "neděle":"neděle", "pondělí":"pondělí", "úterý":"úterý", "středa":"středy", "čtvrtek":"čtvrtka", "pátek":"pátku", "sobota":"soboty" })[kd] || kd} ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} v ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} ${pr(a.prijs)} € za osobu, děti do 12 let ${pr(a.prijs_kind)} €. ${Number(a.prijs_sangria) > 0 ? `Můžete si objednat i džbán sangrie (bílé nebo červené, domácí od Loes) za ${pr(a.prijs_sangria)} €. ` : ""}Přidáte se? Dejte nám vědět přes stránku pro hosty, do ${({ "neděle":"neděle", "pondělí":"pondělí", "úterý":"úterý", "středa":"středy", "čtvrtek":"čtvrtka", "pátek":"pátku", "sobota":"soboty" })[kd] || kd} ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Dobrý den ${naam} 😊\n\n`,
   aankUitnodiging: u => { const v = ({ "neděle":"v neděli", "pondělí":"v pondělí", "úterý":"v úterý", "středa":"ve středu", "čtvrtek":"ve čtvrtek", "pátek":"v pátek", "sobota":"v sobotu" })[u.dagnaam] || u.dagnaam;
-    return UITN("Dobrý den", (u.soort === "paella"
-    ? `${HL(v)} ${u.datum} v ${u.tijd} bude na fince večer s paellou: kuřecí paella od kuchaře na paellu, na terase.`
-    : `${HL(v)} ${u.datum} v ${u.tijd} bude na fince: ${u.titel}, na terase.`) + ` ${pr(u.prijs)} € za osobu, děti do 12 let ${pr(u.prijs_kind)} €.`,
+    return UITN("Dobrý den", (`${HL(v)} ${u.datum} v ${u.tijd} bude na fince: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` ${pr(u.prijs)} € za osobu, děti do 12 let ${pr(u.prijs_kind)} €.`,
     u, "Přidáte se? Označte to na své vlastní stránce a dejte nám vědět, kolik vás bude:", "S pozdravem,"); },
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Ahoj${c.naam ? " " + c.naam : ""} 😊`, "", `Máme radost, že přijedete! Od ${c.van} do ${c.tot} je pro vás připravené místo 🚐☀️`, "", "📝 *Nejdřív online check-in*", "Přes tento odkaz vyplňte údaje všech cestujících. Mějte po ruce pasy nebo občanské průkazy, zabere to jen pár minut:", `👉 ${c.link}`, "", `⏰ *Příjezd* od 13:00`, `⏰ *Odjezd* do 12:00`, "", "📖 *Náš domovní řád: přečtěte si ho prosím pozorně*", "Hned po check-inu si přečtete náš domovní řád. Den před příjezdem od 13:00 se na stejném odkazu otevře vaše stránka pro hosty s kódem od brány, wifi, službami navíc a našimi tipy.", "", `📍 *Trasa:* jeďte podle tohoto odkazu, vede správnou cestou: ${c.route}\n${ROUTE_STOP.cs}`, "", "Brzy na viděnou!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -4703,14 +4687,12 @@ fi: {
   ontbijtNeeToch: naam => `Hei ${naam}, valitettavasti aamiainen ei sittenkään onnistu, kaikki paikat on varattu. Olette tietysti lämpimästi tervetulleita kahville, teelle tai juomalle honesty barista.`,
   aankondiging: (a, dag, kd, link, titel) => {
     const ess = x => String(x).replace(/^(\S+)/, "$1na"); /* Fins: "Keskiviikko 7. lokakuuta" wordt "Keskiviikkona 7. lokakuuta" */
-    const kern = a.soort === "paella" ? `${ess(dag)} paellakokki tulee fincalle valmistamaan kanapaellaa, klo ${a.tijd} terassilla.` : `${ess(dag)} klo ${a.tijd}: ${titel}, terassilla.`;
-    return `${kern} € ${pr(a.prijs)} per henkilö, enintään 12-vuotiaat lapset € ${pr(a.prijs_kind)}. Voitte myös tilata kannullisen sangriaa (valkoista tai punaista, Loesin itse tekemää) hintaan € ${pr(a.prijs_sangria)}. Tuletteko mukaan? Ilmoittakaa meille vierassivunne kautta viimeistään ${ess(kd)} klo ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${ess(dag)} klo ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} per henkilö, enintään 12-vuotiaat lapset € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Voitte myös tilata kannullisen sangriaa (valkoista tai punaista, Loesin itse tekemää) hintaan € ${pr(a.prijs_sangria)}. ` : ""}Tuletteko mukaan? Ilmoittakaa meille vierassivunne kautta viimeistään ${ess(kd)} klo ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hei ${naam} 😊\n\n`,
   aankUitnodiging: u => { const ess = HL(String(u.dagnaam).replace(/^(\S+)/, "$1na")); /* Fins: lauantai wordt Lauantaina */
-    return UITN("Hei", (u.soort === "paella"
-    ? `${ess} ${u.datum} klo ${u.tijd} fincalla on paellailta: paellakokin valmistamaa kanapaellaa terassilla.`
-    : `${ess} ${u.datum} klo ${u.tijd} fincalla on: ${u.titel}, terassilla.`) + ` € ${pr(u.prijs)} per henkilö, enintään 12-vuotiaat lapset € ${pr(u.prijs_kind)}.`,
+    return UITN("Hei", (`${ess} ${u.datum} klo ${u.tijd} fincalla on: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} per henkilö, enintään 12-vuotiaat lapset € ${pr(u.prijs_kind)}.`,
     u, "Tuletteko mukaan? Merkitkää se omalle sivullenne ja kertokaa, kuinka monta henkilöä tulee:", "Lämpimin terveisin,"); },
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hei${c.naam ? " " + c.naam : ""} 😊`, "", `Hienoa, että tulette! Ajalle ${c.van} – ${c.tot} teitä odottaa valmis paikka 🚐☀️`, "", "📝 *Tehkää ensin sähköinen check-in*", "Täyttäkää tämän linkin kautta kaikkien matkustajien tiedot. Pitäkää passit tai henkilökortit käden ulottuvilla, se vie vain muutaman minuutin:", `👉 ${c.link}`, "", `⏰ *Saapuminen* klo 13:00 alkaen`, `⏰ *Lähtö* ennen klo 12:00`, "", "📖 *Talon säännöt: lukekaa ne huolellisesti*", "Heti check-inin jälkeen luette talon säännöt. Saapumista edeltävänä päivänä klo 13:00 alkaen sama linkki avaa vierassivunne, jossa on portin koodi, wifi, lisäpalvelut ja vinkkimme.", "", `📍 *Reittiohjeet:* avatkaa reitti tästä linkistä, se vie oikeaa tietä: ${c.route}\n${ROUTE_STOP.fi}`, "", "Nähdään pian!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -5049,13 +5031,11 @@ no: {
   ontbijtNee: (naam, wanneer) => `Hei ${naam}, dessverre kan vi ikke servere frokost ${wanneer}, alle plassene er opptatt. Dere er selvfølgelig hjertelig velkomne til kaffe, te eller noe å drikke fra honesty bar.`,
   ontbijtNeeToch: naam => `Hei ${naam}, dessverre kan vi likevel ikke servere frokost, alle plassene er opptatt. Dere er selvfølgelig hjertelig velkomne til kaffe, te eller noe å drikke fra honesty bar.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag} kommer en paellakokk og lager mat på fincaen: kyllingpaella, kl. ${a.tijd} på terrassen.` : `${dag} kl. ${a.tijd}: ${titel}, på terrassen.`;
-    return `${kern} € ${pr(a.prijs)} per person, barn opptil 12 år € ${pr(a.prijs_kind)}. Dere kan også bestille en mugge sangria (hvit eller rød, hjemmelaget av Loes) for € ${pr(a.prijs_sangria)}. Blir dere med? Gi beskjed via gjestesiden, innen ${kd} kl. ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} kl. ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} per person, barn opptil 12 år € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Dere kan også bestille en mugge sangria (hvit eller rød, hjemmelaget av Loes) for € ${pr(a.prijs_sangria)}. ` : ""}Blir dere med? Gi beskjed via gjestesiden, innen ${kd} kl. ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hei ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Hei", (u.soort === "paella"
-    ? `${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} er det paellakveld på fincaen: kyllingpaella, laget av en paellakokk, på terrassen.`
-    : `${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} er det på fincaen: ${u.titel}, på terrassen.`) + ` € ${pr(u.prijs)} per person, barn opptil 12 år € ${pr(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Hei", (`${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} er det på fincaen: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} per person, barn opptil 12 år € ${pr(u.prijs_kind)}.`,
     u, "Blir dere med? Trykk på deres egen side og gi beskjed om hvor mange dere blir:", "Beste hilsen,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hei${c.naam ? " " + c.naam : ""} 😊`, "", `Så hyggelig at dere kommer! Fra ${c.van} til ${c.tot} står det en plass klar til dere 🚐☀️`, "", "📝 *Sjekk inn på nett først*", "Fyll inn opplysningene om alle via denne lenken. Ha passene eller ID-kortene klare, det tar bare noen minutter:", `👉 ${c.link}`, "", `⏰ *Ankomst* fra kl. 13:00`, `⏰ *Avreise* før kl. 12:00`, "", "📖 *Husreglene våre: les dem nøye*", "Rett etter innsjekkingen leser dere husreglene våre. Dagen før ankomst, fra kl. 13:00, åpner den samme lenken gjestesiden deres med portkoden, wifi, ekstratjenestene og tipsene våre.", "", `📍 *Rute:* kjør via denne lenken, den tar riktig vei: ${c.route}\n${ROUTE_STOP.no}`, "", "Vi ses snart!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -5394,13 +5374,11 @@ sv: {
   ontbijtNee: (naam, wanneer) => `Hej ${naam}, tyvärr kan vi inte servera frukost ${wanneer}, alla platser är upptagna. Ni är förstås varmt välkomna på kaffe, te eller något att dricka från honesty bar.`,
   ontbijtNeeToch: naam => `Hej ${naam}, tyvärr kan vi ändå inte servera frukost, alla platser är upptagna. Ni är förstås varmt välkomna på kaffe, te eller något att dricka från honesty bar.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag} kommer en paellakock och lagar mat på fincan: kycklingpaella, kl. ${a.tijd} på terrassen.` : `${dag} kl. ${a.tijd}: ${titel}, på terrassen.`;
-    return `${kern} € ${pr(a.prijs)} per person, barn upp till 12 år € ${pr(a.prijs_kind)}. Ni kan också beställa en kanna sangria (vit eller röd, hemgjord av Loes) för € ${pr(a.prijs_sangria)}. Är ni med? Meddela oss via gästsidan, senast ${kd} kl. ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag} kl. ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} per person, barn upp till 12 år € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Ni kan också beställa en kanna sangria (vit eller röd, hemgjord av Loes) för € ${pr(a.prijs_sangria)}. ` : ""}Är ni med? Meddela oss via gästsidan, senast ${kd} kl. ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Hej ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Hej", (u.soort === "paella"
-    ? `${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} blir det paellakväll på fincan: kycklingpaella, lagad av en paellakock, på terrassen.`
-    : `${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} blir det på fincan: ${u.titel}, på terrassen.`) + ` € ${pr(u.prijs)} per person, barn upp till 12 år € ${pr(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Hej", (`${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} blir det på fincan: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} per person, barn upp till 12 år € ${pr(u.prijs_kind)}.`,
     u, "Är ni med? Tryck på er egen sida och meddela hur många ni blir:", "Varma hälsningar,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Hej${c.naam ? " " + c.naam : ""} 😊`, "", `Kul att ni kommer! Från ${c.van} till ${c.tot} står en plats klar för er 🚐☀️`, "", "📝 *Checka in online först*", "Fyll i uppgifterna om alla via den här länken. Ha passen eller id-korten till hands, det tar bara några minuter:", `👉 ${c.link}`, "", `⏰ *Ankomst* från kl. 13:00`, `⏰ *Avresa* före kl. 12:00`, "", "📖 *Våra husregler: läs dem noga*", "Direkt efter incheckningen läser ni våra husregler. Dagen före ankomsten, från kl. 13:00, öppnar samma länk er gästsida med koden till grinden, wifi, extratjänsterna och våra tips.", "", `📍 *Vägbeskrivning:* kör via den här länken, den tar rätt väg: ${c.route}\n${ROUTE_STOP.sv}`, "", "Vi ses snart!", "Bart & Loes", "Finca KaYu ☀️"],
@@ -5741,13 +5719,11 @@ pl: {
   ontbijtNee: (naam, wanneer) => `Cześć ${naam}, niestety śniadanie (${wanneer}) nie jest możliwe, wszystkie miejsca są zajęte. Oczywiście serdecznie zapraszamy na kawę, herbatę albo coś do picia z baru samoobsługowego.`,
   ontbijtNeeToch: naam => `Cześć ${naam}, niestety śniadanie jednak nie jest możliwe, wszystkie miejsca są zajęte. Oczywiście serdecznie zapraszamy na kawę, herbatę albo coś do picia z baru samoobsługowego.`,
   aankondiging: (a, dag, kd, link, titel) => {
-    const kern = a.soort === "paella" ? `${dag}, godz. ${a.tijd}: na fince gotuje kucharz od paelli, paella z kurczakiem, na tarasie.` : `${dag}, godz. ${a.tijd}: ${titel}, na tarasie.`;
-    return `${kern} € ${pr(a.prijs)} od osoby, dzieci do 12 lat € ${pr(a.prijs_kind)}. Możecie też zamówić dzbanek sangrii (białej albo czerwonej, domowej roboty od Loes) za € ${pr(a.prijs_sangria)}. Dołączacie? Dajcie znać przez stronę gościa, najpóźniej ${PL_W(kd)} do ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
+    const kern = `${dag}, godz. ${a.tijd}: ${titel}.`; /* 23-12-2026 a (Bart): alleen de feiten, ook bij de paella-avond */
+    return `${kern} € ${pr(a.prijs)} od osoby, dzieci do 12 lat € ${pr(a.prijs_kind)}. ${Number(a.prijs_sangria) > 0 ? `Możecie też zamówić dzbanek sangrii (białej albo czerwonej, domowej roboty od Loes) za € ${pr(a.prijs_sangria)}. ` : ""}Dołączacie? Dajcie znać przez stronę gościa, najpóźniej ${PL_W(kd)} do ${a.sluit_tijd || "12:00"}${link ? ": " + link : "."}`;
   },
   aankBericht: naam => `Cześć ${naam} 😊\n\n`,
-  aankUitnodiging: u => UITN("Cześć", (u.soort === "paella"
-    ? `${HL(u.dagnaam)}, ${u.datum}, godz. ${u.tijd}: wieczór paelli na fince, paella z kurczakiem przygotowana przez kucharza od paelli, na tarasie.`
-    : `${HL(u.dagnaam)}, ${u.datum}, godz. ${u.tijd}: wieczór na fince, ${u.titel}, na tarasie.`) + ` € ${pr(u.prijs)} od osoby, dzieci do 12 lat € ${pr(u.prijs_kind)}.`,
+  aankUitnodiging: u => UITN("Cześć", (`${HL(u.dagnaam)}, ${u.datum}, godz. ${u.tijd}, na fince: ${u.titel}.` /* 23-12-2026 a: alleen de feiten */) + ` € ${pr(u.prijs)} od osoby, dzieci do 12 lat € ${pr(u.prijs_kind)}.`,
     u, "Dołączacie? Dajcie znać na swojej stronie gościa, ile osób przyjdzie:", "Serdecznie pozdrawiamy,"),
   /* bericht 1 voor campers (plan 29-09-2026): na de aanvraag, met de check-inlink; vervangt het formulier en de paspoortfoto's */
   camperCheckin: c => [`Cześć${c.naam ? " " + c.naam : ""} 😊`, "", `Świetnie, że przyjeżdżacie! Od ${c.van} do ${c.tot} czeka na was miejsce 🚐☀️`, "", "📝 *Najpierw zameldujcie się online*", "Wpiszcie dane wszystkich osób przez ten link. Przygotujcie paszporty lub dowody osobiste, to zajmie tylko kilka minut:", `👉 ${c.link}`, "", `⏰ *Przyjazd* od 13:00`, `⏰ *Wyjazd* przed 12:00`, "", "📖 *Nasz regulamin: przeczytajcie go uważnie*", "Zaraz po zameldowaniu przeczytacie nasz regulamin. Dzień przed przyjazdem, od 13:00, ten sam link otworzy waszą stronę gościa z kodem do bramy, wifi, dodatkami i naszymi poleceniami.", "", `📍 *Dojazd:* jedźcie według tego linku, prowadzi właściwą drogą: ${c.route}\n${ROUTE_STOP.pl}`, "", "Do zobaczenia wkrótce!", "Bart & Loes", "Finca KaYu ☀️"],
