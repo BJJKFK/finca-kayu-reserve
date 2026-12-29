@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="23-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="29-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -3381,8 +3381,10 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   <h3>Aankondiging</h3>
   <p class="leeg" style="margin:0 0 10px">Gasten die er die dag zijn, zien dit op hun eigen pagina en kunnen zich opgeven tot de dag en tijd die je hieronder kiest (gewoonlijk 12:00 uur op de dag zelf). Aanmeldingen komen automatisch op hun bon. Op het startscherm staat daarna per gast een WhatsApp-knop met een uitnodiging in hun eigen taal.</p>
   <p class="leeg" style="margin:0 0 10px">Gasten zien alleen de feiten: wat, wanneer, de prijzen en tot wanneer ze zich kunnen opgeven. Wat er op het menu staat en waar, zet je bij Extra uitleg.</p>
-  <div class="row"><label for="akSoort">Wat</label><select id="akSoort"><option value="paella">Paella-avond (paella met kip, door de paellakok)</option><option value="anders">Iets anders</option></select></div>
-  <div class="row" id="akTitelRij" hidden><label for="akTitel">Naam van de avond</label><input id="akTitel" placeholder="bijvoorbeeld Tapasavond" autocomplete="off"></div>
+  <div class="row"><label for="akSoort">Wat</label><select id="akSoort"><option value="paella">Paella-avond (paella met kip, door de paellakok)</option><option value="anders">Iets anders, per persoon (zoals een diner)</option><option value="stuks">Iets per stuk (zoals oliebollen)</option></select></div>
+  <!-- 29-12-2026 a (Bart: "morgen kunnen ze oliebollen bestellen ... die moet je vaker aan kunnen klikken"): per stuk = één teller, prijs per stuk -->
+  <p class="leeg" id="akStuksUitleg" style="margin:0 0 8px;font-size:12px" hidden>Gasten tikken aan hoeveel stuks ze willen. Op Vandaag zie je het totaal en per gast hoeveel; op de rekening komt het aantal maal de prijs per stuk.</p>
+  <div class="row" id="akTitelRij" hidden><label for="akTitel" id="akTitelLabel">Naam van de avond</label><input id="akTitel" placeholder="bijvoorbeeld Tapasavond" autocomplete="off"></div>
   <div class="two">
     <div><label for="akDatum">Datum</label><input id="akDatum" type="date"></div>
     <div><label for="akTijd">Tijd</label><input id="akTijd" value="19:30" autocomplete="off"></div>
@@ -3393,14 +3395,14 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
     <div><label for="akSluitTijd">Om (tijd)</label><input id="akSluitTijd" value="12:00" autocomplete="off"></div>
   </div>
   <div class="two">
-    <div><label for="akPrijs">Per persoon (€)</label><input id="akPrijs" type="number" step="0.50" min="0" value="17.50"></div>
-    <div><label for="akPrijsKind">Kind tot 12 (€)</label><input id="akPrijsKind" type="number" step="0.50" min="0" value="8.00"></div>
+    <div><label for="akPrijs" id="akPrijsLabel">Per persoon (€)</label><input id="akPrijs" type="number" step="0.50" min="0" value="17.50"></div>
+    <div id="akKindVak"><label for="akPrijsKind">Kind tot 12 (€)</label><input id="akPrijsKind" type="number" step="0.50" min="0" value="8.00"></div>
   </div>
   <!-- 23-12-2026 a (Bart: "als ik de optie Sangria aan of uitzet, dat hij dan een extra tekst toevoegt"): sangria aan/uit, minimum mag leeg -->
-  <div class="bkblok" style="margin-top:10px"><label class="bkaan"><input type="checkbox" id="akSangriaAan"> Sangria aanbieden</label>
+  <div class="bkblok" id="akSangriaBlok" style="margin-top:10px"><label class="bkaan"><input type="checkbox" id="akSangriaAan"> Sangria aanbieden</label>
     <div id="akSangriaVak"><label for="akSangria">Prijs per kan (€)</label><input id="akSangria" type="number" step="0.50" min="0" value="16.50"></div>
     <p class="leeg" style="margin:4px 0 0;font-size:12px">Staat het aan, dan zien gasten de zin over de kan sangria en kunnen ze die bestellen.</p></div>
-  <div class="row"><label for="akMin">Minimum personen (mag leeg)</label><input id="akMin" type="number" step="1" min="0" placeholder="Geen minimum"></div>
+  <div class="row" id="akMinRij"><label for="akMin">Minimum personen (mag leeg)</label><input id="akMin" type="number" step="1" min="0" placeholder="Geen minimum"></div>
   <div class="row" style="margin-top:7px"><label for="akToel">Extra uitleg voor gasten (mag leeg)</label><textarea id="akToel" rows="4" maxlength="400" placeholder="Bijvoorbeeld: wat er op het menu staat en waar (op het terras of binnen)."></textarea></div>
   <p class="leeg" id="akBronTekst" style="margin:2px 0 0;font-size:12px" hidden></p>
   <div class="row" id="akVorigeRij" hidden style="margin-top:4px"><button type="button" class="klein" id="akVorige"></button></div>
@@ -3778,7 +3780,7 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   </div>
 </div></dialog>
 
-<script src="teksten.js?v=23122026a"></script>
+<script src="teksten.js?v=29122026a"></script>
 <script src="datumkiezer.js?v=01122026a"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -7461,7 +7463,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "23-12-2026 a";
+const VERSIE = "29-12-2026 a";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -8113,7 +8115,7 @@ function gastRekening(){
     const bedragK = l.reduce((t,o) => t + (o.kind||0) * (o.prijs_kind == null ? nuK : Number(o.prijs_kind)), 0);
     if(volw && !gastOntbijtInbegrepen()) r.push({ label:`${volw}× ${gastNaam("Ontbijt")}`, bedrag:bedragV });
     if(kind && !gastOntbijtInbegrepen()) r.push({ label:`${kind}× ${gastNaam("Ontbijt kind")}`, bedrag:bedragK });
-    (gastEetavondInbegrepen() ? [] : (gastData.aanmeldingen || [])).forEach(m => {
+    (gastData.aanmeldingen || []).filter(m => !gastEetavondInbegrepen() || m.soort === "stuks").forEach(m => { /* 29-12-2026 a: per stuk is geen eetavond */
       const naam = m.soort === "paella" ? "Paella-avond" : m.titel;
       const nm = m.soort === "paella" ? gastNaam("Paella-avond") : m.titel, nk = m.soort === "paella" ? gastNaam("Paella-avond kind") : m.titel + " " + GT[gastTaal].kind12.toLowerCase();
       if(m.volw) r.push({ label:`${m.volw}× ${nm}`, bedrag:m.volw*Number(m.prijs) });
@@ -8547,10 +8549,16 @@ function tekenGast(){
     /* 09-10-2026 a: extra uitleg van Bart, in de taal van de gast (anders het Nederlands) */
     const toel = String((gastTaal !== "nl" && a.toelichting_vertaald && a.toelichting_vertaald[gastTaal]) || a.toelichting || "").trim();
     /* 29-10-2026 c: vertrekt de gast die dag, dan onder de tekst de uitnodiging om te blijven (review: niet meer als aanmelden dicht is) */
-    let x = `<div class="dag aank"><h2>${t.aankKop}</h2><div class="info" style="font-size:14px;color:var(--pine);margin-bottom:8px">${t.aankUitleg(Object.assign({}, a, { titel, sluit_tijd: aankSluit(a).tijd }), dl, aankSluit(a).datum === a.datum ? dl : gastDatumLang(aankSluit(a).datum))}</div>` +
-      (a.vertrekdag === true && !a.gesloten ? `<div class="info aankvertrek">${vrij(aankVertrektZin(gastTaal))}</div>` : "") +
+    const stuks = a.soort === "stuks", S = aankStuksT(gastTaal); /* 29-12-2026 a: per stuk */
+    let x = `<div class="dag aank"><h2>${t.aankKop}</h2><div class="info" style="font-size:14px;color:var(--pine);margin-bottom:8px">${(stuks ? S.uitleg : t.aankUitleg)(Object.assign({}, a, { titel, sluit_tijd: aankSluit(a).tijd }), dl, aankSluit(a).datum === a.datum ? dl : gastDatumLang(aankSluit(a).datum))}</div>` +
+      (a.vertrekdag === true && !a.gesloten && !stuks ? `<div class="info aankvertrek">${vrij(aankVertrektZin(gastTaal))}</div>` : "") + /* 29-12-2026 a: "blijf een nacht en eet mee" past niet bij per stuk */
       (toel ? `<div class="info aanktoel" style="font-size:14px;color:var(--pine);margin-bottom:8px">${vrij(toel).replace(/\n/g, "<br>")}</div>` : "");
-    if(a.gesloten){
+    if(a.gesloten && stuks){
+      x += `<div class="info">${m.volw ? S.besteld + ": " + m.volw : S.niet}</div><div class="melding">${t.aankGesloten}</div>`;
+    } else if(stuks){
+      x += `<div class="ontbl">` + teller("volw", S.aantal) +
+        `<div class="status ${gastStatus.aank === "fout" ? "fout" : ""}">${gastStatus.aank === "fout" ? t.fout : gastStatus.aank === "ok" ? t.opgeslagen : m.volw ? S.besteld : S.niet}</div></div>`;
+    } else if(a.gesloten){
       x += `<div class="info">${totaal ? t.aangemeld + ": " + [m.volw ? m.volw + " " + t.volw.toLowerCase() : "", m.kind ? m.kind + " " + t.kind12.toLowerCase() : "", m.sangria_wit ? m.sangria_wit + "× " + t.wit.toLowerCase() : "", m.sangria_rood ? m.sangria_rood + "× " + t.rood.toLowerCase() : ""].filter(Boolean).join(", ") : t.nietAangemeld}</div><div class="melding">${t.aankGesloten}</div>`;
     } else {
       x += `<div class="ontbl">` + teller("volw", t.volw) + teller("kind", t.kind12) + (Number(a.prijs_sangria) > 0 ? teller("sangria_wit", t.wit) + teller("sangria_rood", t.rood) : "") + /* 23-12-2026 a: sangria alleen als die aan staat */
@@ -9521,7 +9529,7 @@ async function gastTipStuur(tekst){
 async function gastAanmelden(veld, stap){
   const a = gastData.aankondiging; if(!a) return;
   const m = a.aanmelding || (a.aanmelding = { volw:0, kind:0, sangria_wit:0, sangria_rood:0 });
-  m[veld] = Math.max(0, (m[veld] || 0) + stap);
+  m[veld] = Math.min(veld === "volw" || veld === "kind" ? 30 : 20, Math.max(0, (m[veld] || 0) + stap)); /* review 29-12: zelfde grens als gast_aanmelden */
   gastStatus.aank = "bezig"; tekenGast();
   const { data, error } = await db.rpc("gast_aanmelden", { p_code: gastCode, p_id: a.id, p_volw: m.volw, p_kind: m.kind, p_wit: m.sangria_wit, p_rood: m.sangria_rood });
   if(error || !data || data.fout){
@@ -10334,7 +10342,7 @@ function berichtCamperWelkom(b){
   const a = aankVoor(b.in, b.uit);
   /* 18-10-2026 a: poortcode en wifi uit instellingen (vulGeheim) */
   const c = { naam: b.naam, van: taalDatum(b.in, taal), tot: taalDatum(b.uit, taal), prijs: eur(bedrag(b)), nachten: n, personen: Number(b.personen)||1, stroom: !!st,
-    link, pagina, aank: a ? aankTekst(a, "", taal) : "", totDag: taalTotDag(b.in, taal), brood: brTijden() /* 02-11-2026 a */ };
+    link, pagina, aank: a ? aankTekst(a, "", taal) : "", aankIcoon: a && a.soort === "stuks" ? "📣" : "", totDag: taalTotDag(b.in, taal), brood: brTijden() /* 02-11-2026 a */ };
   /* 25-10-2026 d: de handleiding (na de eerste streep) zoals Bart hem in de app heeft aangepast */
   const regels = vulGeheim(metEigenHandleiding(t.camperWelkom(c), "camper", taal, c), instellingen, true);
   /* 04-12-2026 b: op een noodplek direct onder de groet dat hij boven op de parkeerplaats staat */
@@ -10351,7 +10359,7 @@ function berichtKamerWelkom(k){
   const groep = !!(k && k.kamer === "Complete Finca");
   const naam = k ? aanhef(kNaam(k)) : "";
   const a = k ? aankVoor(k.in, k.uit) : null;
-  const c = { naam, link, groep, aank: a ? aankTekst(a, "", taal) : "", ontbijt: obStd() /* 09-11-2026 c: gewone tijd van het ontbijt */ };
+  const c = { naam, link, groep, aank: a ? aankTekst(a, "", taal) : "", aankIcoon: a && a.soort === "stuks" ? "📣" : "", ontbijt: obStd() /* 09-11-2026 c: gewone tijd van het ontbijt */ };
   /* 18-10-2026 a: poortcode en wifi uit instellingen; 25-10-2026 d: de handleiding zoals Bart hem in de app heeft aangepast */
   return vulGeheim(metEigenHandleiding(t.kamerWelkom(c), groep ? "groep" : "kamer", taal, c), instellingen, true).join("\n");
 }
@@ -10800,8 +10808,9 @@ function ontbijtRegels(nr){
     Object.keys(perPrijsK).forEach(x => r.push({ naam:"Ontbijt kind", prijs:Number(x), aantal:perPrijsK[x] }));
   }
   /* aanmeldingen voor een paella-avond of andere aankondiging: ook op de bon */
-  aanmeldingen.filter(m => m.nr === nr && !eetavondInbegrepen(nr)).forEach(m => {
+  aanmeldingen.filter(m => m.nr === nr).forEach(m => {
     const a = aankondigingen.find(x => x.id === m.aankondiging_id); if(!a) return;
+    if(eetavondInbegrepen(nr) && a.soort !== "stuks") return; /* 29-12-2026 a: per stuk (oliebollen) is geen eetavond uit het arrangement */
     if(tot && a.datum > tot) return;
     const naam = a.soort === "paella" ? "Paella-avond" : a.titel;
     if(m.volw) r.push({ naam, prijs: Number(a.prijs), aantal: m.volw });
@@ -12366,8 +12375,8 @@ function tekenNu(){
     const opBon = namen => bonnen.filter(x => x.soort !== "afspraken" && x.soort !== "terugbetaling" && (x.nr === g.nr || x.boeking_id === g.nr))
       .reduce((t, x) => t + (x.regels || []).filter(r => namen.includes(r.naam)).reduce((u, r) => u + (Number(r.aantal) || 0), 0), 0);
     if(opBon([naam, naam + " kind"]) >= n && opBon(["Kan sangria wit", "Kan sangria rood"]) >= sg) return;
-    const wat = [n ? `${n} ${n === 1 ? "persoon" : "personen"}` : "", sg ? `${sg} ${sg === 1 ? "kan" : "kannen"} sangria` : ""].filter(Boolean).join(", ");
-    letPush(`<span data-naaraank="1"><b>${vrij(g.naam)}</b> (${vrij(g.plek)}) vertrekt ${wanneerTekst(a.datum)}, is al afgerekend en doet mee met de ${vrij(aankNaam(a))} (${wat}): regel de extra nacht en de betaling <span class="letbekijk">Bekijk ›</span></span>`, ["weg","aankbetaald",a.id,g.nr,n,sg], "nu");
+    const wat = [n ? (a.soort === "stuks" ? `${n} ${n === 1 ? "stuk" : "stuks"}` : `${n} ${n === 1 ? "persoon" : "personen"}`) : "", sg ? `${sg} ${sg === 1 ? "kan" : "kannen"} sangria` : ""].filter(Boolean).join(", ");
+    letPush(`<span data-naaraank="1"><b>${vrij(g.naam)}</b> (${vrij(g.plek)}) vertrekt ${wanneerTekst(a.datum)}, is al afgerekend en ${a.soort === "stuks" ? `heeft ${vrij(aankNaam(a))} besteld (${wat}): regel de betaling` : `doet mee met de ${vrij(aankNaam(a))} (${wat}): regel de extra nacht en de betaling`} <span class="letbekijk">Bekijk ›</span></span>`, ["weg","aankbetaald",a.id,g.nr,n,sg], "nu");
   }));
   /* 30-10-2026 l: voorraad van de honesty bar op of onder het seintje */
   { const laag = voorraadLaag();
@@ -13412,6 +13421,24 @@ const aankVertrektZin = taal => AANK_VERTREKT[taal] || AANK_VERTREKT.en;
    link (op de eigen pagina staat de avond pas als het verblijf de avond bevat). Aan/uit in Meer, Gasten (instelling aank_eerder,
    standaard aan). Tekst NL goedgekeurd door Bart (04-12-2026); aanspreekvorm per taal als in teksten.js. */
 const aankEerderAan = () => (instellingen.aank_eerder || "aan") !== "uit";
+/* 29-12-2026 a (Bart: oliebollen "die moet je vaker aan kunnen klikken"): aankondiging per stuk (soort "stuks") op de gastenpagina.
+   Nederlands goedgekeurd door Bart 29-12: "Woensdag 30 december om 16:00: Oliebollen. € 1,50 per stuk. Wil je ze? Geef hieronder door
+   hoeveel, tot woensdag 11:00 uur." Eén teller (volw in de database = het aantal stuks). Zelfde opbouw als aankUitleg in GT. */
+const AANK_STUKS = {
+  nl:{ uitleg:(a, d, s) => `${d} om ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per stuk. Wil je ze? Geef hieronder door hoeveel, tot ${(s || d).toLowerCase()} ${a.sluit_tijd || "12:00"} uur.`, aantal:"Aantal", besteld:"Besteld", niet:"Nog niets besteld" },
+  en:{ uitleg:(a, d, s) => `${d} at ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} each. Would you like some? Let us know below how many, until ${s || d} ${a.sluit_tijd || "12:00"}.`, aantal:"Quantity", besteld:"Ordered", niet:"Nothing ordered yet" },
+  de:{ uitleg:(a, d, s) => `${d} um ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} pro Stück. Möchtet ihr welche? Gebt unten an, wie viele, bis ${s || d} ${a.sluit_tijd || "12:00"} Uhr.`, aantal:"Anzahl", besteld:"Bestellt", niet:"Noch nichts bestellt" },
+  es:{ uitleg:(a, d, s) => `${d} a las ${a.tijd}: ${a.titel}. ${pr(a.prijs)} € la unidad. ¿Queréis? Indicad abajo cuántas unidades, hasta el ${(s || d).toLowerCase()} a las ${a.sluit_tijd || "12:00"}.`, aantal:"Cantidad", besteld:"Pedido", niet:"Todavía no habéis pedido nada" },
+  it:{ uitleg:(a, d, s) => `${d} alle ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} al pezzo. Ne volete? Indicate qui sotto quanti pezzi, entro ${(s || d).toLowerCase()} alle ${a.sluit_tijd || "12:00"}.`, aantal:"Quantità", besteld:"Ordinati", niet:"Non avete ancora ordinato nulla" },
+  fr:{ uitleg:(a, d, s) => `${d} à ${a.tijd.replace(":", "h")} : ${a.titel}. ${pr(a.prijs)} € la pièce. Vous en voulez ? Indiquez ci-dessous combien, jusqu'à ${(s || d).toLowerCase()} ${String(a.sluit_tijd || "12:00").replace(":", "h")}.`, aantal:"Quantité", besteld:"Commandé", niet:"Rien commandé pour l'instant" },
+  pt:{ uitleg:(a, d, s) => `${d} às ${a.tijd}: ${a.titel}. ${pr(a.prijs)} € cada. Querem? Indiquem aqui em baixo quantas unidades, até ${(s || d).toLowerCase()} às ${a.sluit_tijd || "12:00"}.`, aantal:"Quantidade", besteld:"Encomendado", niet:"Ainda não encomendaram nada" },
+  cs:{ uitleg:(a, d, s) => `${d} v ${a.tijd}: ${a.titel}. ${pr(a.prijs)} € za kus. Máte zájem? Dejte nám níže vědět, kolik kusů chcete, do ${s || d} ${a.sluit_tijd || "12:00"}.`, aantal:"Počet", besteld:"Objednáno", niet:"Zatím nic objednáno" },
+  fi:{ uitleg:(a, d, s) => `${String(d).replace(/^(\S+)/, "$1na")} klo ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} kappaleelta. Haluatteko? Kertokaa alla, kuinka monta, viimeistään ${String(s || d).replace(/^(\S+)/, w => w.toLowerCase() + "na")} klo ${a.sluit_tijd || "12:00"}.`, aantal:"Määrä", besteld:"Tilattu", niet:"Ei vielä tilauksia" },
+  no:{ uitleg:(a, d, s) => `${d} kl. ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per stykk. Vil dere ha noen? Gi beskjed nedenfor hvor mange, innen ${String(s || d).toLowerCase()} kl. ${a.sluit_tijd || "12:00"}.`, aantal:"Antall", besteld:"Bestilt", niet:"Ingenting bestilt ennå" },
+  sv:{ uitleg:(a, d, s) => `${d} kl. ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} per styck. Vill ni ha några? Meddela nedan hur många, senast ${String(s || d).toLowerCase()} kl. ${a.sluit_tijd || "12:00"}.`, aantal:"Antal", besteld:"Beställt", niet:"Inget beställt än" },
+  pl:{ uitleg:(a, d, s) => `${d}, godz. ${a.tijd}: ${a.titel}. € ${pr(a.prijs)} za sztukę. Chcecie? Dajcie znać poniżej, ile sztuk, najpóźniej do: ${s || d}, godz. ${a.sluit_tijd || "12:00"}.`, aantal:"Liczba", besteld:"Zamówiono", niet:"Jeszcze nic nie zamówiono" }
+};
+const aankStuksT = taal => AANK_STUKS[taal] || AANK_STUKS.en;
 const AANK_EERDER = {
   nl:"Jullie vertrekken eerder. Zin om langer te blijven en gezellig mee te eten? Stuur ons even een berichtje, dan kijken we naar een plekje.",
   en:"You're leaving before then. Fancy staying a bit longer and joining us for dinner? Just send us a message and we'll look for a place for you.",
@@ -13479,7 +13506,8 @@ function aankUitnodiging(a, naam, link, taal, vertrekt, eerder){
   const x = parse(a.datum), v = a.toelichting_vertaald || {};
   /* 29-10-2026 c: vertrekt de gast die dag, dan eerst de uitnodiging om een nacht langer te blijven;
      04-12-2026 b: vertrekt hij eerder, dan de vraag om langer te blijven, zonder link en zonder "geef het door op je pagina" (geenLink) */
-  const toelichting = [eerder ? aankEerderZin(taal || "nl") : vertrekt ? aankVertrektZin(taal || "nl") : "", String((taal !== "nl" && v[taal]) || a.toelichting || "").trim()].filter(Boolean).join("\n\n");
+  const stuks = a.soort === "stuks"; /* 29-12-2026 a: de zinnen over langer blijven en mee-eten passen niet bij per stuk */
+  const toelichting = [eerder && !stuks ? aankEerderZin(taal || "nl") : vertrekt && !stuks ? aankVertrektZin(taal || "nl") : "", String((taal !== "nl" && v[taal]) || a.toelichting || "").trim()].filter(Boolean).join("\n\n");
   return t.aankUitnodiging({ naam: naam && naam !== "Naam onbekend" ? aanhef(naam) : "", dagnaam: t.dagen[x.getDay()], datum: t.datum(x.getDate(), t.maanden[x.getMonth()]),
     dag: x.getDate(), maand: t.maanden[x.getMonth()], tijd: a.tijd, soort: a.soort, titel: aankTitelTaal(a, taal || "nl"), prijs: a.prijs, prijs_kind: a.prijs_kind, toelichting, link, geenLink: !!eerder });
 }
@@ -13516,7 +13544,7 @@ function aankEerder(a, vandaag){
     ...boekingen.filter(b => !b.gestald && vroeg(b) && !b.uitgecheckt).map(b => ({ nr:b.id, naam:b.naam, plek:b.plek, link:gastLinkVan(b.id), tel:b.tel || "", eerder:true, uit:b.uit }))
   ].sort((x, y) => y.uit.localeCompare(x.uit)).filter(g => {
     if(aangemeld(g.nr)) return true;
-    if(!aankEerderAan()) return false;
+    if(!aankEerderAan() || a.soort === "stuks") return false; /* 29-12-2026 a: per stuk is geen reden om langer te blijven */
     const n = naamS(g.naam), w = waNummer(g.tel);
     if((n && n !== "naam onbekend" && namen.has(n)) || (w && nrs.has(w))) return false;
     if(n && n !== "naam onbekend") namen.add(n); if(w) nrs.add(w);
@@ -13536,6 +13564,11 @@ function aankTotaalHtml(a, st, gasten){
     const wat = [m.sangria_wit ? `${m.sangria_wit} wit` : "", m.sangria_rood ? `${m.sangria_rood} rood` : ""].filter(Boolean).join(", ");
     return { naam, plek, wat };
   }).sort((x, y) => x.plek.localeCompare(y.plek, "nl", { numeric:true }));
+  /* 29-12-2026 a: per stuk: het aantal stuks en bij hoeveel gasten */
+  if(a.soort === "stuks"){
+    const n = aanmeldingen.filter(m => m.aankondiging_id === a.id && !DEMO(m.nr) && (m.volw || 0) > 0).length;
+    return `<div class="aanktotaal"><div class="aankgroot">${mv(st.volw, "stuk", "stuks")}</div><div class="aankdeel">${vrij(a.titel)} · ${mv(n, "gast", "gasten")}</div></div>`;
+  }
   return `<div class="aanktotaal"><div class="aankgroot">${mv(st.personen, "persoon", "personen")}</div>` +
     `<div class="aankdeel">${mv(st.volw, "volwassene", "volwassenen")} · ${mv(st.kind, "kind", "kinderen")} tot 12</div>` +
     (Number(a.prijs_sangria) > 0 || st.sangria ? `<div class="aankdeel">Sangria: ${st.sangria ? `${mv(st.sangria, "kan", "kannen")} (${st.wit} wit, ${st.rood} rood)` : "geen"}</div>` : "") + /* 23-12-2026 a */
@@ -13555,7 +13588,7 @@ function tekenAankBlok(bak, vandaag){
   const gasten = aankBlijvers(a).concat(aankVertrekkers(a), aankEerder(a, vandaag));
   const nummers = {}; /* zelfde telefoonnummer bij twee kamers (een gast met twee kamers): Bart ziet het en stuurt er één */
   const el = document.createElement("div"); el.className = "blok"; el.id = "aankBlok";
-  el.innerHTML = `<h2>${vrij(aankNaam(a))} ${DG[parse(a.datum).getDay()].slice(0,2)} ${kort(a.datum)} · ${a.tijd}<b>${st.personen} aangemeld${st.personen < a.minimum ? ` · min. ${a.minimum}` : ""}</b></h2>` +
+  el.innerHTML = `<h2>${vrij(aankNaam(a))} ${DG[parse(a.datum).getDay()].slice(0,2)} ${kort(a.datum)} · ${a.tijd}<b>${a.soort === "stuks" ? `${st.volw} besteld` : `${st.personen} aangemeld${st.personen < a.minimum ? ` · min. ${a.minimum}` : ""}`}</b></h2>` +
     aankTotaalHtml(a, st, gasten) +
     (aankDicht(a) ? `<p class="leeg">Gasten kunnen zich niet meer zelf opgeven (dicht sinds ${aankSluitTekst(a)}). Jij kunt ze hieronder nog aanmelden, of kies een latere tijd. <button class="aankwijzig" data-aanksluit="1">Tijd wijzigen</button></p>`
                   : `<p class="leeg">Opgeven kan tot ${aankSluitTekst(a)} <button class="aankwijzig" data-aanksluit="1">Wijzigen</button></p>`);
@@ -13565,7 +13598,9 @@ function tekenAankBlok(bak, vandaag){
     const tot = m ? (m.volw||0) + (m.kind||0) : 0;
     const open = aankOpen.has(g.nr);
     const r = document.createElement("div"); r.className = "gast";
-    const info = tot || (m && (m.sangria_wit || m.sangria_rood))
+    const stuks = a.soort === "stuks"; /* 29-12-2026 a */
+    const info = stuks && tot ? `${m.volw||0} ${(m.volw||0) === 1 ? "stuk" : "stuks"}${m.kind ? `, ${m.kind} kind` : ""}${m.bron === "gast" ? " · via gast" : ""}`
+      : tot || (m && (m.sangria_wit || m.sangria_rood))
       ? `${m.volw||0} volw${m.kind ? `, ${m.kind} kind` : ""}${m.sangria_wit ? `, ${m.sangria_wit} kan wit` : ""}${m.sangria_rood ? `, ${m.sangria_rood} kan rood` : ""}${m.bron === "gast" ? " · via gast" : ""}`
       : g.eerder ? "Blijft hij langer? Verleng eerst zijn verblijf, dan kun je hem aanmelden." : "nog niet gereageerd";
     /* 04-12-2026 b: wie eerder vertrekt, krijgt geen knop Aanmelden (de avond valt buiten zijn verblijf; anders komt hij op de bon) */
@@ -13579,9 +13614,9 @@ function tekenAankBlok(bak, vandaag){
     /* 04-12-2026 b: de uitnodiging voor wie eerder vertrekt heeft geen link, dus ook zonder gastenlink meteen klaar */
     const tekst = g.eerder ? aankUitnodiging(a, g.naam, "", taalVan(g.nr), false, true) : g.link ? aankUitnodiging(a, g.naam, g.link, taalVan(g.nr), g.vertrekt) : "";
     const href = tekst ? `https://wa.me/${wa ? wa : ""}?text=${encodeURIComponent(tekst)}` : "#";
-    r.innerHTML = `<div class="kop"><b>${vrij(g.naam)}${tot ? `<span class="tag gastzelf">doet mee</span>` : ""}${g.vertrekt ? `<span class="tag vertrekt">vertrekt die dag</span>` : ""}${eerderTag}${g.vertrekt && g.betaald ? `<span class="tag vertrekt">al afgerekend</span>` : ""}</b><em>${vrij(g.plek)}</em></div><div class="info">${info}${zelfde ? ` · zelfde telefoonnummer als ${vrij(zelfde)}` : ""}</div>` +
-      (open && magAanmelden ? `<div class="ontbl">` + teller("volw", "Volwassenen") + teller("kind", "Kinderen tot 12") + (Number(a.prijs_sangria) > 0 || (m && (m.sangria_wit || m.sangria_rood)) ? teller("sangria_wit", "Kan sangria wit") + teller("sangria_rood", "Kan sangria rood") : "") + /* 23-12-2026 a */ `<div class="vink"><button data-amsluit="1">Klaar</button></div></div>`
-            : `<div class="vink"><a class="b1wa${m && m.bericht ? " gestuurd" : ""}" data-amwa="1" href="${href}" target="_blank" rel="noopener">${m && m.bericht ? "✓ WhatsApp gestuurd" : wa ? "WhatsApp" : "WhatsApp, kies contact"}</a>${taalKnop(g.nr)}${magAanmelden ? `<button data-amopen="1">${tot ? "Wijzigen" : "Aanmelden"}</button>` : ""}</div>`);
+    r.innerHTML = `<div class="kop"><b>${vrij(g.naam)}${tot ? `<span class="tag gastzelf">${stuks ? "besteld" : "doet mee"}</span>` : ""}${g.vertrekt ? `<span class="tag vertrekt">vertrekt die dag</span>` : ""}${eerderTag}${g.vertrekt && g.betaald ? `<span class="tag vertrekt">al afgerekend</span>` : ""}</b><em>${vrij(g.plek)}</em></div><div class="info">${info}${zelfde ? ` · zelfde telefoonnummer als ${vrij(zelfde)}` : ""}</div>` +
+      (open && magAanmelden ? `<div class="ontbl">` + (stuks ? teller("volw", "Aantal") + (m && m.kind ? teller("kind", "Kinderen tot 12") : "") : teller("volw", "Volwassenen") + teller("kind", "Kinderen tot 12")) + (Number(a.prijs_sangria) > 0 || (m && (m.sangria_wit || m.sangria_rood)) ? teller("sangria_wit", "Kan sangria wit") + teller("sangria_rood", "Kan sangria rood") : "") + /* 23-12-2026 a */ `<div class="vink"><button data-amsluit="1">Klaar</button></div></div>`
+            : `<div class="vink"><a class="b1wa${m && m.bericht ? " gestuurd" : ""}" data-amwa="1" href="${href}" target="_blank" rel="noopener">${m && m.bericht ? "✓ WhatsApp gestuurd" : wa ? "WhatsApp" : "WhatsApp, kies contact"}</a>${taalKnop(g.nr)}${magAanmelden ? `<button data-amopen="1">${tot ? "Wijzigen" : stuks ? "Bestellen" : "Aanmelden"}</button>` : ""}</div>`);
     el.appendChild(r);
   });
   bak.appendChild(el);
@@ -14014,7 +14049,7 @@ function openAank(){
   const d = document.getElementById("aankondiging");
   document.getElementById("akSoort").value = a ? a.soort : "paella";
   document.getElementById("akTitel").value = a && a.soort !== "paella" ? a.titel : "";
-  document.getElementById("akTitelRij").hidden = (a ? a.soort : "paella") === "paella";
+  akSoortToon(a ? a.soort : "paella");
   document.getElementById("akDatum").value = a ? a.datum : "";
   document.getElementById("akTijd").value = a ? (a.tijd || "19:30") : "19:30";
   const sl = a ? aankSluit(a) : null;
@@ -14030,6 +14065,7 @@ function openAank(){
   document.getElementById("akSangriaVak").hidden = !sangAan;
   akSangriaGeraakt = false;
   document.getElementById("akMin").value = a && Number(a.minimum) > 0 ? a.minimum : "";
+  if(a && a.soort === "stuks") document.getElementById("akSangriaAan").checked = false;
   document.getElementById("akToel").value = a ? (a.toelichting || "") : "";
   akBron = null; akAuto = ""; akBronToon();
   document.getElementById("akVorigeRij").hidden = true; /* review 23-12: de knop van een vorige keer niet laten staan */
@@ -15660,9 +15696,21 @@ async function camperOntbijtWissel(b){
     nuMelding(ok ? `Ontbijt op nee gezet. Berichtje voor ${aanhef(b.naam)} gekopieerd, plak het in WhatsApp.` : `Ontbijt op nee gezet. Kopieer het berichtje zelf:<textarea readonly style="margin-top:6px;width:100%;min-height:90px">${tekst}</textarea>`, ok ? "gelukt" : "waarschuw");
   }
 }
+/* 29-12-2026 a: per stuk (soort "stuks"): naam van wat ze bestellen, prijs per stuk; geen kinderprijs, sangria en minimum */
+function akSoortToon(soort){
+  const stuks = soort === "stuks";
+  document.getElementById("akTitelRij").hidden = soort === "paella";
+  document.getElementById("akTitelLabel").textContent = stuks ? "Wat bestellen ze (naam)" : "Naam van de avond";
+  document.getElementById("akTitel").placeholder = stuks ? "bijvoorbeeld Oliebollen" : "bijvoorbeeld Tapasavond";
+  document.getElementById("akPrijsLabel").textContent = stuks ? "Prijs per stuk (€)" : "Per persoon (€)";
+  document.getElementById("akKindVak").hidden = stuks;
+  document.getElementById("akSangriaBlok").hidden = stuks;
+  document.getElementById("akMinRij").hidden = stuks;
+  document.getElementById("akStuksUitleg").hidden = !stuks;
+}
 document.getElementById("akSoort").onchange = () => {
   const soort = document.getElementById("akSoort").value;
-  document.getElementById("akTitelRij").hidden = soort === "paella";
+  akSoortToon(soort);
   if(aankActief()) return; /* een bestaande aankondiging: niets vanzelf veranderen */
   if(!akSangriaGeraakt){ document.getElementById("akSangriaAan").checked = soort === "paella"; document.getElementById("akSangriaVak").hidden = soort !== "paella"; }
   akVorigeToepassen();
@@ -15714,13 +15762,13 @@ document.getElementById("akToel").oninput = () => {
 document.getElementById("akSluit").onclick = () => document.getElementById("aankondiging").close();
 document.getElementById("akOpslaan").onclick = async () => {
   const err = document.getElementById("akErr"); err.textContent = "";
-  const soort = document.getElementById("akSoort").value, titel = soort === "paella" ? "Paella-avond" : document.getElementById("akTitel").value.trim();
+  const soort = document.getElementById("akSoort").value, titel = soort === "paella" ? "Paella-avond" : document.getElementById("akTitel").value.trim(), stuks = soort === "stuks";
   const datum = document.getElementById("akDatum").value, tijd = document.getElementById("akTijd").value.trim();
   /* 23-12-2026 a: sangria uit = prijs 0 (gasten zien dan niets van sangria); minimum leeg = 0 (geen minimum) */
-  const sangAan = document.getElementById("akSangriaAan").checked;
-  const prijs = parseFloat(document.getElementById("akPrijs").value), prijs_kind = parseFloat(document.getElementById("akPrijsKind").value), prijs_sangria = sangAan ? parseFloat(document.getElementById("akSangria").value) : 0;
-  const minRuw = document.getElementById("akMin").value.trim(), minimum = minRuw === "" ? 0 : /^\d{1,3}$/.test(minRuw) ? Number(minRuw) : NaN;
-  if(!titel){ err.textContent = "Vul de naam van de avond in."; return; }
+  const sangAan = !stuks && document.getElementById("akSangriaAan").checked; /* 29-12-2026 a: per stuk nooit sangria, kinderprijs of minimum */
+  const prijs = parseFloat(document.getElementById("akPrijs").value), prijs_kind = stuks ? 0 : parseFloat(document.getElementById("akPrijsKind").value), prijs_sangria = sangAan ? parseFloat(document.getElementById("akSangria").value) : 0;
+  const minRuw = stuks ? "" : document.getElementById("akMin").value.trim(), minimum = minRuw === "" ? 0 : /^\d{1,3}$/.test(minRuw) ? Number(minRuw) : NaN;
+  if(!titel){ err.textContent = stuks ? "Vul in wat ze bestellen, bijvoorbeeld Oliebollen." : "Vul de naam van de avond in."; return; }
   if(!datum || datum < iso(new Date())){ err.textContent = "Kies een datum vanaf vandaag."; return; }
   if(!/^\d{1,2}:\d{2}$/.test(tijd)){ err.textContent = "Tijd als 19:30."; return; }
   /* 30-10-2026 c: opgeven tot; leeg of 12:00 op de dag zelf = standaard (leeg in de database) */
@@ -15731,6 +15779,7 @@ document.getElementById("akOpslaan").onclick = async () => {
   /* 30-10-2026 n (review): gasten lezen alleen de weekdag ("tot donderdag 20:00"); daarom hooguit 6 dagen voor de avond */
   if(Math.round((parse(datum) - parse(sluitDatum)) / 864e5) > 6){ err.textContent = "Opgeven kan tot: kies een dag in de week van de avond (hooguit 6 dagen ervoor)."; return; }
   const opgeven_tot = sluitDatum === datum && sluitTijd === "12:00" ? null : `${sluitDatum}T${sluitTijd}:00`;
+  if(stuks && (isNaN(prijs) || prijs <= 0)){ err.textContent = "Vul de prijs per stuk in."; return; }
   if([prijs, prijs_kind].some(isNaN) || prijs < 0 || prijs_kind < 0){ err.textContent = "Vul de prijs per persoon en voor kinderen in."; return; }
   if(sangAan && (isNaN(prijs_sangria) || prijs_sangria <= 0)){ err.textContent = "Vul de prijs van een kan sangria in, of zet sangria uit."; return; }
   if(isNaN(minimum) || minimum < 0){ err.textContent = "Minimum personen: een getal, of laat het leeg."; return; }
@@ -15743,7 +15792,23 @@ document.getElementById("akOpslaan").onclick = async () => {
       const { data, error } = await db.from("aanmeldingen").select("nr,sangria_wit,sangria_rood").eq("aankondiging_id", a.id);
       if(!error && Array.isArray(data)) kannen = data.filter(m => !DEMO(m.nr)).reduce((t, m) => t + (Number(m.sangria_wit) || 0) + (Number(m.sangria_rood) || 0), 0);
     } catch(e){}
-    if(kannen > 0){ err.textContent = `Er ${kannen === 1 ? "is al 1 kan" : "zijn al " + kannen + " kannen"} sangria besteld. Zet sangria pas uit als die bestellingen weg zijn (op Vandaag, bij de gast).`; return; }
+    if(kannen > 0){ err.textContent = `Er ${kannen === 1 ? "is al 1 kan" : "zijn al " + kannen + " kannen"} sangria besteld. ${stuks ? "Per stuk kan pas" : "Zet sangria pas uit"} als die bestellingen weg zijn (op Vandaag, bij de gast).`; return; }
+  }
+  /* 29-12-2026 a: naar per stuk terwijl er al kinderen zijn aangemeld: die zouden onzichtbaar (en gratis) op de bon blijven staan */
+  if(a && stuks && a.soort !== "stuks"){
+    let kinderen = aanmeldStand(a).kind;
+    try {
+      const { data, error } = await db.from("aanmeldingen").select("nr,kind").eq("aankondiging_id", a.id);
+      if(!error && Array.isArray(data)) kinderen = data.filter(m => !DEMO(m.nr)).reduce((t, m) => t + (Number(m.kind) || 0), 0);
+    } catch(e){}
+    if(kinderen > 0){ err.textContent = `Er ${kinderen === 1 ? "is al 1 kind" : "zijn al " + kinderen + " kinderen"} aangemeld. Zet hem pas op per stuk als die aanmeldingen weg zijn (op Vandaag, bij de gast).`; return; }
+  }
+  /* review 29-12: omzetten met bestaande aantallen eerst bevestigen (volwassenen worden stuks, of andersom) */
+  if(a && stuks !== (a.soort === "stuks")){
+    const n = aanmeldStand(a).volw;
+    if(n > 0 && !confirm(stuks
+      ? `Er zijn al ${n === 1 ? "1 volwassene" : n + " volwassenen"} aangemeld. Per stuk ${n === 1 ? "wordt dat 1 stuk" : `worden dat ${n} stuks`} (2 volwassenen wordt 2 stuks). Kijk daarna op Vandaag bij die gasten of dat klopt. Doorgaan?`
+      : `Er ${n === 1 ? "is al 1 stuk" : "zijn al " + n + " stuks"} besteld. Per persoon ${n === 1 ? "wordt dat 1 volwassene" : `worden dat ${n} volwassenen`}. Kijk ook de kinderprijs na. Doorgaan?`)) return;
   }
   /* 09-10-2026 a: extra uitleg. Alleen (opnieuw) vertalen als de tekst veranderd is of er talen ontbreken; mislukt een taal, dan ziet die gast het Nederlands */
   const toelichting = document.getElementById("akToel").value.trim() || null, mislukt = [];
@@ -15774,7 +15839,7 @@ document.getElementById("akOpslaan").onclick = async () => {
 document.getElementById("akStop").onclick = async () => {
   const a = aankActief(); if(!a) return;
   const st = aanmeldStand(a);
-  if(!confirm(`${aankNaam(a)} ${kort(a.datum)} stoppen? De aankondiging verdwijnt bij de gasten${st.personen ? ` en de ${st.personen} aanmeldingen gaan van de bonnen af` : ""}.`)) return;
+  if(!confirm(`${aankNaam(a)} ${kort(a.datum)} stoppen? De aankondiging verdwijnt bij de gasten${st.personen ? (a.soort === "stuks" ? ` en de ${st.volw} bestelde stuks gaan van de bonnen af` : ` en de ${st.personen} aanmeldingen gaan van de bonnen af`) : ""}.`)) return;
   const { error } = await db.from("aankondigingen").update({ actief:false }).eq("id", a.id);
   if(error){ alert("Stoppen mislukt: " + error.message); return; }
   await db.from("aanmeldingen").delete().eq("aankondiging_id", a.id);

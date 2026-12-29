@@ -1672,7 +1672,7 @@ nl: {
     c.link ? (c.groep ? "🍳 Ontbijt: jij regelt het ontbijt voor de hele groep via de gastenpagina, uiterlijk een dag van tevoren"
                      : "🍳 Ontbijt: bestellen via de gastenpagina, uiterlijk een dag van tevoren")
            : "🍳 Ontbijt bestellen: uiterlijk een dag van tevoren",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: pak wat je wilt en tik het aan op de gastenpagina, afrekenen bij het uitchecken",
     "🚗 Uitchecken: uiterlijk 10:00", "",
     "Vragen of iets nodig? App of bel ons gerust: +34 722 162 962", "",
@@ -1815,7 +1815,7 @@ nl: {
     "💡 Een tip of idee achterlaten",
     "🧾 Zien wat er openstaat, en op de vertrekdag je eindafrekening",
     "", "Alles wat je aantikt zien wij meteen.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Vragen of iets veranderd? App of bel ons gerust: +34 722 162 962", "",
     "Hieronder vind je alle praktische informatie over de finca. Lees die even goed door 👇", "",
     STREEP, "",
@@ -2022,7 +2022,7 @@ en: {
     c.link ? (c.groep ? "🍳 Breakfast: you arrange breakfast for the whole group via the guest page, one day in advance at the latest"
                      : "🍳 Breakfast: order via the guest page, one day in advance at the latest")
            : "🍳 Breakfast orders: one day in advance at the latest",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: take what you like and tick it on your guest page, settle at check-out",
     "🚗 Check-out: by 10:00 at the latest", "",
     "Questions or need anything? Feel free to WhatsApp or call us: +34 722 162 962", "",
@@ -2165,7 +2165,7 @@ en: {
     "💡 Leave a tip or an idea",
     "🧾 See what is still outstanding, and on your departure day your final bill",
     "", "We see everything you tick straight away.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Questions or has something changed? Feel free to WhatsApp or call us: +34 722 162 962", "",
     "Below you will find all the practical information about the finca. Please read it carefully 👇", "",
     STREEP, "",
@@ -2366,7 +2366,7 @@ de: {
     c.link ? (c.groep ? "🍳 Frühstück: du organisierst das Frühstück für die ganze Gruppe über die Gästeseite, spätestens einen Tag vorher"
                      : "🍳 Frühstück: bestellen über die Gästeseite, spätestens einen Tag vorher")
            : "🍳 Frühstück bestellen: spätestens einen Tag vorher",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty Bar: nehmt, was ihr möchtet, und tippt es auf eurer Gästeseite an, bezahlt wird beim Check-out",
     "🚗 Check-out: spätestens 10:00 Uhr", "",
     "Fragen oder braucht ihr etwas? Schreibt uns gern per WhatsApp oder ruft an: +34 722 162 962", "",
@@ -2509,7 +2509,7 @@ de: {
     "💡 Einen Tipp oder eine Idee hinterlassen",
     "🧾 Sehen, was noch offen steht, und am Abreisetag eure Endabrechnung",
     "", "Alles, was ihr antippt, sehen wir sofort.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Fragen oder hat sich etwas geändert? Schreibt uns gern per WhatsApp oder ruft an: +34 722 162 962", "",
     "Unten findet ihr alle praktischen Informationen über die Finca. Bitte lest sie in Ruhe durch 👇", "",
     STREEP, "",
@@ -2710,7 +2710,7 @@ es: {
     c.link ? (c.groep ? "🍳 Desayuno: tú organizas el desayuno para todo el grupo desde la página de huéspedes, como muy tarde un día antes"
                      : "🍳 Desayuno: se pide desde la página de huéspedes, como muy tarde un día antes")
            : "🍳 Pedir el desayuno: como muy tarde un día antes",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: coged lo que queráis y marcadlo en vuestra página de huéspedes, se paga al hacer el check-out",
     "🚗 Check-out: como muy tarde a las 10:00", "",
     "¿Preguntas o necesitáis algo? Escribidnos por WhatsApp o llamadnos sin problema: +34 722 162 962", "",
@@ -2853,7 +2853,7 @@ es: {
     "💡 Dejar un consejo o una idea",
     "🧾 Ver lo que queda por pagar, y el día de salida vuestra cuenta final",
     "", "Todo lo que apuntáis lo vemos al momento.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "¿Preguntas o ha cambiado algo? Escribidnos por WhatsApp o llamadnos sin problema: +34 722 162 962", "",
     "Abajo encontraréis toda la información práctica sobre la finca. Leedla con calma 👇", "",
     STREEP, "",
@@ -3053,7 +3053,7 @@ it: {
     c.link ? (c.groep ? "🍳 Colazione: tu organizzi la colazione per tutto il gruppo dalla pagina ospiti, al più tardi un giorno prima"
                      : "🍳 Colazione: si ordina dalla pagina ospiti, al più tardi un giorno prima")
            : "🍳 Ordinare la colazione: al più tardi un giorno prima",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: prendete quello che volete e segnatelo sulla pagina ospiti, si paga al check-out",
     "🚗 Check-out: entro le 10:00", "",
     "Domande o vi serve qualcosa? Scriveteci o chiamateci senza problemi: +34 722 162 962", "",
@@ -3196,7 +3196,7 @@ it: {
     "💡 Lasciare un consiglio o un'idea",
     "🧾 Vedere quanto resta da pagare, e il giorno della partenza il conto finale",
     "", "Tutto quello che segnate lo vediamo subito.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Domande o è cambiato qualcosa? Scriveteci o chiamateci senza problemi: +34 722 162 962", "",
     "Qui sotto trovate tutte le informazioni pratiche sulla finca. Leggetele con calma 👇", "",
     STREEP, "",
@@ -3396,7 +3396,7 @@ fr: {
     c.link ? (c.groep ? "🍳 Petit-déjeuner : vous organisez le petit-déjeuner pour tout le groupe depuis la page d'accueil, au plus tard la veille"
                      : "🍳 Petit-déjeuner : à commander depuis la page d'accueil, au plus tard la veille")
            : "🍳 Commander le petit-déjeuner : au plus tard la veille",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar : servez-vous et cochez-le sur la page d'accueil, règlement au départ",
     "🚗 Départ : au plus tard à 10h00", "",
     "Des questions ou besoin de quelque chose ? Écrivez-nous ou appelez-nous sans hésiter : +34 722 162 962", "",
@@ -3539,7 +3539,7 @@ fr: {
     "💡 Laisser un conseil ou une idée",
     "🧾 Voir ce qui reste à payer, et le jour du départ votre note finale",
     "", "Tout ce que vous cochez, nous le voyons tout de suite.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Des questions ou un changement ? Écrivez-nous ou appelez-nous sans hésiter : +34 722 162 962", "",
     "Vous trouverez ci-dessous toutes les informations pratiques sur la finca. Prenez le temps de les lire 👇", "",
     STREEP, "",
@@ -3739,7 +3739,7 @@ pt: {
     c.link ? (c.groep ? "🍳 Pequeno-almoço: tratam do pequeno-almoço de todo o grupo através da página de hóspedes, no máximo até ao dia anterior"
                      : "🍳 Pequeno-almoço: encomendem através da página de hóspedes, no máximo até ao dia anterior")
            : "🍳 Encomendar o pequeno-almoço: no máximo até ao dia anterior",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: sirvam-se do que quiserem e registem na página de hóspedes, o acerto faz-se no check-out",
     "🚗 Check-out: no máximo às 10:00", "",
     "Dúvidas ou precisam de alguma coisa? Mandem mensagem ou liguem à vontade: +34 722 162 962", "",
@@ -3882,7 +3882,7 @@ pt: {
     "💡 Deixar uma dica ou uma ideia",
     "🧾 Ver o que está em aberto e, no dia da partida, a vossa conta final",
     "", "Tudo o que registarem, vemos logo.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Dúvidas ou alguma alteração? Mandem mensagem ou liguem à vontade: +34 722 162 962", "",
     "Em baixo encontram todas as informações práticas sobre a finca. Leiam com atenção 👇", "",
     STREEP, "",
@@ -4081,7 +4081,7 @@ cs: {
     c.link ? (c.groep ? "🍳 Snídaně: snídani pro celou skupinu zařizujete vy přes stránku pro hosty, nejpozději den předem"
                      : "🍳 Snídaně: objednávejte přes stránku pro hosty, nejpozději den předem")
            : "🍳 Objednávky snídaně: nejpozději den předem",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: vezměte si, co chcete, zapište to na stránce pro hosty, platí se při odjezdu",
     "🚗 Odjezd: nejpozději do 10:00", "",
     "Máte otázky nebo něco potřebujete? Klidně nám napište na WhatsApp nebo zavolejte: +34 722 162 962", "",
@@ -4224,7 +4224,7 @@ cs: {
     "💡 Zanechat tip nebo nápad",
     "🧾 Vidět, co je ještě otevřené, a v den odjezdu konečný účet",
     "", "Všechno, co zapíšete, vidíme okamžitě.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Máte otázky nebo se něco změnilo? Klidně nám napište na WhatsApp nebo zavolejte: +34 722 162 962", "",
     "Níže najdete všechny praktické informace o fince. Přečtěte si je prosím pozorně 👇", "",
     STREEP, "",
@@ -4425,7 +4425,7 @@ fi: {
     c.link ? (c.groep ? "🍳 Aamiainen: järjestätte aamiaisen koko ryhmälle vierassivun kautta, viimeistään päivää etukäteen"
                      : "🍳 Aamiainen: tilatkaa vierassivun kautta, viimeistään päivää etukäteen")
            : "🍳 Aamiaistilaukset: viimeistään päivää etukäteen",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: ottakaa mitä haluatte ja merkitkää se vierassivullenne, maksu check-outissa",
     "🚗 Check-out: viimeistään klo 10:00", "",
     "Kysyttävää tai tarvitsetteko jotain? Laittakaa meille WhatsApp-viesti tai soittakaa: +34 722 162 962", "",
@@ -4568,7 +4568,7 @@ fi: {
     "💡 jättää vinkin tai idean",
     "🧾 nähdä, mitä on vielä maksamatta, ja lähtöpäivänä loppulaskunne",
     "", "Näemme heti kaiken, mitä merkitsette.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Kysyttävää tai muuttuiko jokin? Laittakaa vapaasti WhatsApp-viesti tai soittakaa meille: +34 722 162 962", "",
     "Alta löydätte kaikki käytännön tiedot fincasta. Lukekaa ne huolellisesti 👇", "",
     STREEP, "",
@@ -4770,7 +4770,7 @@ no: {
     c.link ? (c.groep ? "🍳 Frokost: dere bestiller frokost for hele gruppen via gjestesiden, senest dagen før"
                      : "🍳 Frokost: bestill via gjestesiden, senest dagen før")
            : "🍳 Bestille frokost: senest dagen før",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: ta det dere vil ha og legg det inn på gjestesiden, betaling ved utsjekking",
     "🚗 Utsjekking: senest kl. 10:00", "",
     "Spørsmål eller trenger dere noe? Send oss gjerne en melding eller ring: +34 722 162 962", "",
@@ -4913,7 +4913,7 @@ no: {
     "💡 Legge igjen et tips eller en idé",
     "🧾 Se hva som ikke er betalt ennå, og på avreisedagen sluttregningen",
     "", "Alt dere legger inn, ser vi med en gang.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Spørsmål eller har noe endret seg? Send oss gjerne en melding eller ring: +34 722 162 962", "",
     "Nedenfor finner dere all praktisk informasjon om fincaen. Les den nøye 👇", "",
     STREEP, "",
@@ -5113,7 +5113,7 @@ sv: {
     c.link ? (c.groep ? "🍳 Frukost: ni beställer frukost för hela gruppen via gästsidan, senast dagen innan"
                      : "🍳 Frukost: beställ via gästsidan, senast dagen innan")
            : "🍳 Beställa frukost: senast dagen innan",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Honesty bar: ta det ni vill ha och registrera det på gästsidan, betalning vid utcheckningen",
     "🚗 Utcheckning: senast kl. 10:00", "",
     "Frågor eller behöver ni något? Skicka gärna ett meddelande eller ring oss: +34 722 162 962", "",
@@ -5256,7 +5256,7 @@ sv: {
     "💡 Lämna ett tips eller en idé",
     "🧾 Se vad som inte är betalt än, och på avresedagen er slutnota",
     "", "Allt ni registrerar ser vi direkt.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Frågor eller har något ändrats? Skicka gärna ett meddelande eller ring oss: +34 722 162 962", "",
     "Här nedanför hittar ni all praktisk information om fincan. Läs den noga 👇", "",
     STREEP, "",
@@ -5458,7 +5458,7 @@ pl: {
     c.link ? (c.groep ? "🍳 Śniadanie: zamawiacie śniadanie dla całej grupy przez stronę gościa, najpóźniej dzień wcześniej"
                      : "🍳 Śniadanie: zamawiajcie przez stronę gościa, najpóźniej dzień wcześniej")
            : "🍳 Zamówienia śniadań: najpóźniej dzień wcześniej",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []),
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []),
     "💵 Bar samoobsługowy: bierzcie, na co macie ochotę, i zaznaczajcie to na stronie gościa, rozliczenie przy wymeldowaniu",
     "🚗 Wymeldowanie: najpóźniej do 10:00", "",
     "Pytania albo czegoś potrzebujecie? Śmiało piszcie na WhatsAppie albo dzwońcie: +34 722 162 962", "",
@@ -5601,7 +5601,7 @@ pl: {
     "💡 Zostawicie wskazówkę albo pomysł",
     "🧾 Zobaczycie, co jest jeszcze do zapłaty, a w dniu wyjazdu końcowy rachunek",
     "", "Wszystko, co zaznaczycie, widzimy od razu.",
-    ...(c.aank ? [`🥘 ${c.aank}`] : []), "",
+    ...(c.aank ? [`${c.aankIcoon || "🥘"} ${c.aank}`] : []), "",
     "Pytania albo coś się zmieniło? Śmiało piszcie na WhatsAppie albo dzwońcie: +34 722 162 962", "",
     "Poniżej znajdziecie wszystkie praktyczne informacje o fince. Przeczytajcie je uważnie 👇", "",
     STREEP, "",
@@ -5737,6 +5737,44 @@ pl: {
 }
 };
 function TEKSTEN_NOOD(taal){ return TEKSTEN[taal].noodinfo; }
+/* 29-12-2026 a (Bart: oliebollen "die moet je vaker aan kunnen klikken"): aankondiging per stuk (soort "stuks") in WhatsApp.
+   Alleen de feiten en een prijs per stuk; geen kinderprijs en geen sangria. De gewone teksten (per persoon) blijven ongewijzigd. */
+const SL = a => a.sluit_tijd || "12:00", LNK = (link, sep) => link ? (sep || ": ") + link : ".";
+const CS_TOT = { "neděle":"neděle", "pondělí":"pondělí", "úterý":"úterý", "středa":"středy", "čtvrtek":"čtvrtka", "pátek":"pátku", "sobota":"soboty" };
+const CS_V = { "neděle":"v neděli", "pondělí":"v pondělí", "úterý":"v úterý", "středa":"ve středu", "čtvrtek":"ve čtvrtek", "pátek":"v pátek", "sobota":"v sobotu" };
+const FI_ESS = x => String(x).replace(/^(\S+)/, "$1na");
+const STUKS_WA = {
+  nl:{ aank:(a, dag, kd, link, titel) => `${dag} om ${a.tijd}: ${titel}. € ${pr(a.prijs)} per stuk. Wil je ze? Geef het door via je gastenpagina, tot ${kd} ${SL(a)} uur${LNK(link)}`,
+       uitn:u => UITN("Hoi", `${HL(u.dagnaam)} ${u.datum} om ${u.tijd} is er op de finca: ${u.titel}. € ${pr(u.prijs)} per stuk.`, u, "Wil je ze? Tik op je eigen pagina en geef door hoeveel:", "Groetjes,") },
+  en:{ aank:(a, dag, kd, link, titel) => `${dag} at ${a.tijd}: ${titel}. € ${prEn(a.prijs)} each. Would you like some? Let us know via your guest page, until ${kd} ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Hi", `Coming up at the finca on ${u.dagnaam} ${u.datum} at ${u.tijd}: ${u.titel}. € ${prEn(u.prijs)} each.`, u, "Would you like some? Tap on your own page and let us know how many:", "Kind regards,") },
+  de:{ aank:(a, dag, kd, link, titel) => `${dag} um ${a.tijd} Uhr: ${titel}. € ${pr(a.prijs)} pro Stück. Möchtet ihr welche? Gebt es über eure Gästeseite durch, bis ${kd} ${SL(a)} Uhr${LNK(link)}`,
+       uitn:u => UITN("Hallo", `Am ${u.dagnaam}, ${u.datum}, um ${u.tijd} Uhr gibt es auf der Finca: ${u.titel}. € ${pr(u.prijs)} pro Stück.`, u, "Möchtet ihr welche? Gebt auf eurer eigenen Seite an, wie viele:", "Viele Grüße,") },
+  es:{ aank:(a, dag, kd, link, titel) => `${dag} a las ${a.tijd}: ${titel}. ${pr(a.prijs)} € la unidad. ¿Queréis? Decídnoslo desde vuestra página de huéspedes, hasta el ${kd} a las ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Hola", `El ${u.dagnaam} ${u.datum} a las ${u.tijd} hay en la finca: ${u.titel}. ${pr(u.prijs)} € la unidad.`, u, "¿Queréis? Indicad en vuestra propia página cuántas unidades:", "Un saludo,") },
+  it:{ aank:(a, dag, kd, link, titel) => `${dag} alle ${a.tijd}: ${titel}. € ${pr(a.prijs)} al pezzo. Ne volete? Fatecelo sapere dalla vostra pagina ospiti, entro ${kd} alle ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Ciao", `${HL(u.dagnaam)} ${u.datum} alle ${u.tijd} c'è alla finca: ${u.titel}. € ${pr(u.prijs)} al pezzo.`, u, "Ne volete? Indicate sulla vostra pagina quanti pezzi:", "Un saluto,") },
+  fr:{ aank:(a, dag, kd, link, titel) => `${dag} à ${a.tijd.replace(":", "h")} : ${titel}. ${pr(a.prijs)} € la pièce. Vous en voulez ? Dites-le-nous depuis votre page d'accueil, jusqu'à ${kd} ${String(SL(a)).replace(":", "h")}${LNK(link, " : ")}`,
+       uitn:u => UITN("Bonjour", `${HL(u.dagnaam)} ${u.datum} à ${String(u.tijd).replace(":", "h")}, il y a à la finca : ${u.titel}. ${pr(u.prijs)} € la pièce.`, u, "Vous en voulez ? Indiquez combien sur votre propre page :", "Bien à vous,") },
+  pt:{ aank:(a, dag, kd, link, titel) => `${dag} às ${a.tijd}: ${titel}. ${pr(a.prijs)} € cada. Querem? Digam-nos através da vossa página de hóspedes, até ${kd} às ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Olá", `${HL(u.dagnaam)}, ${u.dag} de ${u.maand}, às ${u.tijd}, há na finca: ${u.titel}. ${pr(u.prijs)} € cada.`, u, "Querem? Indiquem na vossa própria página quantas unidades:", "Um abraço,") },
+  cs:{ aank:(a, dag, kd, link, titel) => `${dag} v ${a.tijd}: ${titel}. ${pr(a.prijs)} € za kus. Máte zájem? Dejte nám vědět přes stránku pro hosty, do ${CS_TOT[kd] || kd} ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Dobrý den", `${HL(CS_V[u.dagnaam] || u.dagnaam)} ${u.datum} v ${u.tijd} bude na fince: ${u.titel}. ${pr(u.prijs)} € za kus.`, u, "Máte zájem? Označte na své vlastní stránce, kolik kusů chcete:", "S pozdravem,") },
+  fi:{ aank:(a, dag, kd, link, titel) => `${FI_ESS(dag)} klo ${a.tijd}: ${titel}. € ${pr(a.prijs)} kappaleelta. Haluatteko? Ilmoittakaa meille vierassivunne kautta viimeistään ${FI_ESS(kd)} klo ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Hei", `${HL(FI_ESS(u.dagnaam))} ${u.datum} klo ${u.tijd} fincalla on: ${u.titel}. € ${pr(u.prijs)} kappaleelta.`, u, "Haluatteko? Kertokaa omalla sivullanne, kuinka monta:", "Lämpimin terveisin,") },
+  no:{ aank:(a, dag, kd, link, titel) => `${dag} kl. ${a.tijd}: ${titel}. € ${pr(a.prijs)} per stykk. Vil dere ha noen? Gi beskjed via gjestesiden, innen ${kd} kl. ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Hei", `${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} er det på fincaen: ${u.titel}. € ${pr(u.prijs)} per stykk.`, u, "Vil dere ha noen? Trykk på deres egen side og gi beskjed om hvor mange:", "Beste hilsen,") },
+  sv:{ aank:(a, dag, kd, link, titel) => `${dag} kl. ${a.tijd}: ${titel}. € ${pr(a.prijs)} per styck. Vill ni ha några? Meddela oss via gästsidan, senast ${kd} kl. ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Hej", `${HL(u.dagnaam)} ${u.datum} kl. ${u.tijd} blir det på fincan: ${u.titel}. € ${pr(u.prijs)} per styck.`, u, "Vill ni ha några? Tryck på er egen sida och meddela hur många:", "Varma hälsningar,") },
+  pl:{ aank:(a, dag, kd, link, titel) => `${dag}, godz. ${a.tijd}: ${titel}. € ${pr(a.prijs)} za sztukę. Chcecie? Dajcie znać przez stronę gościa, najpóźniej ${PL_W(kd)} do ${SL(a)}${LNK(link)}`,
+       uitn:u => UITN("Cześć", `${HL(u.dagnaam)}, ${u.datum}, godz. ${u.tijd}, na fince: ${u.titel}. € ${pr(u.prijs)} za sztukę.`, u, "Chcecie? Dajcie znać na swojej stronie gościa, ile sztuk:", "Serdecznie pozdrawiamy,") }
+};
+Object.keys(STUKS_WA).forEach(l => {
+  const T = TEKSTEN[l]; if(!T) return;
+  const aank = T.aankondiging, uitn = T.aankUitnodiging;
+  T.aankondiging = (a, dag, kd, link, titel) => a && a.soort === "stuks" ? STUKS_WA[l].aank(a, dag, kd, link, titel) : aank(a, dag, kd, link, titel);
+  T.aankUitnodiging = u => u && u.soort === "stuks" ? STUKS_WA[l].uitn(u) : uitn(u);
+});
 TEKSTEN.ROUTE = ROUTE;
 TEKSTEN.ROUTE_STOP = ROUTE_STOP;
 window.TEKSTEN = TEKSTEN;
