@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="versie" content="29-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
+<meta name="versie" content="30-12-2026 a"><!-- gelijk aan VERSIE in het script; hieraan ziet een open pagina dat er een nieuwe versie is (05-11-2026 a) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8F1">
 <title>Finca KaYu</title>
@@ -1888,6 +1888,12 @@
   .barhistlijst .bhrij.min .bhwat b.bhstap{color:#B3261E}
   .barhistlijst .bhuitleg{font-size:12.5px;border-top:1px solid var(--line)}
   .barhistlijst .bhleeg{color:var(--muted);padding:8px 0;margin:0}
+  /* 30-12-2026 a: alles wat er is aangetikt (iedereen): per dag een kopje, tijd zonder dag */
+  .barhistlijst .bhdag{font-size:13px;font-weight:600;color:var(--pine);padding:12px 0 2px;border-top:1px solid var(--line)}
+  .barhistlijst .bhdag:first-child{border-top:0;padding-top:6px}
+  .barhistlijst .bhdag + .bhrij{border-top:0}
+  #bkAllesLijst .bhtijd{min-width:3.4em} #bkAllesLijst .bhwie{padding-left:4.1em}
+  .barhistlijst .bhmeer{width:100%;margin:6px 0 8px;padding:9px;border:1px solid var(--line);background:transparent;border-radius:999px;font:inherit;font-size:14px;font-weight:600;color:#1F1F1F;cursor:pointer}
   .barknop{width:100%;margin-top:10px;padding:12px;border:1px solid var(--line);
     background:var(--bone);border-radius:9px;font:inherit;font-size:15px;
     font-weight:600;color:var(--pine);cursor:pointer}
@@ -3428,6 +3434,12 @@ html.khs.kh-google.nieuw #app::before{background:url("data:image/svg+xml,%3Csvg 
   <h3>Honesty bar</h3>
   <p class="leeg" style="margin:0 0 8px">Iedereen die er vandaag is. Tik op een naam om zijn honesty bar te openen. Het bedrag is wat er nu openstaat: bij campers inclusief de overnachtingen, bij kamers alleen ontbijt en bar, min wat al contant betaald is. Daaronder wie vertrokken is zonder af te rekenen (tik om af te rekenen), en betaalverzoeken die nog niet binnen zijn (tik op Binnen zodra het geld er is).</p>
   <div id="bkLijst"></div>
+  <!-- 30-12-2026 a (Bart: "bij verkoop onderaan ... de optie om dat ook te checken, maar dan van iedereen ... chronologisch op tijd"):
+       alles wat er in de bar is aangetikt, van alle gasten, uit hetzelfde logboek als Geschiedenis bar per gast -->
+  <div id="bkAllesBlok" hidden>
+    <button type="button" class="barhist" id="bkAlles">Alles wat er is aangetikt</button>
+    <div class="barhistlijst" id="bkAllesLijst" hidden></div>
+  </div>
   <div class="row" style="margin-top:16px"><button class="go" id="bkLijstSluit">Sluiten</button></div>
 </div></dialog>
 
@@ -7463,7 +7475,7 @@ document.addEventListener("click", async e => {
   if(bak) bak.innerHTML = `<div class="info" style="color:var(--pine);font-size:15px">✓ ${tg.wachtGelezen || GT.nl.wachtGelezen}</div>`;
 });
 let gastToastTimer = null, gastVasteLijst = null;
-const VERSIE = "29-12-2026 a";
+const VERSIE = "30-12-2026 a";
 /* 25-10-2026 e: de map waar de app in staat ("/" op het eigen adres, "/finca-kayu-reserve/" op het reserve-adres bij GitHub Pages).
    Reden: op zondag 25-10 blokkeerde de mobiele provider van Bart het Cloudflare-adres van de app (LaLiga-blokkades in Spanje
    tijdens wedstrijden); het reserve-adres staat niet op Cloudflare. Links die de app maakt volgen het adres waar je op zit. */
@@ -14311,7 +14323,7 @@ function tekenMeer(){
     : "Staat uit: voor vandaag bestelt alleen de gast zelf (tot 07:30).");
   meerZet("meerObVandaag", obVandaagAan() ? "Uitzetten" : "Aanzetten");
   /* 23-10-2026 e: herinnering de dag voor vertrek */
-  meerZet("mpBarGesch", barGeschAan() ? "Knop Geschiedenis bar staat in de barvensters. Het logboek loopt altijd." : "Knop verborgen. Het logboek loopt gewoon door.");
+  meerZet("mpBarGesch", barGeschAan() ? "Knop Geschiedenis bar staat in de barvensters, en onder Verkoop \"Alles wat er is aangetikt\". Het logboek loopt altijd." : "Knoppen verborgen. Het logboek loopt gewoon door."); /* 30-12-2026 a */
   meerZet("meerBarGesch", barGeschAan() ? "Verbergen" : "Tonen");
   /* 03-11-2026 c: code bij openen */
   meerZet("mpPin", pinAan() ? (pinBlob() ? `Aan: de app vraagt 4 cijfers bij het openen` : "Aan, nog geen code gekozen") : "Uit: de app opent zonder code");
@@ -17612,6 +17624,68 @@ async function barGeschToon(knop, lijstId, nr, boekingId){
 }
 document.getElementById("barGesch").onclick = e => barBoeking && barGeschToon(e.currentTarget, "barGeschLijst", null, barBoeking.id);
 document.getElementById("kGesch").onclick = e => kamerNr && barGeschToon(e.currentTarget, "kGeschLijst", kamerNr, null);
+/* ---------- 30-12-2026 a (Bart): alles wat er is aangetikt, van iedereen ----------
+   "bij verkoop onderaan ergens de optie ... dan van iedereen. Dus en dan gewoon chronologisch op tijd". Zelfde bron en regels als Geschiedenis bar
+   per gast (bar_logboek, alleen lezen; geen automatische regels van ontbijt, broodjes, extra's en aankondigingen; geen regels zonder verandering),
+   maar van alle gasten, per dag, het nieuwste bovenaan. Standaard de laatste 7 dagen, daarna per 7 dagen erbij. Volgt de schakelaar
+   Geschiedenis van de bar (barGeschAan). */
+const BAR_ALLES_DAGEN = 7;
+let barAllesDagen = BAR_ALLES_DAGEN, barAllesBeurt = 0;
+const barAllesTijd = d => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+function barAllesDagKop(dagIso){
+  const g = new Date(); g.setDate(g.getDate() - 1); /* review 30-12: ook goed rond de wisseling van zomertijd */
+  const vandaag = iso(new Date()), gisteren = iso(g);
+  if(dagIso === vandaag) return "Vandaag";
+  if(dagIso === gisteren) return "Gisteren";
+  const d = parse(dagIso); return `${DG[d.getDay()].slice(0, 2)} ${d.getDate()} ${MNDKORT[d.getMonth()]}`;
+}
+function barAllesRij(r){
+  const verschil = (r.nieuw || 0) - (r.oud || 0), stap = (verschil > 0 ? "+" : "−") + Math.abs(verschil);
+  const door = r.door === "gast" ? "gast" + (r.wie ? ` "${vrij(r.wie)}"` : "")
+    : r.door === "app" ? (r.door_email && mijnEmail && r.door_email.toLowerCase() === mijnEmail.toLowerCase() ? "jij, in de app" : "in de app")
+    : "beheer";
+  const wie = [r.plek || r.kamer, r.gast].filter(Boolean).map(x => vrij(x)).join(" · ") || "Gast onbekend";
+  return `<div class="bhrij${verschil < 0 ? " min" : ""}"><span class="bhtijd">${barAllesTijd(new Date(r.tijd))}</span>` +
+    `<span class="bhwat">${vrij(r.product || "?")} <b class="bhstap">${stap}</b></span><span class="bhwie">${wie} · ${door}</span></div>`;
+}
+function barAllesReset(){
+  barAllesBeurt++; barAllesDagen = BAR_ALLES_DAGEN;
+  document.getElementById("bkAllesBlok").hidden = !barGeschAan();
+  const k = document.getElementById("bkAlles"), l = document.getElementById("bkAllesLijst");
+  k.textContent = "Alles wat er is aangetikt"; l.hidden = true; l.innerHTML = "";
+}
+async function barAllesToon(meer){
+  const knop = document.getElementById("bkAlles"), lijst = document.getElementById("bkAllesLijst");
+  if(!meer && !lijst.hidden){ barAllesReset(); return; }
+  const vorigeDagen = barAllesDagen;
+  if(meer) barAllesDagen += BAR_ALLES_DAGEN;
+  const beurt = ++barAllesBeurt;
+  lijst.hidden = false; knop.textContent = "Verbergen";
+  if(!meer) lijst.innerHTML = `<p class="bhleeg">Even ophalen…</p>`;
+  else { const m = lijst.querySelector("[data-bhmeer]"); if(m){ m.disabled = true; m.textContent = "Even ophalen…"; } }
+  if(!mijnEmail){ try { const { data:{ session } } = await db.auth.getSession(); mijnEmail = session && session.user ? session.user.email : null; } catch(e){} }
+  const van = new Date(); van.setHours(0, 0, 0, 0); van.setDate(van.getDate() - (barAllesDagen - 1));
+  const { data, error } = await alleRijen(() => db.from("bar_logboek").select("id,tijd,plek,kamer,gast,product,oud,nieuw,auto,door,door_email,wie", { count:"exact" })
+    .gte("tijd", van.toISOString()).eq("auto", false).order("tijd", { ascending:false }).order("id", { ascending:false }));
+  if(beurt !== barAllesBeurt) return; /* intussen verborgen of opnieuw geopend */
+  if(error){
+    /* review 30-12: mislukt "Oudere dagen laden", dan de lijst laten staan en opnieuw laten proberen */
+    const m = meer && lijst.querySelector("[data-bhmeer]");
+    if(m){ barAllesDagen = vorigeDagen; m.disabled = false; m.textContent = "Ophalen mislukt. Opnieuw proberen"; return; }
+    lijst.innerHTML = `<p class="bhleeg">Ophalen mislukt: ${vrij(error.message)}</p>`; return;
+  }
+  const gezien = new Set(); /* review 30-12: bij veel regels kan een regel twee keer binnenkomen als er tussendoor iets wordt aangetikt */
+  const rijen = (data || []).filter(r => !gezien.has(r.id) && gezien.add(r.id) && !r.auto && (r.nieuw || 0) !== (r.oud || 0) && new Date(r.tijd) >= van)
+    .sort((a, b) => String(b.tijd).localeCompare(String(a.tijd)) || (b.id || 0) - (a.id || 0));
+  let html = "", dagNu = "";
+  rijen.forEach(r => { const dag = iso(new Date(r.tijd)); if(dag !== dagNu){ dagNu = dag; html += `<div class="bhdag">${barAllesDagKop(dag)}</div>`; } html += barAllesRij(r); });
+  const sinds = `${van.getDate()} ${MNDKORT[van.getMonth()]}`;
+  lijst.innerHTML = (html || `<p class="bhleeg">Sinds ${sinds} is er niets aangetikt in de bar.</p>`) +
+    (van > new Date(2026, 9, 27) ? `<button type="button" class="bhmeer" data-bhmeer="1">Oudere dagen laden</button>` : `<p class="bhleeg">Het logboek loopt sinds 27 oktober 2026; wat daarvoor gebeurde is niet bewaard.</p>`) +
+    `<p class="bhleeg bhuitleg">Alleen wat er in de bar is aangetikt of weggehaald, van alle gasten. Ontbijt, broodjes, extra's en aankondigingen staan hier niet in. De naam bij "gast" is wat de gast zelf intikt.</p>`;
+  const m = lijst.querySelector("[data-bhmeer]"); if(m) m.onclick = () => barAllesToon(true);
+}
+document.getElementById("bkAlles").onclick = () => barAllesToon(false);
 function barGeschReset(knopId, lijstId, zichtbaar){
   barGeschBeurt++;
   const k = document.getElementById(knopId), l = document.getElementById(lijstId);
@@ -23485,7 +23559,7 @@ function tekenBarKies(){
   });
   bak.querySelectorAll("[data-bkbinnen]").forEach(kn => kn.onclick = async () => { if(await bonBinnen(kn.dataset.bkbinnen)) tekenBarKies(); });
 }
-document.getElementById("bBarKies").onclick = () => { tekenBarKies(); document.getElementById("barkies").showModal(); };
+document.getElementById("bBarKies").onclick = () => { barAllesReset(); tekenBarKies(); document.getElementById("barkies").showModal(); };
 /* 04-11-2026 c (live-lijn) / d (main): eigen naam; sinds 01-11-2026 g had de knop Annuleren van Betaalwijzen dezelfde naam (bkSluit), waardoor
    Sluiten hier niets deed en Annuleren daar dit venster sloot in plaats van zijn eigen venster */
 document.getElementById("bkLijstSluit").onclick = () => document.getElementById("barkies").close();
